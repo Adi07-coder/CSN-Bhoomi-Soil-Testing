@@ -77,12 +77,24 @@ class FarmRead(BaseModel):
     id: uuid.UUID
     owner_id: uuid.UUID
     name: str
+    name_hi: str | None = None
+    name_mr: str | None = None
     owner_name: str | None
+    owner_name_hi: str | None = None
+    owner_name_mr: str | None = None
     land_record_ref: str | None
     state: str
+    state_hi: str | None = None
+    state_mr: str | None = None
     district: str | None
+    district_hi: str | None = None
+    district_mr: str | None = None
     taluka: str | None
+    taluka_hi: str | None = None
+    taluka_mr: str | None = None
     village: str | None
+    village_hi: str | None = None
+    village_mr: str | None = None
     latitude: float | None
     longitude: float | None
     boundary_geojson: str | None
@@ -91,6 +103,8 @@ class FarmRead(BaseModel):
     area_acres: float | None
     status: str
     notes: str | None
+    notes_hi: str | None = None
+    notes_mr: str | None = None
     created_at: datetime
     updated_at: datetime
 

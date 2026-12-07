@@ -1,7 +1,7 @@
-# AI Bhoomi — System Architecture Documentation
+# CSN Bhoomi — System Architecture Documentation
 
 **Document ID**: ARCH-SYS-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0 (Pre-Production Release)  
 **Status**: APPROVED / VERIFIED  
 **Audience**: Principal Architects, Lead Engineers, Technical Reviewers, DevOps Leads  
@@ -11,7 +11,7 @@
 ## 1. System Overview
 
 ### 1.1 Purpose & Mission
-AI Bhoomi is an AI-powered agricultural intelligence platform designed to empower smallholder farmers, agronomists, and agricultural researchers with precision soil analytics, regional agronomic benchmarking, and ICAR-calibrated fertilizer recommendations.
+CSN Bhoomi is an AI-powered agricultural intelligence platform designed to empower smallholder farmers, agronomists, and agricultural researchers with precision soil analytics, regional agronomic benchmarking, and ICAR-calibrated fertilizer recommendations.
 
 The platform bridges the gap between raw satellite earth observation, laboratory ground truth measurements, and machine learning inference, providing:
 1. **Interactive Geospatial Parcel Registration**: Geodesic WGS84 polygon mapping with automated administrative geocoding (State, District, Taluka, Village).
@@ -31,7 +31,7 @@ The platform bridges the gap between raw satellite earth observation, laboratory
 |             +------------------------+--------------------------+               |
 |                                      | HTTPS (TLS 1.3)                          |
 +--------------------------------------v------------------------------------------+
-|                              AI BHOOMI SYSTEM                                   |
+|                              CSN BHOOMI SYSTEM                                   |
 |  +---------------------------------------------------------------------------+  |
 |  | Frontend Application (React 18 + TypeScript + Vite + Tailwind CSS)       |  |
 |  | - Leaflet Map Canvas with Geodesic Polygon Drawing Tool                   |  |
@@ -68,22 +68,22 @@ The platform bridges the gap between raw satellite earth observation, laboratory
 
 ```mermaid
 C4Context
-    title System Context Diagram for AI Bhoomi Agriculture Intelligence
+    title System Context Diagram for CSN Bhoomi Agriculture Intelligence
 
     Person(farmer, "Farmer / User", "Draws farm parcels, views soil fertility estimates, and downloads PDF advisory cards.")
     Person(agronomist, "Agronomist / Admin", "Validates candidate ML models, registers laboratory ground-truth samples, and reviews audit logs.")
 
-    System(aibhoomi, "AI Bhoomi Platform", "Full-stack SaaS providing geospatial mapping, soil intelligence, ICAR recommendations, and auditable reports.")
+    System(csnbhoomi, "CSN Bhoomi Platform", "Full-stack SaaS providing geospatial mapping, soil intelligence, ICAR recommendations, and auditable reports.")
 
     System_Ext(geoapify, "Geoapify API", "External forward and reverse geocoding service for administrative hierarchy resolution.")
     System_Ext(osm, "OpenStreetMap / Carto", "Tile map provider for boundary delineation and satellite basemaps.")
     System_Ext(gee, "Google Earth Engine", "Sentinel-2 Multi-Spectral satellite data provider (Operating in DEMO mode).")
 
-    Rel(farmer, aibhoomi, "Interacts via responsive Web App", "HTTPS / JSON")
-    Rel(agronomist, aibhoomi, "Audits models and datasets", "HTTPS / JSON")
-    Rel(aibhoomi, geoapify, "Resolves coordinates to Taluka/District/Village", "HTTPS / REST")
-    Rel(aibhoomi, osm, "Loads satellite and street map tiles", "HTTPS / Raster")
-    Rel(aibhoomi, gee, "Queries Sentinel-2 multispectral bands (Demo fallback)", "API / Synthetic")
+    Rel(farmer, csnbhoomi, "Interacts via responsive Web App", "HTTPS / JSON")
+    Rel(agronomist, csnbhoomi, "Audits models and datasets", "HTTPS / JSON")
+    Rel(csnbhoomi, geoapify, "Resolves coordinates to Taluka/District/Village", "HTTPS / REST")
+    Rel(csnbhoomi, osm, "Loads satellite and street map tiles", "HTTPS / Raster")
+    Rel(csnbhoomi, gee, "Queries Sentinel-2 multispectral bands (Demo fallback)", "API / Synthetic")
 ```
 
 ---
@@ -92,7 +92,7 @@ C4Context
 
 ```mermaid
 C4Container
-    title Container Diagram for AI Bhoomi System
+    title Container Diagram for CSN Bhoomi System
 
     Person(user, "Authenticated User", "Browser client on mobile or desktop")
 

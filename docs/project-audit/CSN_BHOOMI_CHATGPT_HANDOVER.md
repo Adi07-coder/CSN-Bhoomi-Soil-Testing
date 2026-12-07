@@ -1,11 +1,11 @@
-# AI Bhoomi — Technical Handover Document for ChatGPT & Next Development
+# CSN Bhoomi — Technical Handover Document for ChatGPT & Next Development
 
 ## 1. Project Overview & Architecture
 - **Repository:** `C:\Users\Aditya\Downloads\CLG_Project\Soil-Testing`
-- **Application:** AI Bhoomi — Satellite Soil Report
+- **Application:** CSN Bhoomi — Satellite Soil Report
 - **Stack:**
   - Frontend: React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, React-Leaflet, Lucide icons.
-  - Backend: FastAPI, SQLAlchemy, SQLite (`aibhoomi.db`) in local dev, PostgreSQL/PostGIS in Docker.
+  - Backend: FastAPI, SQLAlchemy, SQLite (`csnbhoomi.db`) in local dev, PostgreSQL/PostGIS in Docker.
   - ML Pipeline: Scikit-learn multi-target Random Forest (`ml/artifacts/soil_model_pipeline.joblib`).
   - LLM Advisory: Google Gemini API (`models/gemini-2.5-flash` / `models/gemini-flash-latest`) with deterministic ICAR-IISS fallback.
   - Report Generation: jsPDF client-side / ReportLab server-side.
@@ -62,4 +62,4 @@ npm run build
 2. **JWT Secret:**
    - Default secret is `CHANGE_ME_IN_PRODUCTION_SECRET_KEY_1234567890`. Must be rotated in `.env`.
 3. **Database Migration:**
-   - Local dev uses SQLite (`aibhoomi.db`). For PostGIS production, ensure Docker PostgreSQL container runs migrations cleanly.
+   - Local dev uses SQLite (`csnbhoomi.db`). For PostGIS production, ensure Docker PostgreSQL container runs migrations cleanly.

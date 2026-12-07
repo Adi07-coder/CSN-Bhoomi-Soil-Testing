@@ -1,7 +1,7 @@
-# AI Bhoomi — Production Deployment Guide
+# CSN Bhoomi — Production Deployment Guide
 
 **Document ID**: DEP-GUIDE-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Environment**: Docker / Kubernetes / Cloud VPS (AWS EC2 / DigitalOcean / Hetzner)  
 **Version**: 1.0.0  
 **Status**: APPROVED  
@@ -36,10 +36,10 @@ version: '3.8'
 services:
   db:
     image: postgis/postgis:15-3.3-alpine
-    container_name: aibhoomi_postgis
+    container_name: csnbhoomi_postgis
     environment:
-      POSTGRES_DB: aibhoomi_prod
-      POSTGRES_USER: aibhoomi_user
+      POSTGRES_DB: csnbhoomi_prod
+      POSTGRES_USER: csnbhoomi_user
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -47,7 +47,7 @@ services:
       - "5432:5432"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aibhoomi_user -d aibhoomi_prod"]
+      test: ["CMD-SHELL", "pg_isready -U csnbhoomi_user -d csnbhoomi_prod"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -56,10 +56,10 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: aibhoomi_api
+    container_name: csnbhoomi_api
     environment:
       APP_ENV: production
-      DATABASE_URL: postgresql+asyncpg://aibhoomi_user:${DB_PASSWORD}@db:5432/aibhoomi_prod
+      DATABASE_URL: postgresql+asyncpg://csnbhoomi_user:${DB_PASSWORD}@db:5432/csnbhoomi_prod
       SECRET_KEY: ${SECRET_KEY}
       GEE_DEMO_MODE: "False"
       GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY}
@@ -87,7 +87,7 @@ volumes:
    sudo apt-get update && sudo apt-get install -y docker.io docker-compose
    ```
 3. **Configure Environment Secrets**:
-   Create `/opt/ai-bhoomi/.env` with high-entropy `SECRET_KEY` and `DB_PASSWORD`.
+   Create `/opt/csn-bhoomi/.env` with high-entropy `SECRET_KEY` and `DB_PASSWORD`.
 4. **Build Frontend Bundle**:
    ```bash
    npm run build
@@ -100,5 +100,5 @@ volumes:
 6. **Verify Services**:
    ```bash
    curl -f http://localhost:8000/health
-   # Expected: {"status": "ok", "app": "AI Bhoomi", "version": "1.0.0"}
+   # Expected: {"status": "ok", "app": "CSN Bhoomi", "version": "1.0.0"}
    ```

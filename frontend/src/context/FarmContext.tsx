@@ -17,8 +17,8 @@ interface FarmContextType {
 
 const FarmContext = createContext<FarmContextType | undefined>(undefined);
 
-const STORAGE_ACTIVE_FARM_KEY = 'aibhoomi_active_farm_id';
-const STORAGE_LAST_ANALYSIS_KEY = 'aibhoomi_last_soil_analysis';
+const STORAGE_ACTIVE_FARM_KEY = 'csnbhoomi_active_farm_id';
+const STORAGE_LAST_ANALYSIS_KEY = 'csnbhoomi_last_soil_analysis';
 
 export function FarmProvider({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();

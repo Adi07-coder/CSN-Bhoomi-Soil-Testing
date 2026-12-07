@@ -1,8 +1,8 @@
-# AI Bhoomi — Comprehensive Technology Stack & Function Reference Manual
+# CSN Bhoomi — Comprehensive Technology Stack & Function Reference Manual
 
 ## 1. Architectural Overview
 
-AI Bhoomi is built on a modern, decoupled, asynchronous full-stack architecture tailored for high-precision geospatial field demarcation, machine-learning soil fertility forecasting, Google Gemini AI agronomic reasoning, and ICAR-governed treatment decision support.
+CSN Bhoomi is built on a modern, decoupled, asynchronous full-stack architecture tailored for high-precision geospatial field demarcation, machine-learning soil fertility forecasting, Google Gemini AI agronomic reasoning, and ICAR-governed treatment decision support.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
@@ -35,7 +35,7 @@ AI Bhoomi is built on a modern, decoupled, asynchronous full-stack architecture 
 
 ### 2.1 Frontend Technologies
 
-| Technology / Library | Version | Category | Role in AI Bhoomi |
+| Technology / Library | Version | Category | Role in CSN Bhoomi |
 | :--- | :--- | :--- | :--- |
 | **React** | `19.3.0` | UI Framework | Core reactive user interface, hooks-based state management, component lifecycles. |
 | **React DOM** | `19.3.0` | DOM Renderer | Concurrent rendering engine for DOM elements. |
@@ -60,7 +60,7 @@ AI Bhoomi is built on a modern, decoupled, asynchronous full-stack architecture 
 
 ### 2.2 Backend Technologies
 
-| Technology / Library | Version | Category | Role in AI Bhoomi |
+| Technology / Library | Version | Category | Role in CSN Bhoomi |
 | :--- | :--- | :--- | :--- |
 | **Python** | `3.12+` | Runtime Language | Robust, typed backend execution environment. |
 | **FastAPI** | `0.110+` | Web Framework | Modern, high-performance async ASGI web framework for RESTful APIs. |
@@ -78,7 +78,7 @@ AI Bhoomi is built on a modern, decoupled, asynchronous full-stack architecture 
 
 ### 2.3 Cloud, Geospatial & AI Integrations
 
-| Technology / API | Provider | Purpose & Delivery in AI Bhoomi |
+| Technology / API | Provider | Purpose & Delivery in CSN Bhoomi |
 | :--- | :--- | :--- |
 | **Google Gemini API** | Google DeepMind | Natural-language agronomic intelligence and treatment advisory using Gemini 2.5 Flash / Flash-Latest (`v1beta/models/...:generateContent`) with user API key. |
 | **Geoapify API** | Geoapify | Reverse geocoding (coordinates $	o$ Village, Taluka, District, State) and address autocomplete. |
@@ -132,7 +132,7 @@ ight|$$
 #### 6. `handleDownloadPdfReport(): void`
 - **Location**: `frontend/src/components/InteractiveFieldMap.tsx`
 - **Inputs**: Current `analysisResult`, `points`, `areaAcres`, `selectedCrop`, `selectedSeason`.
-- **Output**: Saves `ai-bhoomi-soil-intelligence-report-*.pdf` directly to the client browser.
+- **Output**: Saves `csn-bhoomi-soil-intelligence-report-*.pdf` directly to the client browser.
 - **Purpose & Delivery**: Delivers a publication-grade, 4-section downloadable PDF soil report covering field geolocation, NPK diagnostics, organic/chemical treatment plans, and seasonal crop recommendations.
 
 #### 7. `handleSaveAndRegister(): Promise<void>`
@@ -151,7 +151,7 @@ ight|$$
 - **Output**: Generated string text or `None`.
 - **Algorithm**: Asynchronous candidate failover calling Google Generative Language API endpoint:
   `https://generativelanguage.googleapis.com/v1beta/{model}:generateContent?key={GEMINI_API_KEY}`
-- **Purpose & Delivery**: Connects AI Bhoomi to Google Gemini reasoning with an enforced 2.0s timeout to guarantee zero user request hangs.
+- **Purpose & Delivery**: Connects CSN Bhoomi to Google Gemini reasoning with an enforced 2.0s timeout to guarantee zero user request hangs.
 
 #### 9. `generate_crop_advisory_with_gemini(...) -> Dict[str, Any]`
 - **Location**: `backend/app/services/gemini_service.py`
@@ -253,7 +253,7 @@ ceil$$
 - **Location**: `frontend/src/components/CropSelectionConfigurationCard.tsx`
 - **Integration**: Safely rendered in `frontend/src/pages/RecommendationsPage.tsx` as a standalone card.
 - **Features**: Live farm selection, location summary, soil-data provenance badge, season selection (Kharif, Rabi, Summer), water availability and crop rotation controls, loading spinners, benchmark comparison table, suitability badges, constraint breakdowns, and transparent data quality notices.
-- **Purpose & Delivery**: Implements the user-facing interface for Section 2, 7, and 10 of the Master Prompt following AI Bhoomi's design system.
+- **Purpose & Delivery**: Implements the user-facing interface for Section 2, 7, and 10 of the Master Prompt following CSN Bhoomi's design system.
 
 ## 4. Verification & Testing Matrix
 

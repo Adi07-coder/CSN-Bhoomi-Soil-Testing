@@ -1,7 +1,7 @@
-# AI Bhoomi — Product Roadmap (2026–2027)
+# CSN Bhoomi — Product Roadmap (2026–2027)
 
 **Document ID**: PRD-ROADMAP-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
@@ -9,7 +9,7 @@
 
 ## 1. Roadmap Overview & Milestones
 
-The product roadmap for AI Bhoomi transitions the platform from the current verified pre-production release (v1.0.0) to full multi-regional production scale across India.
+The product roadmap for CSN Bhoomi transitions the platform from the current verified pre-production release (v1.0.0) to full multi-regional production scale across India.
 
 ```
 2026 Q1-Q2 (Completed)      2026 Q3-Q4 (Target)          2027 Q1-Q2 (Planned)

@@ -1,7 +1,7 @@
-# AI Bhoomi — Executive Summary
+# CSN Bhoomi — Executive Summary
 
 **Document ID**: COMP-EXEC-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: Executive Leadership, Board Members, Strategic Investors  
 **Version**: 1.0.0  
 
@@ -9,7 +9,7 @@
 
 ## 1. Executive Snapshot
 
-AI Bhoomi is an AI-powered agricultural SaaS platform that solves the severe turnaround and density bottlenecks of traditional physical soil testing laboratories across rural India. By combining satellite observation, localized machine learning, and interactive GIS, the platform delivers instant, field-specific soil health intelligence, regional benchmark comparisons, and ICAR-aligned fertilizer schedules to smallholder farmers in under 5 seconds.
+CSN Bhoomi is an AI-powered agricultural SaaS platform that solves the severe turnaround and density bottlenecks of traditional physical soil testing laboratories across rural India. By combining satellite observation, localized machine learning, and interactive GIS, the platform delivers instant, field-specific soil health intelligence, regional benchmark comparisons, and ICAR-aligned fertilizer schedules to smallholder farmers in under 5 seconds.
 
 ---
 

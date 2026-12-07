@@ -1,7 +1,7 @@
-# AI Bhoomi — Demo and Production Data Policy
+# CSN Bhoomi — Demo and Production Data Policy
 
 **Document ID**: ML-POL-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED & ENFORCED  
 
@@ -11,7 +11,7 @@
 
 In agricultural intelligence, presenting simulated or synthetic estimates as verified physical laboratory measurements creates unacceptable financial and agronomic risk for farmers.
 
-AI Bhoomi enforces strict, programmatic boundaries separating:
+CSN Bhoomi enforces strict, programmatic boundaries separating:
 1. **Synthetic Demonstration Values**
 2. **Prototype Dataset Records**
 3. **Laboratory-Measured Soil Values**

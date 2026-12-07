@@ -63,8 +63,8 @@ export default function LandingPage() {
       icon: MapPin,
       title: t('Farm Mapping', 'Farm Mapping'),
       desc: t(
-        'Easily mark field boundaries on high-resolution satellite basemaps. Automatically calculates geodesic field area in acres and hectares without complicated surveying tools.',
-        'Easily mark field boundaries on high-resolution satellite basemaps. Automatically calculates geodesic field area in acres and hectares without complicated surveying tools.'
+        'Easily mark field boundaries on high-resolution satellite maps. Automatically calculates exact field area in acres and hectares without complicated surveying tools.',
+        'Easily mark field boundaries on high-resolution satellite maps. Automatically calculates exact field area in acres and hectares without complicated surveying tools.'
       ),
       color: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     },
@@ -72,8 +72,8 @@ export default function LandingPage() {
       icon: FlaskConical,
       title: t('Soil Information', 'Soil Information'),
       desc: t(
-        'Understand soil reaction (pH), electrical conductivity (EC), organic carbon, and major nutrients (N, P, K) with transparent laboratory or model provenance badges.',
-        'Understand soil reaction (pH), electrical conductivity (EC), organic carbon, and major nutrients (N, P, K) with transparent laboratory or model provenance badges.'
+        'Understand soil pH, salt levels, organic carbon, and major nutrients (N, P, K) with clear labels showing lab vs. estimated results.',
+        'Understand soil pH, salt levels, organic carbon, and major nutrients (N, P, K) with clear labels showing lab vs. estimated results.'
       ),
       color: 'bg-blue-50 text-blue-800 border-blue-200',
     },
@@ -97,10 +97,10 @@ export default function LandingPage() {
     },
     {
       icon: Sparkles,
-      title: t('AI Farming Assistance', 'AI Farming Assistance'),
+      title: t('Smart Farming Assistance', 'Smart Farming Assistance'),
       desc: t(
-        'Ask questions and receive explainable agronomic guidance that balances target yield potential with input cost savings.',
-        'Ask questions and receive explainable agronomic guidance that balances target yield potential with input cost savings.'
+        'Ask questions and receive clear, practical farming guidance that balances target yield potential with input cost savings.',
+        'Ask questions and receive clear, practical farming guidance that balances target yield potential with input cost savings.'
       ),
       color: 'bg-amber-50 text-amber-800 border-amber-200',
     },
@@ -304,15 +304,15 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-5">
               <span className="text-xs font-bold uppercase tracking-wider text-[#166534]">
-                {t('Field Mapping & Cadastral Sizing', 'Field Mapping & Cadastral Sizing')}
+                {t('Field Mapping & Area Measurement', 'Field Mapping & Area Measurement')}
               </span>
               <h2 className="text-2xl sm:text-4xl font-display font-bold text-gray-900 leading-tight">
                 {t('Register and Map Your Farmland with Precision', 'Register and Map Your Farmland with Precision')}
               </h2>
               <p className="text-sm text-gray-600 leading-relaxed">
                 {t(
-                  'Search your village, taluka, or district. Draw your field boundary on high-resolution satellite imagery. CSN Bhoomi automatically computes your geodesic area in both Acres and Hectares so your fertilizer and seed calculations are exact.',
-                  'Search your village, taluka, or district. Draw your field boundary on high-resolution satellite imagery. CSN Bhoomi automatically computes your geodesic area in both Acres and Hectares so your fertilizer and seed calculations are exact.'
+                  'Search your village, taluka, or district. Draw your field boundary on high-resolution satellite imagery. CSN Bhoomi automatically computes your exact field area in both Acres and Hectares so your fertilizer and seed calculations are exact.',
+                  'Search your village, taluka, or district. Draw your field boundary on high-resolution satellite imagery. CSN Bhoomi automatically computes your exact field area in both Acres and Hectares so your fertilizer and seed calculations are exact.'
                 )}
               </p>
 
@@ -383,7 +383,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-[#166534]">
-              {t('Two Dedicated AI Agents', 'Two Dedicated AI Agents')}
+              {t('Two Dedicated Farm Assistants', 'Two Dedicated Farm Assistants')}
             </span>
             <h2 className="text-2xl sm:text-4xl font-display font-bold text-gray-900">
               {t('Specialized Agricultural Guidance for Every Field', 'Specialized Agricultural Guidance for Every Field')}
@@ -402,12 +402,12 @@ export default function LandingPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="badge bg-emerald-100 text-emerald-800 font-bold text-xs px-2.5 py-1">
-                    Agent 1
+                    Assistant 1
                   </span>
                   <FlaskConical className="w-6 h-6 text-emerald-700" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900">
-                  {t('Soil Analysis Agent', 'Soil Analysis Agent')}
+                  {t('Soil Health Assistant', 'Soil Health Assistant')}
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   {t(
@@ -435,7 +435,7 @@ export default function LandingPage() {
                 to="/agents/soil-analysis"
                 className="btn btn-secondary border-emerald-300 text-emerald-900 hover:bg-emerald-100 text-xs py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2"
               >
-                <span>{t('Explore Soil Analysis Agent', 'Explore Soil Analysis Agent')}</span>
+                <span>{t('Open Soil Health Assistant', 'Open Soil Health Assistant')}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -445,17 +445,17 @@ export default function LandingPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="badge bg-teal-100 text-teal-800 font-bold text-xs px-2.5 py-1">
-                    Agent 2
+                    Assistant 2
                   </span>
                   <Sprout className="w-6 h-6 text-teal-700" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900">
-                  {t('Planting Advisor Agent', 'Planting Advisor Agent')}
+                  {t('Farming Assistant', 'Farming Assistant')}
                 </h3>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   {t(
-                    'Connects with Google Gemini AI and state agricultural university guidelines to match crops to your soil, water availability, and season, and converts fertilizer needs into standard 50 kg bags.',
-                    'Connects with Google Gemini AI and state agricultural university guidelines to match crops to your soil, water availability, and season, and converts fertilizer needs into standard 50 kg bags.'
+                    'Uses state agricultural university guidelines to match crops to your soil, water availability, and season, and converts fertilizer needs into standard 50 kg bags.',
+                    'Uses state agricultural university guidelines to match crops to your soil, water availability, and season, and converts fertilizer needs into standard 50 kg bags.'
                   )}
                 </p>
                 <div className="space-y-1.5 text-xs text-teal-950 font-medium">
@@ -478,7 +478,7 @@ export default function LandingPage() {
                 to="/agents/planting-advisor"
                 className="btn btn-secondary border-teal-300 text-teal-900 hover:bg-teal-100 text-xs py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2"
               >
-                <span>{t('Explore Planting Advisor Agent', 'Explore Planting Advisor Agent')}</span>
+                <span>{t('Open Farming Assistant', 'Open Farming Assistant')}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -499,8 +499,8 @@ export default function LandingPage() {
 
             <p className="text-xs text-gray-600 leading-relaxed">
               {t(
-                'CSN Bhoomi is built as a farmer-support tool. We believe in complete honesty: spatial models and satellite vegetation indices cannot replace physical laboratory soil chemistry tests. Whenever a soil score is estimated by our model, it is clearly labelled as an estimate. We never fabricate laboratory numbers or promise inflated yield statistics.',
-                'CSN Bhoomi is built as a farmer-support tool. We believe in complete honesty: spatial models and satellite vegetation indices cannot replace physical laboratory soil chemistry tests. Whenever a soil score is estimated by our model, it is clearly labelled as an estimate. We never fabricate laboratory numbers or promise inflated yield statistics.'
+                'CSN Bhoomi is built as a farmer-support tool. We believe in complete honesty: satellite estimates cannot replace physical laboratory soil tests. Whenever a soil score is estimated from satellite and regional data, it is clearly labelled as an estimate. We never fabricate laboratory numbers or promise inflated yield statistics.',
+                'CSN Bhoomi is built as a farmer-support tool. We believe in complete honesty: satellite estimates cannot replace physical laboratory soil tests. Whenever a soil score is estimated from satellite and regional data, it is clearly labelled as an estimate. We never fabricate laboratory numbers or promise inflated yield statistics.'
               )}
             </p>
 

@@ -1,6 +1,6 @@
 """
 
-AI Bhoomi — FastAPI Application Entry Point
+CSN Bhoomi — FastAPI Application Entry Point
 
 """
 
@@ -68,7 +68,7 @@ def create_application() -> FastAPI:
 
     application = FastAPI(
 
-        title="AI Bhoomi API",
+        title="CSN Bhoomi API",
 
         description=(
 
@@ -102,7 +102,13 @@ def create_application() -> FastAPI:
 
         allow_origins=settings.BACKEND_CORS_ORIGINS,
 
-        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://[a-zA-Z0-9\-]+\.netlify\.app$",
+        allow_origin_regex=(
+            r"^https?://(localhost|127\.0\.0\.1|\[::1\]"
+            r"|10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+            r"|192\.168\.\d{1,3}\.\d{1,3}"
+            r"|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?$"
+            r"|^https://[a-zA-Z0-9\-]+\.netlify\.app$"
+        ),
 
         allow_credentials=True,
 
@@ -124,7 +130,7 @@ def create_application() -> FastAPI:
 
     async def health_check():
 
-        return {"status": "ok", "app": "AI Bhoomi", "version": "1.0.0"}
+        return {"status": "ok", "app": "CSN Bhoomi", "version": "1.0.0"}
 
 
 

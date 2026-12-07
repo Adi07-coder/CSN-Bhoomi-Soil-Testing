@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { recommendationsApi, farmsApi, API_BASE } from '../services/api';
 import type { FarmProfile } from '../types';
 import FarmProfileWizardModal from '../components/FarmProfileWizardModal';
-import { generateSoilReportPdf } from '../utils/generateSoilReportPdf';
+import PdfDownloadButton from '../components/PdfDownloadButton';
 import {
   Sprout,
   Droplets,
@@ -288,23 +288,6 @@ export default function PlantingAdvisorAgentPage() {
     }
   };
 
-  const handleDownloadPdf = async () => {
-    if (!selectedFarm) return;
-    setIsGeneratingPdf(true);
-    try {
-      generateSoilReportPdf({
-        farm: selectedFarm,
-        farmProfile: farmProfile,
-        analysisData: lastSoilAnalysis,
-      });
-    } catch (err) {
-      console.error('Failed to generate PDF:', err);
-      alert('Could not generate PDF report. Please try again.');
-    } finally {
-      setIsGeneratingPdf(false);
-    }
-  };
-
   const areaDisplay = selectedFarm?.area_acres
     ? `${selectedFarm.area_acres.toFixed(2)} Acres (${(selectedFarm.area_acres * 0.404686).toFixed(2)} Ha)`
     : '2.50 Acres (Calibrated Parcel)';
@@ -316,7 +299,7 @@ export default function PlantingAdvisorAgentPage() {
         <div>
           <div className="flex items-center gap-2">
             <span className="badge bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">
-              {t('AI Agriculture Agent 2', 'AI Agriculture Agent 2')}
+              {t('Farming Assistant', 'Farming Assistant')}
             </span>
             <span className="text-xs text-gray-500 font-medium">
               {t('Crop & Planting Guidance', 'Crop & Planting Guidance')}
@@ -336,14 +319,12 @@ export default function PlantingAdvisorAgentPage() {
         {/* Action buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
           {selectedFarm && (
-            <button
-              onClick={handleDownloadPdf}
-              disabled={isGeneratingPdf}
-              className="btn btn-secondary border-emerald-300 text-emerald-900 hover:bg-emerald-50 text-xs px-3.5 py-2 rounded-xl font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-4 h-4 text-emerald-700" />
-              <span>{isGeneratingPdf ? 'Generating PDF...' : 'Download Official PDF'}</span>
-            </button>
+            <PdfDownloadButton
+              farm={selectedFarm}
+              farmProfile={farmProfile}
+              analysisData={lastSoilAnalysis}
+              recommendations={adviceResult}
+            />
           )}
 
           {selectedFarm && (
@@ -396,7 +377,7 @@ export default function PlantingAdvisorAgentPage() {
               <span>•</span>
               <span>{t('Area', 'Area')}: <strong className="text-gray-900">{areaDisplay}</strong></span>
               <span>•</span>
-              <span className="badge badge-green">{t('Cadastral Verified', 'Cadastral Verified')}</span>
+              <span className="badge badge-green">{t('Boundary Verified', 'Boundary Verified')}</span>
             </div>
           )}
         </div>
@@ -447,7 +428,7 @@ export default function PlantingAdvisorAgentPage() {
               ) : (
                 <span>
                   <strong>{t('Complete Your Farm Profile', 'Complete Your Farm Profile')}:</strong>{' '}
-                  Add your target crop, irrigation system, and past fertilization to fine-tune Gemini planting recommendations.
+                  Add your target crop, irrigation system, and past fertilization to tailor your planting recommendations.
                 </span>
               )}
             </div>
@@ -580,7 +561,7 @@ export default function PlantingAdvisorAgentPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-100">
               <div className="space-y-1">
                 <span className="text-xs font-bold uppercase tracking-wider text-teal-800">
-                  {t('Agronomic Recommendation Engine', 'Agronomic Recommendation Engine')}
+                  {t('Crop & Fertilizer Recommendations', 'Crop & Fertilizer Recommendations')}
                 </span>
                 <h2 className="text-2xl font-bold text-gray-900">
                   {selectedFarm?.name} — {season} {t('Crop Suitability Portfolio', 'Crop Suitability Portfolio')}
@@ -730,14 +711,14 @@ export default function PlantingAdvisorAgentPage() {
                   {t('Ready to print or save an official two-page report with this guidance?', 'Ready to print or save an official two-page report with this guidance?')}
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleDownloadPdf}
-                    disabled={isGeneratingPdf}
-                    className="btn btn-secondary border-emerald-300 text-emerald-900 hover:bg-emerald-50 text-xs px-3.5 py-2 rounded-xl font-semibold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Download className="w-4 h-4 text-emerald-700" />
-                    <span>{isGeneratingPdf ? 'Generating PDF...' : 'Download Official PDF Report'}</span>
-                  </button>
+                  {selectedFarm && (
+                    <PdfDownloadButton
+                      farm={selectedFarm}
+                      farmProfile={farmProfile}
+                      analysisData={lastSoilAnalysis}
+                      recommendations={adviceResult}
+                    />
+                  )}
 
                   <button
                     onClick={() => navigate(`/reports?farmId=${selectedFarm?.id || selectedFarmId || ''}`)}

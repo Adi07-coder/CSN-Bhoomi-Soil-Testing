@@ -80,7 +80,7 @@ export default function SatellitePage() {
             Satellite Field Greenness & Crop Growth View
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Monitor vegetation greenness (NDVI) and biomass growth trends across your field over time.
+            Monitor crop greenness and plant growth trends across your field over time.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -161,7 +161,7 @@ export default function SatellitePage() {
             className="btn-outline w-full text-sm flex items-center justify-center gap-2"
           >
             <Activity className="w-4 h-4 text-brand-600" />
-            Recalculate Indices
+            Refresh Satellite Check
           </button>
         </div>
       </div>
@@ -172,8 +172,8 @@ export default function SatellitePage() {
         <div className="space-y-4">
           <div className="card p-5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">NDVI Mean Index</span>
-              <span className="badge badge-green text-xs">Sentinel-2</span>
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Crop Greenness Score</span>
+              <span className="badge badge-green text-xs">Satellite</span>
             </div>
             <div className="text-3xl font-display font-extrabold text-gray-900 mb-1">
               {ndviMean.toFixed(3)}
@@ -186,7 +186,7 @@ export default function SatellitePage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="card p-4">
-              <div className="text-xs text-gray-500 font-medium">NDVI Min</div>
+              <div className="text-xs text-gray-500 font-medium">Minimum Greenness</div>
               <div className="text-lg font-bold text-gray-900 mt-1">
                 {latestAnalysis?.ndvi_min?.toFixed(3) ?? '0.220'}
               </div>
@@ -194,7 +194,7 @@ export default function SatellitePage() {
             </div>
 
             <div className="card p-4">
-              <div className="text-xs text-gray-500 font-medium">NDVI Max</div>
+              <div className="text-xs text-gray-500 font-medium">Peak Greenness</div>
               <div className="text-lg font-bold text-gray-900 mt-1">
                 {latestAnalysis?.ndvi_max?.toFixed(3) ?? '0.780'}
               </div>
@@ -210,29 +210,29 @@ export default function SatellitePage() {
             </div>
 
             <div className="card p-4">
-              <div className="text-xs text-gray-500 font-medium">Valid Pixels</div>
+              <div className="text-xs text-gray-500 font-medium">Clear Sky Area</div>
               <div className="text-lg font-bold text-gray-900 mt-1">
                 {latestAnalysis?.valid_pixel_pct ? `${latestAnalysis.valid_pixel_pct.toFixed(0)}%` : '96%'}
               </div>
-              <div className="text-[10px] text-brand-600 font-medium mt-0.5">High coverage confidence</div>
+              <div className="text-[10px] text-brand-600 font-medium mt-0.5">Clear view of your field</div>
             </div>
           </div>
 
           <div className="card p-4 bg-gray-50 border border-gray-200">
             <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wider mb-2">
-              Auxiliary Multispectral Indices
+              Crop Moisture & Growth Indicators
             </h3>
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center py-1 border-b border-gray-200">
-                <span className="text-gray-600">NDWI (Moisture Index)</span>
+                <span className="text-gray-600">Crop Moisture</span>
                 <span className="font-semibold text-gray-900">0.312 (Adequate)</span>
               </div>
               <div className="flex justify-between items-center py-1 border-b border-gray-200">
-                <span className="text-gray-600">EVI (Enhanced Vegetation)</span>
+                <span className="text-gray-600">Plant Growth</span>
                 <span className="font-semibold text-gray-900">0.428 (Healthy)</span>
               </div>
               <div className="flex justify-between items-center py-1">
-                <span className="text-gray-600">SAVI (Soil-Adjusted)</span>
+                <span className="text-gray-600">Soil-Adjusted Greenness</span>
                 <span className="font-semibold text-gray-900">0.385 (Good)</span>
               </div>
             </div>
@@ -244,11 +244,11 @@ export default function SatellitePage() {
           <div className="card p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-display font-semibold text-gray-900">NDVI Temporal Trajectory</h2>
-                <p className="text-xs text-gray-500">Biomass progression across past acquisition windows</p>
+                <h2 className="text-base font-display font-semibold text-gray-900">Crop Greenness Over Time</h2>
+                <p className="text-xs text-gray-500">Plant growth progress across recent satellite passes</p>
               </div>
               <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
-                60-Day Revisit
+                60-Day History
               </span>
             </div>
 
@@ -265,7 +265,7 @@ export default function SatellitePage() {
                   <XAxis dataKey="date" stroke="#94a3b8" fontSize={12} tickLine={false} />
                   <YAxis domain={[0, 1]} stroke="#94a3b8" fontSize={12} tickLine={false} />
                   <Tooltip
-                    formatter={(val: any) => [Number(val).toFixed(3), 'NDVI']}
+                    formatter={(val: any) => [Number(val).toFixed(3), 'Greenness']}
                     contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '12px' }}
                   />
                   <Area
@@ -285,17 +285,17 @@ export default function SatellitePage() {
           <div className="card p-5">
             <h3 className="text-sm font-display font-semibold text-gray-900 mb-3 flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-brand-600" />
-              Acquisition Log
+              Satellite History
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-gray-100 text-left text-gray-500 uppercase font-semibold">
                     <th className="pb-2">Date</th>
-                    <th className="pb-2">NDVI Mean</th>
+                    <th className="pb-2">Greenness</th>
                     <th className="pb-2">Cloud %</th>
                     <th className="pb-2">Status</th>
-                    <th className="pb-2">Mode</th>
+                    <th className="pb-2">Source</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -312,9 +312,9 @@ export default function SatellitePage() {
                         </td>
                         <td className="py-2.5">
                           {a.is_demo ? (
-                            <span className="badge badge-amber text-[10px]">Synthetic Demo</span>
+                            <span className="badge badge-amber text-[10px]">Sample Data</span>
                           ) : (
-                            <span className="badge badge-blue text-[10px]">Sentinel-2 L2A</span>
+                            <span className="badge badge-blue text-[10px]">Satellite</span>
                           )}
                         </td>
                       </tr>
@@ -322,7 +322,7 @@ export default function SatellitePage() {
                   ) : (
                     <tr>
                       <td colSpan={5} className="py-4 text-center text-gray-400 italic">
-                        No previous acquisitions found. Trigger an analysis above to fetch latest tiles.
+                        No previous satellite checks found. Click Refresh Satellite Check above to view latest data.
                       </td>
                     </tr>
                   )}

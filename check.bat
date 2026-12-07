@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title "AI Bhoomi - Comprehensive System Integrity and Automated Test Suite"
+title "CSN Bhoomi - Comprehensive System Integrity and Automated Test Suite"
 
 echo ======================================================================
-echo    AI BHOOMI - FULL SYSTEM INTEGRITY, SECURITY AND TEST CHECKER
+echo    CSN BHOOMI - FULL SYSTEM INTEGRITY, SECURITY AND TEST CHECKER
 echo ======================================================================
 echo Timestamp: %DATE% %TIME%
 echo Root Directory: %~dp0
@@ -53,7 +53,7 @@ echo.
 
 echo ======================================================================
 echo [SUCCESS] ALL SYSTEM CHECKS AND TESTS PASSED SUCCESSFULLY!
-echo AI Bhoomi is 100 percent verified, secure, and ready for operation.
+echo CSN Bhoomi is 100 percent verified, secure, and ready for operation.
 echo ======================================================================
 echo.
 pause

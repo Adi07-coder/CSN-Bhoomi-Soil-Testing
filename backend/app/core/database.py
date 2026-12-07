@@ -88,7 +88,7 @@ def get_active_database_url() -> str:
 
     # In development/test, if DATABASE_URL is not set or defaults to sqlite
     if not raw_url:
-        raw_url = "sqlite+aiosqlite:///./aibhoomi.db"
+        raw_url = "sqlite+aiosqlite:///./csnbhoomi.db"
 
     return normalize_database_url(raw_url)
 
@@ -123,6 +123,50 @@ class Base(DeclarativeBase):
     pass
 
 
+def _ensure_translation_columns(sync_conn) -> None:
+    """Safely add Hindi/Marathi translation columns to existing users and farms tables."""
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(sync_conn)
+    table_columns_map = {
+        "users": [
+            ("full_name_hi", "VARCHAR(255)"),
+            ("full_name_mr", "VARCHAR(255)"),
+            ("state_hi", "VARCHAR(100)"),
+            ("state_mr", "VARCHAR(100)"),
+            ("district_hi", "VARCHAR(100)"),
+            ("district_mr", "VARCHAR(100)"),
+        ],
+        "farms": [
+            ("name_hi", "VARCHAR(255)"),
+            ("name_mr", "VARCHAR(255)"),
+            ("owner_name_hi", "VARCHAR(255)"),
+            ("owner_name_mr", "VARCHAR(255)"),
+            ("state_hi", "VARCHAR(100)"),
+            ("state_mr", "VARCHAR(100)"),
+            ("district_hi", "VARCHAR(100)"),
+            ("district_mr", "VARCHAR(100)"),
+            ("taluka_hi", "VARCHAR(100)"),
+            ("taluka_mr", "VARCHAR(100)"),
+            ("village_hi", "VARCHAR(100)"),
+            ("village_mr", "VARCHAR(100)"),
+            ("notes_hi", "TEXT"),
+            ("notes_mr", "TEXT"),
+        ],
+    }
+
+    existing_tables = set(inspector.get_table_names())
+    for table_name, cols in table_columns_map.items():
+        if table_name not in existing_tables:
+            continue
+        existing_cols = {c["name"] for c in inspector.get_columns(table_name)}
+        for col_name, col_type in cols:
+            if col_name not in existing_cols:
+                sync_conn.execute(
+                    text(f"ALTER TABLE {table_name} ADD COLUMN {col_name} {col_type}")
+                )
+
+
 async def init_db() -> None:
     """Create extensions (PostgreSQL) and tables on startup."""
     import app.models  # noqa: F401 — registers all models on Base.metadata
@@ -139,6 +183,7 @@ async def init_db() -> None:
                     ext_err,
                 )
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_ensure_translation_columns)
 
 
 async def get_db() -> AsyncSession:  # type: ignore[return]

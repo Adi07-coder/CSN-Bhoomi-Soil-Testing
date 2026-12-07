@@ -1,7 +1,7 @@
-# AI Bhoomi — Observability and Monitoring
+# CSN Bhoomi — Observability and Monitoring
 
 **Document ID**: TECH-OBS-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
@@ -9,7 +9,7 @@
 
 ## 1. Observability Overview
 
-AI Bhoomi implements structured logging, audit trails, and health probes to maintain system transparency and diagnose issues across user sessions and ML model inferences.
+CSN Bhoomi implements structured logging, audit trails, and health probes to maintain system transparency and diagnose issues across user sessions and ML model inferences.
 
 ---
 
@@ -41,7 +41,7 @@ class AuditLog(Base):
 
 | Probe Endpoint | Purpose | Healthy Response | Unhealthy Action |
 |:---|:---|:---|:---|
-| `GET /health` | Liveness & Readiness probe for Docker / Kubernetes | `{"status": "ok", "app": "AI Bhoomi", "version": "1.0.0"}` | Restart container if non-responsive for 3 consecutive checks (30s interval). |
+| `GET /health` | Liveness & Readiness probe for Docker / Kubernetes | `{"status": "ok", "app": "CSN Bhoomi", "version": "1.0.0"}` | Restart container if non-responsive for 3 consecutive checks (30s interval). |
 | `GET /api/v1/geo/providers/status` | External geocoding and map tile provider connectivity | `{"geocoding_status": "operational", "tile_layers": {...}}` | Alert operations if external provider latency exceeds 3000ms. |
 
 ---

@@ -217,6 +217,12 @@
 }
 
 /* ── Leaflet override ─────────────────────────────────────────────────── */
+.custom-vertex-marker,
+.custom-gps-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
 .leaflet-container {
   border-radius: 1rem;
   font-family: inherit;

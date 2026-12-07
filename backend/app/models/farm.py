@@ -32,14 +32,26 @@ class Farm(Base):
 
     # Identity
     name: Mapped[str] = mapped_column(String(255), nullable=False)
+    name_hi: Mapped[str | None] = mapped_column(String(255))
+    name_mr: Mapped[str | None] = mapped_column(String(255))
     owner_name: Mapped[str | None] = mapped_column(String(255))
+    owner_name_hi: Mapped[str | None] = mapped_column(String(255))
+    owner_name_mr: Mapped[str | None] = mapped_column(String(255))
     land_record_ref: Mapped[str | None] = mapped_column(String(255))
 
     # Location
     state: Mapped[str] = mapped_column(String(100), nullable=False, default="Maharashtra")
+    state_hi: Mapped[str | None] = mapped_column(String(100))
+    state_mr: Mapped[str | None] = mapped_column(String(100))
     district: Mapped[str | None] = mapped_column(String(100))
+    district_hi: Mapped[str | None] = mapped_column(String(100))
+    district_mr: Mapped[str | None] = mapped_column(String(100))
     taluka: Mapped[str | None] = mapped_column(String(100))
+    taluka_hi: Mapped[str | None] = mapped_column(String(100))
+    taluka_mr: Mapped[str | None] = mapped_column(String(100))
     village: Mapped[str | None] = mapped_column(String(100))
+    village_hi: Mapped[str | None] = mapped_column(String(100))
+    village_mr: Mapped[str | None] = mapped_column(String(100))
     latitude: Mapped[float | None] = mapped_column(Float)
     longitude: Mapped[float | None] = mapped_column(Float)
 
@@ -52,6 +64,8 @@ class Farm(Base):
 
     status: Mapped[str] = mapped_column(String(20), default=FarmStatus.ACTIVE.value, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text)
+    notes_hi: Mapped[str | None] = mapped_column(Text)
+    notes_mr: Mapped[str | None] = mapped_column(Text)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)

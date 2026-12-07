@@ -1,7 +1,7 @@
-# AI Bhoomi — Codebase Reference & Technical Directory
+# CSN Bhoomi — Codebase Reference & Technical Directory
 
 **Document ID**: ARCH-CODE-002  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: VERIFIED & COMPLETE  
 **Audience**: Software Engineers, Technical Leads, Onboarding Developers  
@@ -11,7 +11,7 @@
 ## 1. Repository Directory Structure
 
 ```
-ai-bhoomi/
+csn-bhoomi/
 ├── .env.example                      # Production & Development environment template
 ├── .gitignore                        # Git exclusion rules
 ├── docker-compose.yml                # Multi-container orchestration (FastAPI + PostGIS + Frontend)

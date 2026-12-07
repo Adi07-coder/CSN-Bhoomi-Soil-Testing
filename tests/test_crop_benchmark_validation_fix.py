@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-AI Bhoomi — Section 8 Crop Recommendation and Soil Benchmark Validation Test Suite
+CSN Bhoomi — Section 8 Crop Recommendation and Soil Benchmark Validation Test Suite
 Tests all 9 mandatory requirements from the Crop Recommendation and Benchmark Validation Fix.
 """
 import unittest

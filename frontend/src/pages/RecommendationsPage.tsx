@@ -103,7 +103,7 @@ export default function RecommendationsPage() {
             <Sprout className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-gray-900 text-sm">AI Agriculture Agent: Farming Assistant</h3>
+            <h3 className="font-bold text-gray-900 text-sm">Farming Assistant</h3>
             <p className="text-xs text-gray-600">Want interactive season & water guidance, crop rotation checks, and standard 50kg bag calculations?</p>
           </div>
         </div>
@@ -218,7 +218,7 @@ export default function RecommendationsPage() {
                   Calculated for {farmHa.toFixed(2)} ha ({farmAcres.toFixed(1)} acres) based on farm soil test records.
                 </p>
               </div>
-              <span className="badge badge-green text-xs">STCR Balanced Formula</span>
+              <span className="badge badge-green text-xs">Balanced Formula</span>
             </div>
 
             {/* N-P-K summary pills */}
@@ -318,7 +318,7 @@ export default function RecommendationsPage() {
             </h3>
             <ul className="text-xs text-emerald-800 space-y-1.5 list-disc list-inside">
               <li>Incorporate well-decomposed Farm Yard Manure (FYM) or compost @ 10-12 tonnes/ha before sowing to elevate organic carbon.</li>
-              <li>Apply Zinc Sulphate (ZnSO₄) @ 20-25 kg/ha if DTPA-extractable Zinc is below 0.6 mg/kg. Do not mix directly with DAP.</li>
+              <li>Apply Zinc Sulphate (ZnSO₄) @ 20-25 kg/ha if available Zinc is below 0.6 mg/kg. Do not mix directly with DAP.</li>
               <li>For black soils with calcareous tendencies, foliar spray of 0.5% FeSO₄ + 0.1% citric acid helps counter iron chlorosis.</li>
             </ul>
           </div>
@@ -383,15 +383,10 @@ export default function RecommendationsPage() {
           </div>
 
           <div className="card p-4 bg-gray-50 border border-gray-200 text-xs text-gray-600">
-            <h4 className="font-bold text-gray-800 mb-1">Calculation Methodology</h4>
+            <h4 className="font-bold text-gray-800 mb-1">Calculation Basis</h4>
             <p className="text-[11px] leading-relaxed">
-              Based on Maharashtra State Agricultural University (MPKV Rahuri / PDKV Akola) targeted yield equations:
+              Based on Maharashtra State Agricultural University (MPKV Rahuri / PDKV Akola) recommended fertilizer guidelines tailored to your soil test values and target yield.
             </p>
-            <code className="block mt-2 p-2 bg-white rounded border border-gray-200 text-[10px] text-gray-700 font-mono">
-              FN = a × T - b × SN<br />
-              FP₂O₅ = c × T - d × SP<br />
-              FK₂O = e × T - f × SK
-            </code>
           </div>
         </div>
       </div>

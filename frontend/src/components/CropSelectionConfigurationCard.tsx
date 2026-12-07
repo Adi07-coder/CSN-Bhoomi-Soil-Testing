@@ -94,13 +94,13 @@ export default function CropSelectionConfigurationCard({
     : (currentFarm ? 'regional_reference_data' : 'demo_data_not_real_measurement');
 
   const provenanceBadgeText = soilMeasurements
-    ? 'Model-estimated value (v1.0.0)'
-    : (currentFarm ? 'Regional reference data' : 'Demo data — not a real soil measurement');
+    ? 'Estimated value'
+    : (currentFarm ? 'Regional reference data' : 'Sample data — not a real soil measurement');
 
-  // Execute Gemini Crop Recommendation
+  // Execute Crop Recommendation
   const handleRecommendCrops = async () => {
     if (authoritativeAreaAcres <= 0 && !geometry && !currentFarm) {
-      setErrorMsg('Please select an authoritative farm record or delineate a field polygon on the map before requesting crop recommendations.');
+      setErrorMsg('Please select a saved farm or mark a field boundary on the map before requesting crop recommendations.');
       return;
     }
 
@@ -148,7 +148,7 @@ export default function CropSelectionConfigurationCard({
 
       if (!resp.ok) {
         const errorData = await resp.json().catch(() => ({}));
-        throw new Error(errorData.detail || `Server responded with ${resp.status}`);
+        throw new Error(errorData.detail || 'Unable to get crop recommendations right now. Please try again.');
       }
 
       const data = await resp.json();
@@ -214,7 +214,7 @@ export default function CropSelectionConfigurationCard({
             {t('Soil Type', 'Soil Type')}: <strong>{activeSoilType}</strong>
           </div>
           <div className="text-[10px] text-gray-400">
-            {soilMeasurements ? t('Model estimate; accredited lab testing recommended for high-value crops.', 'Model estimate; accredited lab testing recommended for high-value crops.') : t('Regional agricultural dataset applied.', 'Regional agricultural dataset applied.')}
+            {soilMeasurements ? t('Estimated value; lab testing recommended for high-value crops.', 'Estimated value; lab testing recommended for high-value crops.') : t('Regional agricultural data applied.', 'Regional agricultural data applied.')}
           </div>
         </div>
 
@@ -228,7 +228,7 @@ export default function CropSelectionConfigurationCard({
             ICAR-IISS Bhopal & MPKV Rahuri
           </div>
           <div className="text-[11px] text-gray-500">
-            Standard: Walkley-Black OC, Olsen P, Alkaline Permanganate N, DTPA Micronutrients
+            Standard: Organic Carbon, Phosphorus, Nitrogen & Micronutrients
           </div>
           <div className="text-[10px] text-emerald-700 font-medium">
             {t('Verified regional agronomic standards active', 'Verified regional agronomic standards active')}
@@ -407,7 +407,7 @@ export default function CropSelectionConfigurationCard({
                 </span>
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                    {t('AI Farming Assistant', 'AI Farming Assistant')}
+                    {t('Smart Farming Assistant', 'Smart Farming Assistant')}
                   </h4>
                   <span className="text-[11px] text-emerald-100/70">
                     {t('Field Area', 'Field Area')}: {analysisResult.area_acres ? `${analysisResult.area_acres.toFixed(2)} Acres` : `${authoritativeAreaAcres.toFixed(2)} Acres`} | {analysisResult.season} {t('Season', 'Season')}
@@ -421,7 +421,9 @@ export default function CropSelectionConfigurationCard({
                   ? 'bg-blue-500/20 text-blue-200 border-blue-400/30'
                   : 'bg-amber-500/20 text-amber-200 border-amber-400/30'
               }`}>
-                {analysisResult.validation_summary?.final_status?.replace(/_/g, ' ').toUpperCase() || 'PRELIMINARY ASSESSMENT'}
+                {analysisResult.validation_summary?.final_status === 'evidence_validation_passed'
+                  ? 'VERIFIED GUIDELINES'
+                  : 'PRELIMINARY ASSESSMENT'}
               </span>
             </div>
             
@@ -486,7 +488,7 @@ export default function CropSelectionConfigurationCard({
                       </div>
                       {crop.supporting_evidence_ids?.length > 0 && (
                         <div>
-                          <strong>Verified Source IDs:</strong> {crop.supporting_evidence_ids.join(', ')}
+                          <strong>Reference:</strong> {crop.supporting_evidence_ids.join(', ')}
                         </div>
                       )}
                     </div>
@@ -529,10 +531,10 @@ export default function CropSelectionConfigurationCard({
             <div className="px-4 py-2.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
               <h5 className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
                 <Table className="w-3.5 h-3.5 text-brand-600" />
-                Soil Fertility & Micronutrient Benchmark Verification (Single Authoritative Registry)
+                Soil Health & Micronutrient Reference Table
               </h5>
               <span className="text-[10px] text-gray-500">
-                ICAR-IISS National Standards (v2024.1)
+                ICAR-IISS National Standards
               </span>
             </div>
 
@@ -545,7 +547,7 @@ export default function CropSelectionConfigurationCard({
                     <th className="p-2.5">Standard Range</th>
                     <th className="p-2.5">Soil Test Method</th>
                     <th className="p-2.5">Evaluation Status</th>
-                    <th className="p-2.5">Official Document ID</th>
+                    <th className="p-2.5">Reference ID</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -583,23 +585,23 @@ export default function CropSelectionConfigurationCard({
             <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-1.5">
               <div className="font-bold text-gray-900 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-brand-600" />
-                Deterministic Evidence Checks
+                Quality & Accuracy Checks
               </div>
               <div className="text-[11px] text-gray-600 space-y-1">
-                <div>• Area calculation verified: <strong>{analysisResult.area_acres || authoritativeAreaAcres} Acres</strong> (Geodesic WGS-84)</div>
-                <div>• Crop seasonal compatibility: <strong>Verified against MPKV Rahuri catalogue</strong></div>
-                <div>• Source references: <strong>{analysisResult.benchmark_checks?.filter((b: any) => b.validation_status === 'validated').length || 0} authoritative benchmarks verified</strong></div>
+                <div>• Field area verified: <strong>{analysisResult.area_acres || authoritativeAreaAcres} Acres</strong></div>
+                <div>• Crop seasonal compatibility: <strong>Verified against regional agricultural catalogue</strong></div>
+                <div>• Standard references: <strong>{analysisResult.benchmark_checks?.filter((b: any) => b.validation_status === 'validated').length || 0} soil standards checked</strong></div>
               </div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
               <div className="font-bold text-emerald-900 flex items-center gap-1.5">
                 <ShieldAlert className="w-3.5 h-3.5 text-emerald-600" />
-                Anti-Hallucination Guardrail Execution
+                Safe & Honest Recommendations
               </div>
               <p className="text-[11px] text-emerald-800 leading-relaxed">
-                Zero synthetic yield or profit claims. Missing soil test measurements prevent unverified definitive classifications.
-                Status: <strong>{analysisResult.validation_summary?.final_status?.replace(/_/g, ' ') || 'Preliminary'}</strong>.
+                No exaggerated yield or profit claims. Missing soil test measurements are clearly noted.
+                Status: <strong>{analysisResult.validation_summary?.final_status === 'evidence_validation_passed' ? 'Verified' : 'Preliminary'}</strong>.
               </p>
             </div>
           </div>

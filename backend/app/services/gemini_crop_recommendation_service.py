@@ -28,7 +28,7 @@ logger = logging.getLogger("uvicorn.error")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODELS = ["models/gemini-2.5-flash", "models/gemini-flash-latest"]
 
-SYSTEM_PROMPT_EN = """You are an agricultural decision-support assistant for AI Bhoomi.
+SYSTEM_PROMPT_EN = """You are an agricultural decision-support assistant for CSN Bhoomi.
 Recommend crops ONLY using the validated farm information, supplied soil-fertility benchmarks, and verified agricultural references included in the request.
 Do NOT invent soil measurements, benchmark values, source IDs, crop requirements, or citations.
 Do NOT cite any source ID that is not explicitly present in the supplied evidence package.
@@ -59,7 +59,7 @@ Return strictly structured JSON in this format:
   "next_steps": ["Recommended laboratory tests or field practices"]
 }"""
 
-SYSTEM_PROMPT_HI = """You are an agricultural decision-support assistant for AI Bhoomi (कृषि आसूचना सहायक).
+SYSTEM_PROMPT_HI = """You are an agricultural decision-support assistant for CSN Bhoomi (कृषि आसूचना सहायक).
 Recommend crops ONLY using the validated farm information, supplied soil-fertility benchmarks, and verified agricultural references included in the request.
 Write all reasons, water requirements, constraints, and next steps in natural, clear agricultural Hindi (हिन्दी).
 Do NOT invent soil measurements, benchmark values, source IDs, crop requirements, or citations.

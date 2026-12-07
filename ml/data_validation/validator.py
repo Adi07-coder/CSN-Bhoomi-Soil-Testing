@@ -1,5 +1,5 @@
 """
-Soil Data Validation Module for AI Bhoomi ML Pipeline.
+Soil Data Validation Module for CSN Bhoomi ML Pipeline.
 Validates input parameter ranges against agronomic physical limits.
 """
 from typing import Dict, Any, Tuple, List

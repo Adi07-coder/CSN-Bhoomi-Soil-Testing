@@ -1,5 +1,5 @@
 """
-End-to-End API Integration Verification for all AI Bhoomi backend services.
+End-to-End API Integration Verification for all CSN Bhoomi backend services.
 """
 import pytest
 import httpx
@@ -15,7 +15,7 @@ async def test_full_system_workflow():
 
         # 2. Register
         reg_payload = {
-            "email": "e2e_farmer@aibhoomi.in",
+            "email": "e2e_farmer@csnbhoomi.in",
             "password": "FarmerPassword@123",
             "full_name": "E2E Farmer",
             "state": "Maharashtra",
@@ -26,7 +26,7 @@ async def test_full_system_workflow():
 
         # 3. Login
         login_payload = {
-            "email": "e2e_farmer@aibhoomi.in",
+            "email": "e2e_farmer@csnbhoomi.in",
             "password": "FarmerPassword@123"
         }
         r = await client.post("/api/v1/auth/login", json=login_payload)
@@ -37,7 +37,7 @@ async def test_full_system_workflow():
         # 4. Auth Me
         r = await client.get("/api/v1/auth/me", headers=headers)
         assert r.status_code == 200
-        assert r.json()["email"] == "e2e_farmer@aibhoomi.in"
+        assert r.json()["email"] == "e2e_farmer@csnbhoomi.in"
 
         # 5. Create Farm
         farm_payload = {

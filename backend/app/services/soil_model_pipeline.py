@@ -151,9 +151,9 @@ def predict_soil_properties(lat: float, lon: float, district: str = "Pune", crop
     zn_rec = 10 if zn_val < 0.7 else 0
     compost_rec = 4.5 if oc_val < 0.5 else (3.0 if oc_val < 0.75 else 2.0)
 
-    model_ver = "aibhoomi-soil-v1.0.0"
+    model_ver = "csnbhoomi-soil-v1.0.0"
     if bundle and hasattr(bundle, "get"):
-        model_ver = bundle.get("version", "aibhoomi-soil-v1.0.0")
+        model_ver = bundle.get("version", "csnbhoomi-soil-v1.0.0")
 
     return {
         "model_version": model_ver,

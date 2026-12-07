@@ -1,7 +1,7 @@
-# AI Bhoomi — Agricultural & Technical Glossary
+# CSN Bhoomi — Agricultural & Technical Glossary
 
 **Document ID**: DEV-GLOSS-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 
 ---

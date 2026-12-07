@@ -1,7 +1,7 @@
-# AI Bhoomi — GIS and Geospatial Pipeline Specification
+# CSN Bhoomi — GIS and Geospatial Pipeline Specification
 
 **Document ID**: TECH-GIS-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
@@ -9,7 +9,7 @@
 
 ## 1. Geospatial Workflow & Architecture
 
-The AI Bhoomi GIS pipeline handles vector boundary ingestion, ellipsoidal geodesic calculation, administrative reverse geocoding, and raster satellite composite alignment.
+The CSN Bhoomi GIS pipeline handles vector boundary ingestion, ellipsoidal geodesic calculation, administrative reverse geocoding, and raster satellite composite alignment.
 
 ```mermaid
 graph TD
@@ -43,7 +43,7 @@ graph TD
 In standard planar Cartesian coordinates, area is computed as `0.5 * |sum(x_i * y_{i+1} - x_{i+1} * y_i)|`. In geographic coordinates (`latitude, longitude` in degrees), 1 degree of longitude at the equator (~111 km) is substantially different from 1 degree of longitude at Nagpur or Pune (lat ~20°N, ~104 km). Calculating degree-squared values results in immense geometric distortion.
 
 ### 2.2 Implemented WGS84 Algorithm
-AI Bhoomi utilizes `pyproj.Geod(ellps="WGS84")` and `_pure_python_polygon_area_sqm()` based on Chamberlain and Duquette's spherical polygon surface area integration:
+CSN Bhoomi utilizes `pyproj.Geod(ellps="WGS84")` and `_pure_python_polygon_area_sqm()` based on Chamberlain and Duquette's spherical polygon surface area integration:
 ```python
 # Geodesic area calculation on WGS84 Ellipsoid
 area_m2 = abs(GEOD.geometry_area_perimeter(geom)[0])

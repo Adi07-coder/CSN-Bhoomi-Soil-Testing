@@ -36,7 +36,7 @@ const SEASON_COLOURS: Record<string, string> = {
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { t, tField } = useLanguage();
   const navigate = useNavigate();
   const { setSelectedFarmId, lastSoilAnalysis } = useActiveFarm();
 
@@ -73,7 +73,8 @@ export default function DashboardPage() {
     ? t('greetings.afternoon', 'Good afternoon') 
     : t('greetings.evening', 'Good evening');
 
-  const farmerName = user?.full_name?.split(' ')[0] || user?.email?.split('@')[0] || t('greetings.farmer', 'Farmer');
+  const localizedFullName = user?.full_name ? tField(user, 'full_name') : '';
+  const farmerName = localizedFullName?.split(' ')[0] || user?.email?.split('@')[0] || t('greetings.farmer', 'Farmer');
 
   // Next recommended action logic
   const topFarm = farms.length > 0 ? farms[0] : null;
@@ -257,7 +258,7 @@ export default function DashboardPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#166534]" />
-            <span>{t('AI Agriculture Agents', 'AI Agriculture Agents')}</span>
+            <span>{t('Farm Assistants', 'Farm Assistants')}</span>
           </h2>
           <span className="text-xs text-gray-400">
             {t('Two specialized tools connected to your farms', 'Two specialized tools connected to your farms')}
@@ -265,7 +266,7 @@ export default function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Agent 1 Card */}
+          {/* Assistant 1 Card */}
           <div className="p-5 rounded-2xl bg-white border border-[#DCE5DD] shadow-xs flex items-center justify-between gap-4 hover:border-emerald-300 transition-all">
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-12 h-12 rounded-xl bg-emerald-100 text-[#166534] flex items-center justify-center flex-shrink-0">
@@ -273,13 +274,13 @@ export default function DashboardPage() {
               </div>
               <div className="min-w-0">
                 <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-md">
-                  Agent 1
+                  Assistant 1
                 </span>
                 <h3 className="text-sm font-bold text-gray-900 mt-1 truncate">
                   {t('Soil Analysis', 'Soil Analysis')}
                 </h3>
                 <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">
-                  {t('Soil fertility score, N-P-K, pH, and ICAR nutrient diagnostic ratings.', 'Soil fertility score, N-P-K, pH, and ICAR nutrient diagnostic ratings.')}
+                  {t('Soil fertility score, N-P-K, pH, and standard nutrient ratings.', 'Soil fertility score, N-P-K, pH, and standard nutrient ratings.')}
                 </p>
               </div>
             </div>
@@ -293,7 +294,7 @@ export default function DashboardPage() {
             </Link>
           </div>
 
-          {/* Agent 2 Card */}
+          {/* Assistant 2 Card */}
           <div className="p-5 rounded-2xl bg-white border border-[#DCE5DD] shadow-xs flex items-center justify-between gap-4 hover:border-teal-300 transition-all">
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0">
@@ -301,7 +302,7 @@ export default function DashboardPage() {
               </div>
               <div className="min-w-0">
                 <span className="text-[10px] bg-teal-100 text-teal-800 font-bold px-2 py-0.5 rounded-md">
-                  Agent 2
+                  Assistant 2
                 </span>
                 <h3 className="text-sm font-bold text-gray-900 mt-1 truncate">
                   {t('Planting Advisor', 'Planting Advisor')}
@@ -354,10 +355,10 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <h3 className="font-bold text-gray-900 text-sm leading-tight">
-                            {farm.name}
+                            {tField(farm, 'name')}
                           </h3>
                           <p className="text-[11px] text-gray-400 mt-0.5">
-                            {farm.village ? `${farm.village}, ` : ''}{farm.district || 'Maharashtra'}
+                            {farm.village ? `${tField(farm, 'village')}, ` : ''}{tField(farm, 'district', 'Maharashtra')}
                           </p>
                         </div>
                       </div>
@@ -379,7 +380,7 @@ export default function DashboardPage() {
                       <div>
                         <span className="text-[10px] text-gray-400 block">{t('Location', 'Location')}</span>
                         <span className="text-gray-800 text-xs truncate block">
-                          {farm.district || 'Maharashtra'}
+                          {tField(farm, 'district', 'Maharashtra')}
                         </span>
                       </div>
                     </div>
@@ -453,7 +454,7 @@ export default function DashboardPage() {
                 {t('No reports generated yet', 'No reports generated yet')}
               </p>
               <p className="text-xs text-gray-400 mt-1">
-                {t('Generate your first advisory dossier from the Reports page.', 'Generate your first advisory dossier from the Reports page.')}
+                {t('Generate your first farm report from the Reports page.', 'Generate your first farm report from the Reports page.')}
               </p>
             </div>
             <Link
@@ -495,7 +496,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-gray-900 truncate">
-                            {rep.title || t('Soil Intelligence Dossier', 'Soil Intelligence Dossier')}
+                            {rep.title || t('Soil Health Report', 'Soil Health Report')}
                           </p>
                           {/* Mobile only: farm + date */}
                           <p className="sm:hidden text-[10px] text-gray-400 mt-0.5">
@@ -504,11 +505,11 @@ export default function DashboardPage() {
                           {/* Source badge */}
                           {rep.contains_demo_data ? (
                             <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-200 mt-0.5">
-                              <AlertCircle className="w-2 h-2" /> Demo
+                              <AlertCircle className="w-2 h-2" /> Sample
                             </span>
                           ) : (
                             <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 mt-0.5">
-                              <CheckCircle2 className="w-2 h-2" /> Production
+                              <CheckCircle2 className="w-2 h-2" /> Verified
                             </span>
                           )}
                         </div>
@@ -517,7 +518,7 @@ export default function DashboardPage() {
                       {/* Farm */}
                       <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-600 max-w-[120px] truncate">
                         <Landmark className="w-3 h-3 text-gray-400 flex-shrink-0" />
-                        <span className="truncate">{repFarm?.name || '—'}</span>
+                        <span className="truncate">{repFarm ? tField(repFarm, 'name') : '—'}</span>
                       </div>
 
                       {/* Season */}

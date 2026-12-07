@@ -1,4 +1,4 @@
-# 🌱 AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform
+# 🌱 CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform
 
 [![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?logo=fastapi&logoColor=white)]()
@@ -9,7 +9,7 @@
 [![Test Suite](https://img.shields.io/badge/Tests-29%2F29%20Passed%20(100%25)-success.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)]()
 
-> **AI Bhoomi** is an enterprise-grade precision agriculture platform designed for Indian farmers, agronomists, and soil testing laboratories. It combines satellite GIS field demarcation, machine-learning soil fertility forecasting, Google Gemini AI reasoning, and Indian Council of Agricultural Research (ICAR-STCR) agronomic benchmarks to deliver hyper-localized soil diagnostics, crop suitability advice, and organic/chemical fertilizer prescription plans.
+> **CSN Bhoomi** is an enterprise-grade precision agriculture platform designed for Indian farmers, agronomists, and soil testing laboratories. It combines satellite GIS field demarcation, machine-learning soil fertility forecasting, Google Gemini AI reasoning, and Indian Council of Agricultural Research (ICAR-STCR) agronomic benchmarks to deliver hyper-localized soil diagnostics, crop suitability advice, and organic/chemical fertilizer prescription plans.
 
 ---
 
@@ -118,7 +118,7 @@ Soil-Testing/
 │   │   └── reports/                      # PDF template & advisory generators
 │   ├── run.py                            # Multi-port launcher (auto-switches 8000 -> 8001...)
 │   ├── requirements.txt                  # Python package dependencies
-│   ├── aibhoomi.db                       # Local SQLite database
+│   ├── csnbhoomi.db                       # Local SQLite database
 │   └── venv/                             # Virtual environment directory
 ├── frontend/                             # React 19 + TypeScript + Vite Frontend
 │   ├── src/
@@ -330,7 +330,7 @@ python tests/run_all_tests.py
 
 ## 🛡 Continuous Sentinel Monitoring
 
-AI Bhoomi includes an automated **System Sentinel** ([`scripts/system_sentinel.py`](file:///c:/Users/Aditya/Downloads/CLG_Project/Soil-Testing/scripts/system_sentinel.py)):
+CSN Bhoomi includes an automated **System Sentinel** ([`scripts/system_sentinel.py`](file:///c:/Users/Aditya/Downloads/CLG_Project/Soil-Testing/scripts/system_sentinel.py)):
 
 - Runs continuously in the background every **300 seconds (5 minutes)**.
 - Audits:
@@ -369,7 +369,8 @@ AI Bhoomi includes an automated **System Sentinel** ([`scripts/system_sentinel.p
 ---
 
 <p align="center">
-  <b>AI Bhoomi Platform</b> • Built with precision for sustainable Indian agriculture • © 2026
+  <b>CSN Bhoomi Platform</b> • Built with precision for sustainable Indian agriculture • © 2026
 </p>
-#   C S N - B h o o m i - S o i l - T e s t i n g  
+#   C S N - B h o o m i - S o i l - T e s t i n g 
+ 
  

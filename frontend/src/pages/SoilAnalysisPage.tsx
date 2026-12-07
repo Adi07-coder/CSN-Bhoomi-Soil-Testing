@@ -305,7 +305,7 @@ export default function SoilAnalysisPage() {
 
         <div>
 
-          <span className="font-semibold">Agricultural Advisory Note:</span> Soil nutrient levels directly govern crop yield potential and fertilizer response. Test results imported or logged here are cross-matched against ICAR STCR equations. Test samples should be renewed every 2 to 3 agricultural seasons.
+          <span className="font-semibold">Agricultural Advisory Note:</span> Soil nutrient levels directly govern crop yield potential and fertilizer response. Test results imported or logged here are cross-matched against standard agricultural guidelines. Test samples should be renewed every 2 to 3 agricultural seasons.
 
         </div>
 
@@ -318,15 +318,15 @@ export default function SoilAnalysisPage() {
             <FlaskConical className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-gray-900 text-sm">Dedicated AI Agriculture Agent: Soil Analysis</h3>
-            <p className="text-xs text-gray-600">Want an instant automated soil estimate for your field polygon before lab results arrive?</p>
+            <h3 className="font-bold text-gray-900 text-sm">Soil Analysis Assistant</h3>
+            <p className="text-xs text-gray-600">Want an instant soil estimate for your marked field before lab results arrive?</p>
           </div>
         </div>
         <a
           href={`/agents/soil-analysis${activeFarmId ? `?farmId=${activeFarmId}` : ''}`}
           className="btn btn-primary bg-[#166534] hover:bg-[#14532D] text-xs px-4 py-2 rounded-xl whitespace-nowrap self-start sm:self-auto"
         >
-          Open Soil Analysis Agent →
+          Open Soil Analysis Assistant →
         </a>
       </div>
 
@@ -524,7 +524,7 @@ export default function SoilAnalysisPage() {
 
                     {sample.is_demo && (
 
-                      <span className="badge badge-amber text-xs">Demo Dataset</span>
+                      <span className="badge badge-amber text-xs">Sample Data</span>
 
                     )}
 

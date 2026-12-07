@@ -1,7 +1,7 @@
-# AI Bhoomi — Operations & Incident Runbook
+# CSN Bhoomi — Operations & Incident Runbook
 
 **Document ID**: DEP-OPS-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: DevOps Engineers, Site Reliability Engineers, On-Call Support  
 **Version**: 1.0.0  
 **Status**: APPROVED  
@@ -19,16 +19,16 @@ curl -i http://localhost:8000/health
 curl -i http://localhost:8000/api/v1/geo/providers/status
 
 # Check Docker Container States
-docker ps --filter "name=aibhoomi"
+docker ps --filter "name=csnbhoomi"
 ```
 
 ### 1.2 Backing Up Relational Database
 ```bash
 # For PostgreSQL (Docker):
-docker exec -t aibhoomi_postgis pg_dump -U aibhoomi_user aibhoomi_prod | gzip > backup_$(date +%F_%T).sql.gz
+docker exec -t csnbhoomi_postgis pg_dump -U csnbhoomi_user csnbhoomi_prod | gzip > backup_$(date +%F_%T).sql.gz
 
 # For SQLite (Dev):
-cp ./ai_bhoomi_dev.db ./backups/ai_bhoomi_$(date +%F_%T).db
+cp ./csn_bhoomi_dev.db ./backups/csn_bhoomi_$(date +%F_%T).db
 ```
 
 ### 1.3 Restarting Services
@@ -48,7 +48,7 @@ docker-compose down && docker-compose up -d
 - **Symptom**: Farmer receives server error when managing farm parcels.
 - **Root Cause Check**: Database session lock or unhandled foreign key constraints.
 - **Triage Action**:
-  1. Inspect container logs: `docker logs --tail 100 aibhoomi_api`.
+  1. Inspect container logs: `docker logs --tail 100 csnbhoomi_api`.
   2. If foreign key constraint failure is logged, verify whether client invoked delete without `?cascade=true` on a farm with child reports.
   3. Ensure database connection pool is not exhausted (`max_connections` in Postgres).
 
@@ -66,6 +66,6 @@ docker-compose down && docker-compose up -d
 - **Triage Action**:
   ```bash
   # Execute instantaneous model rollback to previous validated version
-  curl -X POST http://localhost:8000/api/v1/models/aibhoomi-soil-v1.0.0/rollback \
+  curl -X POST http://localhost:8000/api/v1/models/csnbhoomi-soil-v1.0.0/rollback \
     -H "Authorization: Bearer $ADMIN_TOKEN"
   ```

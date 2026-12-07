@@ -24,15 +24,14 @@ import {
 import { format } from 'date-fns';
 import InteractiveFieldMap from '../components/InteractiveFieldMap';
 import FarmProfileWizardModal from '../components/FarmProfileWizardModal';
-import { generateSoilReportPdf } from '../utils/generateSoilReportPdf';
+import PdfDownloadButton from '../components/PdfDownloadButton';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function FarmDetailPage() {
   const { farmId } = useParams<{ farmId: string }>();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, tField } = useLanguage();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
   const { data: farm, isLoading: farmLoading, refetch: refetchFarm } = useQuery<Farm>({
     queryKey: ['farm', farmId],
@@ -55,22 +54,6 @@ export default function FarmDetailPage() {
     queryFn: () => soilApi.getSamplesForFarm(farmId!).then(r => r.data),
     enabled: !!farmId,
   });
-
-  const handleDownloadPdf = async () => {
-    if (!farm) return;
-    setIsGeneratingPdf(true);
-    try {
-      generateSoilReportPdf({
-        farm,
-        farmProfile: profile,
-      });
-    } catch (err) {
-      console.error('Failed to generate PDF:', err);
-      alert('Could not generate PDF report. Please try again.');
-    } finally {
-      setIsGeneratingPdf(false);
-    }
-  };
 
   if (farmLoading) {
     return (
@@ -97,7 +80,7 @@ export default function FarmDetailPage() {
           </Link>
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900">{farm.name}</h1>
+              <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900">{tField(farm, 'name')}</h1>
               <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                 farm.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-700'
               }`}>
@@ -105,7 +88,7 @@ export default function FarmDetailPage() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
-              {farm.village ? `${farm.village}, ` : ''}{farm.taluka ? `${farm.taluka}, ` : ''}{farm.district || 'Pune'}, {farm.state || 'Maharashtra'}
+              {farm.village ? `${tField(farm, 'village')}, ` : ''}{farm.taluka ? `${tField(farm, 'taluka')}, ` : ''}{tField(farm, 'district', 'Pune')}, {tField(farm, 'state', 'Maharashtra')}
             </p>
           </div>
         </div>
@@ -120,14 +103,7 @@ export default function FarmDetailPage() {
             <span>{profile ? 'Edit Farm Profile' : 'Complete Profile'}</span>
           </button>
 
-          <button
-            onClick={handleDownloadPdf}
-            disabled={isGeneratingPdf}
-            className="btn btn-secondary border-emerald-300 text-emerald-900 hover:bg-emerald-50 text-xs px-3.5 py-2 rounded-xl font-semibold flex items-center gap-1.5 cursor-pointer"
-          >
-            <Download className="w-4 h-4 text-emerald-700" />
-            <span>{isGeneratingPdf ? 'Generating PDF...' : 'Download Official PDF'}</span>
-          </button>
+          <PdfDownloadButton farm={farm} farmProfile={profile} />
 
           <button
             onClick={() => navigate(`/agents/soil-analysis?farmId=${farm.id}`)}
@@ -154,8 +130,8 @@ export default function FarmDetailPage() {
           <div className="card bg-white border border-[#DCE5DD] p-5 rounded-2xl shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="font-display font-bold text-gray-900 text-base">Field Geometry & Location</h2>
-                <p className="text-xs text-gray-500">Authoritative boundary from polygon coordinates</p>
+                <h2 className="font-display font-bold text-gray-900 text-base">Field Boundary & Location</h2>
+                <p className="text-xs text-gray-500">Saved farm boundary on the map</p>
               </div>
               {!farm.boundary_geojson ? (
                 <span className="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full flex items-center gap-1">
@@ -181,8 +157,8 @@ export default function FarmDetailPage() {
                   <Sprout className="w-5 h-5 text-amber-800" />
                 </div>
                 <div>
-                  <h2 className="font-display font-bold text-gray-900 text-base">Agricultural Profile & Crop Context</h2>
-                  <p className="text-xs text-gray-500">Used by Soil Model & Gemini Advisor for calibrated recommendations</p>
+                  <h2 className="font-display font-bold text-gray-900 text-base">Farm & Crop Profile</h2>
+                  <p className="text-xs text-gray-500">Used to tailor crop and fertilizer recommendations for your farm</p>
                 </div>
               </div>
               <button
@@ -265,7 +241,7 @@ export default function FarmDetailPage() {
                   <div className="flex justify-between">
                     <span className="text-gray-500">Soil Lab Card:</span>
                     <span className={`font-semibold ${profile.has_lab_report ? 'text-emerald-700' : 'text-amber-700'}`}>
-                      {profile.has_lab_report ? '✓ Laboratory Card On File' : 'No Lab Data (Model Estimates Used)'}
+                      {profile.has_lab_report ? '✓ Laboratory Card On File' : 'No Lab Data (Estimated Values Used)'}
                     </span>
                   </div>
                   {profile.lab_name && (
@@ -326,7 +302,7 @@ export default function FarmDetailPage() {
           <div className="card bg-white border border-[#DCE5DD] p-5 rounded-2xl shadow-xs">
             <h2 className="font-display font-bold text-gray-900 text-sm mb-3 flex items-center gap-1.5">
               <Ruler className="w-4 h-4 text-[#166534]" />
-              <span>Authoritative Field Area</span>
+              <span>Field Area</span>
             </h2>
             {farm.area_sqm ? (
               <div className="space-y-2 bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-100">
@@ -338,7 +314,7 @@ export default function FarmDetailPage() {
                 </div>
                 <div className="text-xs text-gray-400 font-mono">{farm.area_sqm.toLocaleString()} m² (sq meters)</div>
                 <p className="text-[11px] text-emerald-900 pt-1 border-t border-emerald-200/60">
-                  Calculated automatically from geodetic polygon boundary.
+                  Calculated automatically from your marked field boundary.
                 </p>
               </div>
             ) : (
@@ -350,7 +326,7 @@ export default function FarmDetailPage() {
             <div className="card bg-white border border-[#DCE5DD] p-5 rounded-2xl shadow-xs">
               <h2 className="font-display font-bold text-gray-900 text-sm mb-2 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[#166534]" />
-                <span>GPS Coordinates</span>
+                <span>Location Coordinates</span>
               </h2>
               <p className="text-xs text-gray-600 font-mono">
                 {farm.latitude.toFixed(6)}°N, {farm.longitude.toFixed(6)}°E
@@ -373,7 +349,7 @@ export default function FarmDetailPage() {
             onClick={() => navigate(`/agents/soil-analysis?farmId=${farm.id}`)}
             className="btn btn-secondary text-xs px-3 py-1.5 rounded-xl border-emerald-300 text-emerald-900 hover:bg-emerald-50 font-semibold"
           >
-            Run Soil AI Analysis
+            Check Soil Health
           </button>
         </div>
         {samples.length === 0 ? (
@@ -381,7 +357,7 @@ export default function FarmDetailPage() {
             <Microscope className="w-10 h-10 text-gray-300 mx-auto mb-2" />
             <p className="text-sm font-semibold text-gray-600">No laboratory samples recorded yet.</p>
             <p className="text-xs text-gray-400 mt-1">
-              You can run satellite AI estimation or input Soil Health Card parameters in the Soil Analysis agent.
+              You can run a satellite soil check or enter Soil Health Card values in the Soil Analysis Assistant.
             </p>
           </div>
         ) : (

@@ -1,7 +1,7 @@
-# AI Bhoomi — Requirements Traceability Matrix (RTM)
+# CSN Bhoomi — Requirements Traceability Matrix (RTM)
 
 **Document ID**: QA-RTM-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 

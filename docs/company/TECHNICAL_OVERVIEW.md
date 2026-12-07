@@ -1,7 +1,7 @@
-# AI Bhoomi — Technical Architecture Overview
+# CSN Bhoomi — Technical Architecture Overview
 
 **Document ID**: COMP-TECH-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: Technical Evaluators, Due Diligence Engineers, Solutions Architects  
 **Version**: 1.0.0  
 
@@ -9,7 +9,7 @@
 
 ## 1. High-Level Engineering Paradigm
 
-AI Bhoomi combines modern geospatial processing, statistical machine learning, and decoupled web engineering to provide smallholder farmers with instant soil fertility analytics.
+CSN Bhoomi combines modern geospatial processing, statistical machine learning, and decoupled web engineering to provide smallholder farmers with instant soil fertility analytics.
 
 ```
 +-----------------------------------------------------------------------------------+
@@ -46,7 +46,7 @@ AI Bhoomi combines modern geospatial processing, statistical machine learning, a
 
 ## 2. Key Technical Differentiators
 
-1. **Sub-Meter Geodesic Accuracy**: Unlike common web applications that compute planar Euclidean math over geographic lat/lon coordinates, AI Bhoomi integrates `pyproj.Geod` directly over the WGS84 planetary ellipsoid, eliminating latitude distortions across India.
+1. **Sub-Meter Geodesic Accuracy**: Unlike common web applications that compute planar Euclidean math over geographic lat/lon coordinates, CSN Bhoomi integrates `pyproj.Geod` directly over the WGS84 planetary ellipsoid, eliminating latitude distortions across India.
 2. **Mathematically Formulated Uncertainty**: The ML inference engine outputs bounded 80% confidence intervals for every predicted soil property, allowing agronomists to evaluate risk bounds rather than relying on ungrounded point predictions.
 3. **Cryptographically Tamper-Evident Reporting**: Every generated PDF Soil Health Card produces an immutable SHA-256 binary hash, enabling third-party verification by banks and crop insurers.
 4. **Rigorous Tenant Isolation**: Formally validated with zero cross-tenant leakage across user boundaries, farm parcels, assessments, and report downloads.

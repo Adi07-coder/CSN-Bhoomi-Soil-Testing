@@ -1,7 +1,7 @@
-# AI Bhoomi — Test Execution Report
+# CSN Bhoomi — Test Execution Report
 
 **Document ID**: QA-EXEC-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Execution Date**: 2026-10-13  
 **Execution Environment**: Python 3.14.7 on Windows (win32) | PyTest 9.1.1 | AnyIO 4.15.1  
 **Target Backend**: `http://localhost:8000` (FastAPI / Uvicorn Live Server)  
@@ -15,31 +15,31 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Aditya\Downloads\Project\ai-bhoomi
+rootdir: C:\Users\Aditya\Downloads\Project\csn-bhoomi
 plugins: anyio-4.15.1
 collected 29 items
 
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_01_system_health PASSED [  3%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_02_geo_providers_status PASSED [  6%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_03_geodesic_area_calculation PASSED [ 10%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_04_reject_invalid_polygon PASSED [ 13%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_05_resolve_polygon_and_administrative PASSED [ 17%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_06_geocoding_search_and_reverse PASSED [ 20%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_07_farm_registration_and_retrieval PASSED [ 24%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_08_farm_update PASSED [ 27%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_09_tenant_isolation_farm_access PASSED [ 31%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_10_unauthenticated_requests_blocked PASSED [ 34%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_11_soil_agent_demo_mode_provenance PASSED [ 37%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_12_soil_agent_trained_mode_inference_and_parameters PASSED [ 41%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_13_fertilizer_recommendation PASSED [ 44%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_14_crop_recommendation PASSED [ 48%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_15_generate_and_download_pdf_report PASSED [ 51%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_16_tenant_isolation_report_download PASSED [ 55%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_17_mlops_model_registry PASSED [ 58%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_18_mlops_dataset_registry PASSED [ 62%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_19_standalone_farm_deletion PASSED [ 65%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_20_referential_integrity_audit_preservation PASSED [ 68%]
-tests/test_comprehensive_api_e2e.py::TestAIBhoomiComprehensive::test_21_cascade_farm_deletion PASSED [ 72%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_01_system_health PASSED [  3%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_02_geo_providers_status PASSED [  6%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_03_geodesic_area_calculation PASSED [ 10%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_04_reject_invalid_polygon PASSED [ 13%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_05_resolve_polygon_and_administrative PASSED [ 17%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_06_geocoding_search_and_reverse PASSED [ 20%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_07_farm_registration_and_retrieval PASSED [ 24%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_08_farm_update PASSED [ 27%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_09_tenant_isolation_farm_access PASSED [ 31%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_10_unauthenticated_requests_blocked PASSED [ 34%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_11_soil_agent_demo_mode_provenance PASSED [ 37%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_12_soil_agent_trained_mode_inference_and_parameters PASSED [ 41%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_13_fertilizer_recommendation PASSED [ 44%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_14_crop_recommendation PASSED [ 48%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_15_generate_and_download_pdf_report PASSED [ 51%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_16_tenant_isolation_report_download PASSED [ 55%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_17_mlops_model_registry PASSED [ 58%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_18_mlops_dataset_registry PASSED [ 62%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_19_standalone_farm_deletion PASSED [ 65%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_20_referential_integrity_audit_preservation PASSED [ 68%]
+tests/test_comprehensive_api_e2e.py::TestCSNBhoomiComprehensive::test_21_cascade_farm_deletion PASSED [ 72%]
 tests/test_geometry.py::test_area_is_positive_and_units_convert PASSED   [ 75%]
 tests/test_geometry.py::test_rejects_non_polygon PASSED                  [ 79%]
 tests/test_geometry.py::test_rejects_self_intersection PASSED            [ 82%]

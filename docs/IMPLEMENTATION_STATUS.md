@@ -1,4 +1,4 @@
-# AI Bhoomi — Implementation Status & Architecture Audit
+# CSN Bhoomi — Implementation Status & Architecture Audit
 
 ## 1. Feature Implementation Matrix
 
@@ -24,7 +24,7 @@
 
 ## 2. Model & Dataset Versions
 - **Primary Inference Algorithm**: HistGradientBoostingRegressor (scikit-learn)
-- **Model Version**: `aibhoomi-soil-v1.0.0`
+- **Model Version**: `csnbhoomi-soil-v1.0.0`
 - **Training Baseline**: Maharashtra State Agricultural Datasets & ICAR-IISS Bhopal Soil Fertility Atlas
 - **LLM Reasoning**: Google Gemini 2.5 Flash / Flash-Latest (`v1beta/models/...:generateContent`)
 - **Fallback Rule Engine**: ICAR-STCR-MH-2024.1 (State Agricultural University calibrated equations)

@@ -31,6 +31,7 @@ from app.models.satellite import SatelliteAnalysis
 from app.models.soil import SoilSample, SoilMeasurement
 
 from app.services.geo_utils import calculate_polygon_area_sqm, validate_geojson_polygon
+from app.services.translation_service import build_farm_translations
 
 
 
@@ -111,6 +112,7 @@ class FarmRepository:
             if kwargs.get("longitude") is None:
                 kwargs["longitude"] = round(sum(lons) / len(lons), 6)
 
+        kwargs.update(build_farm_translations(kwargs))
         farm = Farm(owner_id=owner_id, area_sqm=area_sqm, **kwargs)
         self.db.add(farm)
         await self.db.commit()
@@ -133,6 +135,7 @@ class FarmRepository:
 
 
 
+        kwargs.update(build_farm_translations(kwargs))
         for key, value in kwargs.items():
 
             if value is not None:

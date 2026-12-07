@@ -1,6 +1,6 @@
 {
   "title": "Crop Selection & Agricultural Configuration",
-  "subtitle": "Verified crop suitability grounded in ICAR-IISS and MPKV Rahuri agronomic matrices with Gemini AI reasoning.",
+  "subtitle": "Crop suitability grounded in regional agricultural guidelines.",
   "seasonLabel": "Crop Season",
   "seasons": {
     "kharif": "Kharif (Monsoon / Rainfed)",
@@ -15,15 +15,15 @@
     "assuredDrip": "High / Assured (Borewell / Drip micro-irrigation)"
   },
   "previousCrop": "Previous Season Crop",
-  "evaluateBtn": "Evaluate Suitable Crops with Gemini AI",
-  "evaluatingBtn": "Evaluating with ICAR & Gemini...",
-  "resultsTitle": "Agronomic Crop Recommendations",
+  "evaluateBtn": "Find Suitable Crops",
+  "evaluatingBtn": "Finding suitable crops...",
+  "resultsTitle": "Recommended Crops",
   "suitability": {
     "highlySuitable": "Highly Suitable",
     "moderatelySuitable": "Moderately Suitable",
     "conditional": "Conditional / Restricted",
     "insufficientData": "Insufficient Soil Data",
-    "preliminary": "Preliminary Assessment (Data Missing/Demo)"
+    "preliminary": "Preliminary Assessment (Sample Data)"
   },
   "names": {
     "soybean": "Soybean",
@@ -38,13 +38,13 @@
     "paddy": "Paddy / Rice"
   },
   "card": {
-    "reasons": "Agronomic Justification:",
+    "reasons": "Why This Crop Fits:",
     "waterRequirement": "Water Requirement:",
-    "supportingEvidence": "Authoritative Reference:",
+    "supportingEvidence": "Agricultural Reference:",
     "constraints": "Soil & Climate Constraints:",
     "notRecommended": "Unsuitable or Non-Recommended Crops for this Season/Soil:",
-    "nextSteps": "Recommended Agronomic Actions:",
-    "validationBanner": "Evidence Validation Summary:",
+    "nextSteps": "Recommended Next Steps:",
+    "validationBanner": "Quality Check Summary:",
     "passedChecks": "Passed Verification Checks",
     "failedChecks": "Failed Checks / Violations",
     "unavailableChecks": "Data Limitations / Unverified"

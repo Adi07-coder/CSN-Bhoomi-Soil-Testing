@@ -1,7 +1,7 @@
 # Agronomic Anti-Hallucination Guardrails
 
 ## 1. Strict Deterministic Boundary Enforcement
-Large Language Models can occasionally hallucinate extreme chemical dosages or hazardous mixtures. AI Bhoomi eliminates this through deterministic agronomic safety wrappers:
+Large Language Models can occasionally hallucinate extreme chemical dosages or hazardous mixtures. CSN Bhoomi eliminates this through deterministic agronomic safety wrappers:
 
 1. **Upper Dosage Boundaries**:
    - Urea: Strictly capped at $\le 150\text{ kg/acre}$.

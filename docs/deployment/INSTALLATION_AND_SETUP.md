@@ -1,7 +1,7 @@
-# AI Bhoomi — Installation and Local Setup Guide
+# CSN Bhoomi — Installation and Local Setup Guide
 
 **Document ID**: DEP-INST-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target OS**: Windows 11 / Linux (Ubuntu 22.04+) / macOS  
 **Version**: 1.0.0  
 **Status**: APPROVED  
@@ -25,7 +25,7 @@
 ### Step 1: Clone Repository & Setup Virtual Environment
 ```powershell
 # Open PowerShell in your working directory
-cd C:\Users\Aditya\Downloads\Project\ai-bhoomi
+cd C:\Users\Aditya\Downloads\Project\csn-bhoomi
 
 # Create virtual environment (if not already created)
 python -m venv .venv
@@ -50,7 +50,7 @@ Ensure key settings in `.env`:
 ```env
 APP_ENV=development
 SECRET_KEY=change_this_to_a_secure_random_key_in_production
-DATABASE_URL=sqlite+aiosqlite:///./ai_bhoomi_dev.db
+DATABASE_URL=sqlite+aiosqlite:///./csn_bhoomi_dev.db
 GEE_DEMO_MODE=True
 GEOAPIFY_API_KEY=your_geoapify_key_here
 CORS_ORIGINS=http://localhost:5173,http://localhost:3000

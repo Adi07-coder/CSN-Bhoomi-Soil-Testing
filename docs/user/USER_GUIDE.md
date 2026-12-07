@@ -1,7 +1,7 @@
-# AI Bhoomi — Farmer and Agronomist User Guide
+# CSN Bhoomi — Farmer and Agronomist User Guide
 
 **Document ID**: USR-GUIDE-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: Farmers, Field Officers, Extension Agronomists  
 **Version**: 1.0.0  
 
@@ -10,7 +10,7 @@
 ## 1. Getting Started
 
 ### 1.1 Creating an Account
-1. Open the AI Bhoomi web application (`http://localhost:5173` or production URL).
+1. Open the CSN Bhoomi web application (`http://localhost:5173` or production URL).
 2. Click **"Get Started"** or **"Register"** on the landing page.
 3. Enter your **Full Name**, **Email Address**, and choose a secure **Password**.
 4. Click **"Create Account"**. You will be automatically redirected to your personal dashboard.

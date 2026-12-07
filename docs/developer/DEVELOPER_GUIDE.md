@@ -1,7 +1,7 @@
-# AI Bhoomi — Developer & Contributor Guide
+# CSN Bhoomi — Developer & Contributor Guide
 
 **Document ID**: DEV-GUIDE-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: Full-Stack Engineers, ML Engineers, GIS Developers  
 **Version**: 1.0.0  
 

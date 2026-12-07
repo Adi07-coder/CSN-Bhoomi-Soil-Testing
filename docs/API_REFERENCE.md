@@ -1,4 +1,4 @@
-# AI Bhoomi — REST API Reference
+# CSN Bhoomi — REST API Reference
 
 ## Base URL
 - Production: `http://localhost:8000/api/v1`

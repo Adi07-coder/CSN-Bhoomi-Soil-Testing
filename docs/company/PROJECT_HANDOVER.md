@@ -1,7 +1,7 @@
-# AI Bhoomi — Engineering Project Handover Document
+# CSN Bhoomi — Engineering Project Handover Document
 
 **Document ID**: COMP-HANDOVER-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: Executive Leadership, Incoming Engineering Leads, Technical Due Diligence Group  
 **Date**: October 2026  
 **Status**: COMPLETE & VERIFIED  
@@ -10,7 +10,7 @@
 
 ## 1. Project Handover Summary
 
-AI Bhoomi has reached a hardened, verified pre-production release milestone (`v1.0.0`). The system has been audited end-to-end across:
+CSN Bhoomi has reached a hardened, verified pre-production release milestone (`v1.0.0`). The system has been audited end-to-end across:
 1. **Interactive Geospatial Parcel Delineation**: Leaflet canvas with sub-meter WGS84 geodesic math.
 2. **Multi-Tenant REST API Core**: FastAPI backend with JWT security, role-based controls, and complete tenant isolation.
 3. **Machine Learning Soil Intelligence**: Validated Scikit-Learn regressor pipeline (R² = 0.942, MAE = 2.18) calibrated to Maharashtra Vertisols with 80% confidence intervals.
@@ -36,13 +36,13 @@ AI Bhoomi has reached a hardened, verified pre-production release milestone (`v1
 
 ## 3. Key Architectural Assets & Entrypoints
 
-- **Master Documentation Index**: [`docs/README.md`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docs/README.md)
-- **Architecture Specification**: [`docs/architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docs/architecture/SYSTEM_ARCHITECTURE.md)
-- **Codebase Reference**: [`docs/architecture/CODEBASE_REFERENCE.md`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docs/architecture/CODEBASE_REFERENCE.md)
-- **API Reference**: [`docs/technical/API_REFERENCE.md`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docs/technical/API_REFERENCE.md)
-- **Database Design**: [`docs/technical/DATABASE_DESIGN.md`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docs/technical/DATABASE_DESIGN.md)
-- **QA Test Execution Report**: [`docs/qa/TEST_EXECUTION_REPORT.md`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docs/qa/TEST_EXECUTION_REPORT.md)
-- **Docker Compose Configuration**: [`docker-compose.yml`](file:///c:/Users/Aditya/Downloads/Project/ai-bhoomi/docker-compose.yml)
+- **Master Documentation Index**: [`docs/README.md`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docs/README.md)
+- **Architecture Specification**: [`docs/architecture/SYSTEM_ARCHITECTURE.md`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docs/architecture/SYSTEM_ARCHITECTURE.md)
+- **Codebase Reference**: [`docs/architecture/CODEBASE_REFERENCE.md`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docs/architecture/CODEBASE_REFERENCE.md)
+- **API Reference**: [`docs/technical/API_REFERENCE.md`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docs/technical/API_REFERENCE.md)
+- **Database Design**: [`docs/technical/DATABASE_DESIGN.md`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docs/technical/DATABASE_DESIGN.md)
+- **QA Test Execution Report**: [`docs/qa/TEST_EXECUTION_REPORT.md`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docs/qa/TEST_EXECUTION_REPORT.md)
+- **Docker Compose Configuration**: [`docker-compose.yml`](file:///c:/Users/Aditya/Downloads/Project/csn-bhoomi/docker-compose.yml)
 
 ---
 

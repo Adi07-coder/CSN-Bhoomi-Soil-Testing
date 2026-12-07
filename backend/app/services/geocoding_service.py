@@ -73,7 +73,7 @@ async def search_locations(query: str, limit: int = 8) -> List[Dict[str, Any]]:
     # 2. Fallback to OpenStreetMap Nominatim
     try:
         url = "https://nominatim.openstreetmap.org/search"
-        headers = {"User-Agent": "AIBhoomi-GeospatialPlatform/1.0"}
+        headers = {"User-Agent": "CSNBhoomi-GeospatialPlatform/1.0"}
         params = {
             "q": f"{clean_q}, India",
             "format": "jsonv2",
@@ -171,7 +171,7 @@ async def reverse_geocode(lat: float, lon: float) -> Dict[str, Any]:
     # 2. Nominatim Reverse Geocoding Fallback
     try:
         url = "https://nominatim.openstreetmap.org/reverse"
-        headers = {"User-Agent": "AIBhoomi-GeospatialPlatform/1.0"}
+        headers = {"User-Agent": "CSNBhoomi-GeospatialPlatform/1.0"}
         params = {
             "lat": rounded_lat,
             "lon": rounded_lon,

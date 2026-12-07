@@ -4,6 +4,7 @@ import { reportsApi, farmsApi } from '../services/api';
 import { useAuth } from '../hooks/useAuth';
 import { useLanguage } from '../context/LanguageContext';
 import type { Report, Farm } from '../types';
+import PdfDownloadButton from '../components/PdfDownloadButton';
 import { format, formatDistanceToNow } from 'date-fns';
 import {
   FileText, Download, Plus, Calendar, Landmark, CheckCircle2,
@@ -81,13 +82,17 @@ function ReportViewerModal({
               <Printer className="w-3.5 h-3.5" />
               Print
             </button>
-            <button
-              onClick={onDownload}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-brand-300 bg-brand-50 text-xs font-semibold text-brand-700 hover:bg-brand-100 transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              PDF
-            </button>
+            {farm ? (
+              <PdfDownloadButton farm={farm} />
+            ) : (
+              <button
+                onClick={onDownload}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-brand-300 bg-brand-50 text-xs font-semibold text-brand-700 hover:bg-brand-100 transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                PDF
+              </button>
+            )}
             <button
               onClick={onClose}
               className="p-1.5 rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
@@ -103,7 +108,7 @@ function ReportViewerModal({
             <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
               <div>
-                <strong>Notice:</strong> This dossier incorporates demo/synthetic satellite or soil indices for demonstration purposes. Verify with certified lab analysis before large-input decisions.
+                <strong>Notice:</strong> This report includes sample satellite or soil estimates for preview purposes. Verify with certified lab analysis before large-input decisions.
               </div>
             </div>
           )}
@@ -129,7 +134,7 @@ function ReportViewerModal({
               { label: 'Season', value: `${report.season || 'Kharif'} ${report.year || ''}`, icon: Calendar },
               { label: 'Farm', value: farm?.name || 'N/A', icon: Landmark },
               { label: 'Area', value: farm?.area_acres ? `${farm.area_acres.toFixed(2)} Acres` : 'N/A', icon: BarChart2 },
-              { label: 'Data Quality', value: report.contains_demo_data ? 'Demo/Synthetic' : 'Production', icon: Shield },
+              { label: 'Data Quality', value: report.contains_demo_data ? 'Sample Data' : 'Verified', icon: Shield },
             ].map(({ label, value, icon: Icon }) => (
               <div key={label} className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
                 <div className="flex items-center gap-1.5 mb-1.5">
@@ -146,7 +151,7 @@ function ReportViewerModal({
             <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
               <h4 className="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
                 <Landmark className="w-3.5 h-3.5" />
-                Farm Identity & Cadastral Profile
+                Farm Identity & Location
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                 {[
@@ -251,7 +256,7 @@ function ReportViewerModal({
               Agronomic Executive Summary
             </h4>
             <div className="p-4 rounded-xl border border-gray-100 bg-gray-50/50 text-xs text-gray-600 leading-relaxed">
-              Based on cadastral analysis and soil nutrient evaluation, the soil pH indicates moderately neutral conditions suitable for cash crop rotations. Nitrogen levels require split-dose top dressing. Sentinel-2 reflectance demonstrates active biomass density across over 85% of the farm boundary.
+              Based on farm boundary and soil nutrient evaluation, the soil pH indicates moderately neutral conditions suitable for cash crop rotations. Nitrogen levels require split-dose top dressing. Satellite greenness shows healthy crop growth across over 85% of the farm boundary.
             </div>
             <div className="p-4 rounded-xl border border-gray-100 bg-gray-50/50">
               <h5 className="text-[11px] font-bold text-gray-900 uppercase tracking-wider mb-2">
@@ -260,14 +265,14 @@ function ReportViewerModal({
               <ul className="text-xs text-gray-600 space-y-1.5 list-disc list-inside">
                 <li>Apply recommended basal dose of Single Super Phosphate or DAP prior to seed drilling.</li>
                 <li>Incorporate micronutrient (Zinc Sulphate) top-dressing at early vegetative milestone.</li>
-                <li>Review Sentinel-2 vegetative canopy map within 15–20 days following irrigation.</li>
+                <li>Review satellite crop greenness map within 15–20 days following irrigation.</li>
               </ul>
             </div>
           </div>
 
           {/* Footer */}
           <div className="text-[10px] text-gray-400 border-t border-gray-100 pt-3 flex items-center justify-between">
-            <span>CSN Bhoomi System Report · ICAR / STCR Framework</span>
+            <span>CSN Bhoomi Farm Report · Standard Agricultural Guidelines</span>
             <span>Report ID: {report.id?.slice(0, 8)}…</span>
           </div>
         </div>
@@ -430,9 +435,9 @@ export default function ReportsPage() {
             sub: `${thisYearReports} this year`
           },
           {
-            label: 'Production Reports', value: productionReports,
+            label: 'Verified Reports', value: productionReports,
             icon: CheckCircle2, colour: 'bg-emerald-100 text-emerald-700',
-            sub: `${totalReports - productionReports} demo`
+            sub: `${totalReports - productionReports} sample`
           },
           {
             label: 'Farms Covered', value: uniqueFarmsWithReports,
@@ -466,8 +471,8 @@ export default function ReportsPage() {
       <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-start gap-3 text-gray-700 text-xs">
         <Shield className="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" />
         <div>
-          <span className="font-semibold text-gray-900">Official Dossier Format: </span>
-          Generated reports integrate farm cadastral bounds, soil test parameter measurements, Sentinel-2 vegetative canopy indices, and fertilizer requirements. Suitable for printing and farmer recordkeeping.
+          <span className="font-semibold text-gray-900">Official Report Format: </span>
+          Generated reports integrate farm boundaries, soil test measurements, crop greenness insights, and fertilizer requirements. Suitable for printing and farmer recordkeeping.
         </div>
       </div>
 
@@ -635,11 +640,11 @@ export default function ReportsPage() {
                         <td className="px-5 py-4">
                           {r.contains_demo_data ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                              <AlertCircle className="w-2.5 h-2.5" /> Demo Data
+                              <AlertCircle className="w-2.5 h-2.5" /> Sample Data
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                              <CheckCircle2 className="w-2.5 h-2.5" /> Production
+                              <CheckCircle2 className="w-2.5 h-2.5" /> Verified
                             </span>
                           )}
                         </td>

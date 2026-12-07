@@ -1,9 +1,9 @@
-# AI Bhoomi — Complete API Reference Manual
+# CSN Bhoomi — Complete API Reference Manual
 
 **Document ID**: TECH-API-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
-**Base URL**: `http://localhost:8000` (Dev) / `https://api.aibhoomi.ag` (Prod)  
+**Base URL**: `http://localhost:8000` (Dev) / `https://api.csnbhoomi.ag` (Prod)  
 **Status**: VERIFIED & COMPLETE  
 
 ---
@@ -36,7 +36,7 @@ GET /health
 ```json
 {
   "status": "ok",
-  "app": "AI Bhoomi",
+  "app": "CSN Bhoomi",
   "version": "1.0.0"
 }
 ```

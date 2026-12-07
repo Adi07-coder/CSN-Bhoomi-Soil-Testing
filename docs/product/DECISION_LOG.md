@@ -1,7 +1,7 @@
-# AI Bhoomi — Architectural & Product Decision Log
+# CSN Bhoomi — Architectural & Product Decision Log
 
 **Document ID**: PRD-DECISION-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 

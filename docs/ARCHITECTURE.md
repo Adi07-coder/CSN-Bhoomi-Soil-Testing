@@ -1,4 +1,4 @@
-# AI Bhoomi architecture and readiness
+# CSN Bhoomi architecture and readiness
 
 ## Current included services
 

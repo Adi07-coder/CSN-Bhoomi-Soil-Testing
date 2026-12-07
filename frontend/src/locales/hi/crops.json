@@ -1,6 +1,6 @@
 {
-  "title": "फसल चयन एवं कृषि विन्यास (Crop Selection)",
-  "subtitle": "आईसीएआर (ICAR-IISS) और महात्मा फुले कृषि विद्यापीठ (MPKV) राहुरी के मानकों तथा जेमिनी एआई (Gemini AI) पर आधारित प्रामाणिक फसल सिफारिशें।",
+  "title": "फसल चयन व खेती की जानकारी",
+  "subtitle": "क्षेत्रीय कृषि मानकों पर आधारित फसल उपयुक्तता सुझाव।",
   "seasonLabel": "फसल का मौसम (ऋतु)",
   "seasons": {
     "kharif": "खरीफ (मानसून / वर्षा आधारित)",
@@ -15,15 +15,15 @@
     "assuredDrip": "प्रचुर / सुनिश्चित (नलकूप / ड्रिप टपक सिंचाई)"
   },
   "previousCrop": "पिछली फसल (Previous Crop)",
-  "evaluateBtn": "जेमिनी एआई द्वारा उपयुक्त फसलें खोजें",
-  "evaluatingBtn": "आईसीएआर मानकों से मूल्यांकन जारी है...",
-  "resultsTitle": "कृषि-वैज्ञानिक फसल सिफारिशें",
+  "evaluateBtn": "उपयुक्त फसलें खोजें",
+  "evaluatingBtn": "उपयुक्त फसलें खोजी जा रही हैं...",
+  "resultsTitle": "सुझाई गई फसलें",
   "suitability": {
     "highlySuitable": "अत्यधिक उपयुक्त (Highly Suitable)",
     "moderatelySuitable": "मध्यम उपयुक्त (Moderately Suitable)",
     "conditional": "सशर्त / सीमित उपयुक्त (Conditional)",
     "insufficientData": "अपर्याप्त मृदा परीक्षण डेटा",
-    "preliminary": "प्रारंभिक मूल्यांकन (डेटा अधूरा / डेमो)"
+    "preliminary": "प्रारंभिक मूल्यांकन (नमूना डेटा)"
   },
   "names": {
     "soybean": "सोयाबीन (Soybean)",
@@ -38,13 +38,13 @@
     "paddy": "धान / चावल (Paddy / Rice)"
   },
   "card": {
-    "reasons": "वैज्ञानिक अनुकूलता का आधार:",
-    "waterRequirement": "फसल जल आवश्यकता (Water Demand):",
-    "supportingEvidence": "सत्यापित स्रोत व संदर्भ आईडी:",
-    "constraints": "मृदा व जलवायु सीमाएं:",
-    "notRecommended": "इस मौसम / मिट्टी के लिए अनुपयुक्त या गैर-अनुशंसित फसलें:",
-    "nextSteps": "सुझाए गए आगामी कृषि कार्य:",
-    "validationBanner": "प्रमाण सत्यापन सारांश (Audit Summary):",
+    "reasons": "यह फसल क्यों उपयुक्त है:",
+    "waterRequirement": "पानी की आवश्यकता:",
+    "supportingEvidence": "कृषि संदर्भ:",
+    "constraints": "मिट्टी व मौसम की सीमाएं:",
+    "notRecommended": "इस मौसम / मिट्टी के लिए अनुपयुक्त फसलें:",
+    "nextSteps": "सुझाए गए अगले कदम:",
+    "validationBanner": "गुणवत्ता जाँच सारांश:",
     "passedChecks": "सफल सत्यापन जांच",
     "failedChecks": "अस्वीकृत / अमान्य दावे",
     "unavailableChecks": "डेटा सीमाएं / असत्यापित बिंदु"

@@ -1,8 +1,8 @@
-# AI Bhoomi — Software Requirements Specification (SRS)
+# CSN Bhoomi — Software Requirements Specification (SRS)
 
 **Document ID**: SRS-IEEE-001  
 **Standard Reference**: Inspired by ISO/IEC/IEEE 29148:2018  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
@@ -11,10 +11,10 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-This Software Requirements Specification (SRS) establishes the complete functional, technical, interface, and performance specifications for the AI Bhoomi web platform. It serves as the baseline contract between software engineering, agronomic domain experts, QA engineers, and executive management.
+This Software Requirements Specification (SRS) establishes the complete functional, technical, interface, and performance specifications for the CSN Bhoomi web platform. It serves as the baseline contract between software engineering, agronomic domain experts, QA engineers, and executive management.
 
 ### 1.2 Scope
-The AI Bhoomi software system comprises:
+The CSN Bhoomi software system comprises:
 1. A single-page web client providing geospatial polygon delineation and agronomic visualization.
 2. A RESTful application server providing user authentication, farm management, geodesic calculations, ML inference, and report compilation.
 3. An asynchronous relational database storing spatial boundaries, user credentials, assessment histories, and audit records.
@@ -34,7 +34,7 @@ The AI Bhoomi software system comprises:
 ## 2. Overall Description
 
 ### 2.1 Product Perspective
-AI Bhoomi operates as a cloud-hosted or locally containerized SaaS application. It interfaces with external map tile providers (CartoDB / OpenStreetMap), geocoding providers (Geoapify), and satellite imagery platforms (Google Earth Engine).
+CSN Bhoomi operates as a cloud-hosted or locally containerized SaaS application. It interfaces with external map tile providers (CartoDB / OpenStreetMap), geocoding providers (Geoapify), and satellite imagery platforms (Google Earth Engine).
 
 ```mermaid
 graph LR

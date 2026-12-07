@@ -1,7 +1,7 @@
-# AI Bhoomi — Technical Review & Due Diligence Checklist
+# CSN Bhoomi — Technical Review & Due Diligence Checklist
 
 **Document ID**: COMP-CHECK-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Audience**: Principal Architects, Technical Due Diligence Evaluators  
 **Version**: 1.0.0  
 **Status**: VERIFIED  

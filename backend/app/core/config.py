@@ -45,9 +45,9 @@ class Settings(BaseSettings):
 
     # ── Database ─────────────────────────────────────────────────────────────
 
-    DATABASE_URL: str = "postgresql+asyncpg://aibhoomi:aibhoomi_dev@localhost:5432/aibhoomi"
+    DATABASE_URL: str = "postgresql+asyncpg://csnbhoomi:csnbhoomi_dev@localhost:5432/csnbhoomi"
 
-    SYNC_DATABASE_URL: str = "postgresql://aibhoomi:aibhoomi_dev@localhost:5432/aibhoomi"
+    SYNC_DATABASE_URL: str = "postgresql://csnbhoomi:csnbhoomi_dev@localhost:5432/csnbhoomi"
 
 
 

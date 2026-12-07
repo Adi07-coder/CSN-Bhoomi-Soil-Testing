@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-AI Bhoomi — Central Master Test Suite Runner
+CSN Bhoomi — Central Master Test Suite Runner
 Executes all testing suites and prints a consolidated pass/fail report.
 """
 import subprocess
@@ -18,7 +18,7 @@ TESTS = [
 def main():
     current_dir = os.path.dirname(os.path.abspath(__file__))
     print("=" * 70)
-    print("AI BHOOMI — EXECUTING CENTRAL TEST SUITE")
+    print("CSN BHOOMI — EXECUTING CENTRAL TEST SUITE")
     print("=" * 70)
     
     passed = 0

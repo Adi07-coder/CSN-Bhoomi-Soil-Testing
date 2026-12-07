@@ -37,6 +37,12 @@ class UserUpdate(BaseModel):
 
 class UserRead(UserBase):
     id: uuid.UUID
+    full_name_hi: str | None = None
+    full_name_mr: str | None = None
+    state_hi: str | None = None
+    state_mr: str | None = None
+    district_hi: str | None = None
+    district_mr: str | None = None
     is_active: bool
     is_superuser: bool
     created_at: datetime

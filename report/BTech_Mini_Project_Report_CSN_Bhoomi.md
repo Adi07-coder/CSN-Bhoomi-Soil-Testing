@@ -6,7 +6,7 @@
 ---
 
 # A MINI PROJECT REPORT ON
-## **“AI BHOOMI: AI-POWERED SUSTAINABLE AGRICULTURE INTELLIGENCE PLATFORM WITH GEOSPATIAL FIELD DEMARCATION AND ICAR-STCR CALIBRATED SOIL DECISION SUPPORT”**
+## **“CSN BHOOMI: AI-POWERED SUSTAINABLE AGRICULTURE INTELLIGENCE PLATFORM WITH GEOSPATIAL FIELD DEMARCATION AND ICAR-STCR CALIBRATED SOIL DECISION SUPPORT”**
 
 Submitted in partial fulfillment of the requirements for the degree of  
 **BACHELOR OF TECHNOLOGY IN COMPUTER SCIENCE AND ENGINEERING (AI&ML)**  
@@ -33,7 +33,7 @@ Academic Year: 2026–2027 (Semester-I)
 
 This is to certify that the mini-project report entitled:
 
-> **“AI BHOOMI: AI-POWERED SUSTAINABLE AGRICULTURE INTELLIGENCE PLATFORM WITH GEOSPATIAL FIELD DEMARCATION AND ICAR-STCR CALIBRATED SOIL DECISION SUPPORT”**
+> **“CSN BHOOMI: AI-POWERED SUSTAINABLE AGRICULTURE INTELLIGENCE PLATFORM WITH GEOSPATIAL FIELD DEMARCATION AND ICAR-STCR CALIBRATED SOIL DECISION SUPPORT”**
 
 being submitted by:
 - **Aditya Patil** (PRN: `[ENTER ROLL NO / PRN 1]`)
@@ -65,7 +65,7 @@ To the best of my knowledge, the matter embodied in this report has not been sub
 
 We hereby declare that the mini-project report entitled:
 
-> **“AI BHOOMI: AI-POWERED SUSTAINABLE AGRICULTURE INTELLIGENCE PLATFORM WITH GEOSPATIAL FIELD DEMARCATION AND ICAR-STCR CALIBRATED SOIL DECISION SUPPORT”**
+> **“CSN BHOOMI: AI-POWERED SUSTAINABLE AGRICULTURE INTELLIGENCE PLATFORM WITH GEOSPATIAL FIELD DEMARCATION AND ICAR-STCR CALIBRATED SOIL DECISION SUPPORT”**
 
 submitted to the Department of Computer Science and Engineering (Artificial Intelligence and Machine Learning), Deogiri Institute of Engineering and Management Studies, Chhatrapati Sambhajinagar, affiliated to Dr. Babasaheb Ambedkar Technological University, Lonere, is an authentic record of our own original work conducted under the guidance of **[ENTER GUIDE NAME]**.
 
@@ -93,7 +93,7 @@ Wherever contributions of others are involved, every effort has been made to ind
 
 Declining soil fertility, unguided chemical fertilizer application, and severe logistical bottlenecks in traditional agricultural soil testing present substantial threats to agricultural productivity, farmer profitability, and environmental sustainability across India. Conventional soil health testing programs frequently suffer from physical turnaround delays spanning 3 to 6 weeks, sparse spatial sampling density (often less than one physical soil sample per 10 hectares), and paper soil health cards that provide static numbers rather than dynamic, actionable agronomic prescriptions.
 
-This project presents **AI Bhoomi**, an enterprise-grade precision agricultural intelligence platform designed to bridge the operational gap between interactive satellite observation, machine-learning soil fertility forecasting, and Indian Council of Agricultural Research (ICAR-STCR) agronomic benchmarks. The system implements a full-stack asynchronous architecture incorporating an interactive geospatial field demarcation interface (Leaflet GIS with WGS-84 ellipsoidal Shoelace geodesic mathematics for true curvature-corrected acreage calculation), an automated administrative reverse-geocoding pipeline, and a trained multi-output HistGradientBoosting regressor calibrated on Maharashtra agro-climatic soil profiles.
+This project presents **CSN Bhoomi**, an enterprise-grade precision agricultural intelligence platform designed to bridge the operational gap between interactive satellite observation, machine-learning soil fertility forecasting, and Indian Council of Agricultural Research (ICAR-STCR) agronomic benchmarks. The system implements a full-stack asynchronous architecture incorporating an interactive geospatial field demarcation interface (Leaflet GIS with WGS-84 ellipsoidal Shoelace geodesic mathematics for true curvature-corrected acreage calculation), an automated administrative reverse-geocoding pipeline, and a trained multi-output HistGradientBoosting regressor calibrated on Maharashtra agro-climatic soil profiles.
 
 The core intelligence engine produces a comprehensive 4-pillar soil advisory comprising:
 1. An auditable **12-nutrient diagnostic suite** across macronutrients ($N, P, K$), secondary nutrients ($S, Ca, Mg$), micronutrients ($Zn, Fe, Cu, Mn, B$), and chemical indicators ($pH, EC, \text{Organic Carbon}$);
@@ -213,10 +213,10 @@ Agriculture constitutes the foundational backbone of the Indian socio-economic s
 
 Soil fertility represents a dynamic biological, chemical, and physical continuum. The indiscriminate, non-soil-test-based application of subsidized chemical fertilizers—predominantly Urea (Nitrogen) and Di-Ammonium Phosphate (Phosphorus)—has catastrophically skewed the balanced nutrient ratio away from the recommended 4:2:1 ($N:P:K$) proportion to over 8:3:1 in many agricultural districts. This chronic nutrient imbalance triggers multi-micronutrient deficiencies (specifically in Zinc, Iron, and Boron), suppresses indigenous soil microbial diversity, promotes secondary salinization in canal-irrigated black soils (Vertisols), and exacerbates carbon footprint footprints through greenhouse gas emissions.
 
-In response to these compounding challenges, digital agriculture and precision soil diagnostics have emerged as transformative paradigms. **AI Bhoomi** is introduced as an advanced, AI-powered agricultural intelligence platform designed to democratize access to instant, field-specific soil diagnostics, regional ICAR-STCR nutrient calibrations, and sustainable treatment plans. By synthesizing high-resolution interactive geographic information systems (GIS), multi-output gradient boosted regression models, and natural language generative reasoning with strict deterministic agronomic guardrails, AI Bhoomi delivers high-precision, field-calibrated agronomic guidance directly to farmers, agronomists, and soil testing laboratory professionals.
+In response to these compounding challenges, digital agriculture and precision soil diagnostics have emerged as transformative paradigms. **CSN Bhoomi** is introduced as an advanced, AI-powered agricultural intelligence platform designed to democratize access to instant, field-specific soil diagnostics, regional ICAR-STCR nutrient calibrations, and sustainable treatment plans. By synthesizing high-resolution interactive geographic information systems (GIS), multi-output gradient boosted regression models, and natural language generative reasoning with strict deterministic agronomic guardrails, CSN Bhoomi delivers high-precision, field-calibrated agronomic guidance directly to farmers, agronomists, and soil testing laboratory professionals.
 
 ## 1.2 Necessity
-The urgent necessity for AI Bhoomi stems from critical operational, structural, and agronomic deficiencies inherent in the conventional agricultural advisory framework:
+The urgent necessity for CSN Bhoomi stems from critical operational, structural, and agronomic deficiencies inherent in the conventional agricultural advisory framework:
 1. **Severe Turnaround Delays**: Traditional Soil Testing Laboratories (STLs) face severe physical sample collection, wet-chemistry digestion, and spectrophotometric testing backlogs, often taking 3 to 6 weeks to return results. By the time a report reaches a farmer, planting windows have elapsed and basal fertilization has already occurred.
 2. **Low Spatial Sampling Density**: With over 140 million operational farm holdings across India, the physical testing infrastructure covers less than 1 sample per 10 hectares. Soil properties exhibit substantial spatial heterogeneity within individual fields that cannot be captured by sparse composite sampling.
 3. **Non-Actionable Advisory Format**: Conventional Soil Health Cards present raw analytical numbers (e.g., available P in kg/ha) without translating them into actionable, commercial fertilizer quantities (e.g., number of 50kg bags of DAP or Single Super Phosphate) or accounting for crop-specific growth stages and local water availability.
@@ -224,7 +224,7 @@ The urgent necessity for AI Bhoomi stems from critical operational, structural, 
 5. **Escalating Input Costs and Environmental Degradation**: Uncalibrated fertilizer application leads to input cost inflation of 15% to 25% per cropping cycle, diminishing the economic margin of smallholder farmers while inducing non-point source groundwater nitrate pollution.
 
 ## 1.3 Objectives
-The overarching primary objective of AI Bhoomi is to engineer, deploy, and validate a unified, end-to-end precision soil intelligence platform that delivers field-specific, curvature-corrected soil fertility assessments and actionable, ICAR-aligned organic and chemical fertilizer advisories within 5 seconds.
+The overarching primary objective of CSN Bhoomi is to engineer, deploy, and validate a unified, end-to-end precision soil intelligence platform that delivers field-specific, curvature-corrected soil fertility assessments and actionable, ICAR-aligned organic and chemical fertilizer advisories within 5 seconds.
 
 Specific measurable objectives include:
 - **Geospatial Field Demarcation**: Implement a responsive Leaflet GIS interface supporting 3–20 vertex polygonal and 2-point bounding box demarcations, integrated with a WGS-84 ellipsoidal Shoelace algorithm to calculate exact physical acreage and perimeter without flat-Earth distortion.
@@ -236,7 +236,7 @@ Specific measurable objectives include:
 - **Auditable Reporting & Bilingual Accessibility**: Engineer an in-browser vector PDF generation pipeline (jsPDF) producing auditable, tamper-evident (SHA-256 digested) Soil Health Cards accessible in English and Hindi.
 
 ## 1.4 Theme of the Mini Project
-The central theme of AI Bhoomi is the rigorous convergence of geospatial engineering, machine learning regression, and institutional agronomic science to solve real-world agricultural problems. Rather than viewing machine learning as a black-box replacement for agronomy, AI Bhoomi uses ML as a spatial interpolator and screening tool, governed strictly by established ICAR agricultural equations.
+The central theme of CSN Bhoomi is the rigorous convergence of geospatial engineering, machine learning regression, and institutional agronomic science to solve real-world agricultural problems. Rather than viewing machine learning as a black-box replacement for agronomy, CSN Bhoomi uses ML as a spatial interpolator and screening tool, governed strictly by established ICAR agricultural equations.
 
 The project scope encompasses smallholder farm plots across the state of Maharashtra, specifically focusing on Vertisols (black cotton soils) and Inceptisols across the Western Maharashtra, Marathwada, Vidarbha, and Konkan agro-climatic zones. The target beneficiaries include small and marginal farmers, regional agronomic extension officers, agricultural credit lenders, and soil testing laboratory managers.
 
@@ -264,14 +264,14 @@ With the advent of high-resolution Earth Observation (EO) constellations—notab
 4. **e-National Agriculture Market (e-NAM)**: Primary focus is electronic agricultural commodity trading and market price discovery. It does not provide field-level geospatial soil diagnostics or customized fertilizer dosing engines.
 
 ## 2.3 Review of Research Papers and Related Work
-- **Pathak et al. (2020) [ICAR-IISS]**: Evaluated the Soil Test Crop Response (STCR) approach across diverse agro-ecological zones of India. The authors demonstrated that targeted yield equations achieve 18–24% higher fertilizer use efficiency compared to generalized state-recommended doses, establishing the scientific foundation for AI Bhoomi's chemical dosing engine.
+- **Pathak et al. (2020) [ICAR-IISS]**: Evaluated the Soil Test Crop Response (STCR) approach across diverse agro-ecological zones of India. The authors demonstrated that targeted yield equations achieve 18–24% higher fertilizer use efficiency compared to generalized state-recommended doses, establishing the scientific foundation for CSN Bhoomi's chemical dosing engine.
 - **Subbiah and Asija (1956) & Lindsay and Norvell (1978)**: Formulated alkaline permanganate oxidizable nitrogen estimation methods and critical nutrient index thresholds for Indian soils, providing the baseline nutrient classification brackets utilized in our 12-nutrient diagnostic suite.
 - **Ke et al. (2017) [Microsoft Research]**: Introduced LightGBM and histogram-based gradient boosting techniques, proving that binning continuous numerical features into discrete integer bins dramatically accelerates tree construction without sacrificing generalization accuracy. This architecture is adopted in our HistGradientBoosting model.
 - **Wadoux et al. (2020) [Geoderma]**: Evaluated digital soil mapping using Landsat covariates and ensemble machine learning. They achieved $R^2$ values between 0.82 and 0.89 for topsoil pH and organic carbon, demonstrating the viability of satellite-derived soil inference.
 
 ## 2.4 Comparative Analysis
 
-| Feature / Capability | Govt. Soil Health Card | CropIn SmartFarm | AgNext Platform | Generic LLM Chatbots | **AI Bhoomi (Proposed)** |
+| Feature / Capability | Govt. Soil Health Card | CropIn SmartFarm | AgNext Platform | Generic LLM Chatbots | **CSN Bhoomi (Proposed)** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Field Demarcation** | Manual Text Entry | Mobile GPS Walking | None (Device Point) | None (Prompt Text) | **Interactive Leaflet WGS-84 Polygon** |
 | **Soil Diagnostics** | Wet-Lab (3-6 Weeks) | Expensive Hardware | On-Site NIRS Device | Hallucinated Estimates | **Instant ML + ICAR STCR (< 5s)** |
@@ -286,7 +286,7 @@ With the advent of high-resolution Earth Observation (EO) constellations—notab
 4. **Uncontrolled AI Hallucination**: Emerging Generative AI agricultural chatbots frequently hallucinate toxic chemical recommendations without grounding in institutional agronomic boundary limits.
 
 ## 2.6 Summary
-The literature survey confirms that while individual components—satellite mapping, machine learning regression, and STCR agronomic equations—have been independently validated in specialized domains, no unified, accessible platform currently combines curvature-corrected interactive GIS field demarcation, sub-second gradient boosted soil regression, deterministic ICAR fertilizer bag planning, and anti-hallucination AI reasoning into an auditable, bilingual reporting system. AI Bhoomi is architected specifically to bridge this gap.
+The literature survey confirms that while individual components—satellite mapping, machine learning regression, and STCR agronomic equations—have been independently validated in specialized domains, no unified, accessible platform currently combines curvature-corrected interactive GIS field demarcation, sub-second gradient boosted soil regression, deterministic ICAR fertilizer bag planning, and anti-hallucination AI reasoning into an auditable, bilingual reporting system. CSN Bhoomi is architected specifically to bridge this gap.
 
 ---
 
@@ -305,7 +305,7 @@ The literature survey confirms that while individual components—satellite mapp
 - **FR-8 Auditable Reporting**: Client-side vector PDF generation (jsPDF) with SHA-256 cryptographic digest.
 
 ### 3.1.1 Data Flow Diagrams (DFD)
-- **Level 0 DFD (Context Diagram)**: Farmer/Agronomist provides GeoJSON coordinates and crop choices to AI Bhoomi; the system queries external geocoders and AI services, outputting complete 4-pillar soil intelligence payloads and PDF reports.
+- **Level 0 DFD (Context Diagram)**: Farmer/Agronomist provides GeoJSON coordinates and crop choices to CSN Bhoomi; the system queries external geocoders and AI services, outputting complete 4-pillar soil intelligence payloads and PDF reports.
 - **Level 1 DFD**: Decomposes the platform into four core processes:
   - 1.0 User Authentication & Session Management
   - 2.0 Geospatial Parcel Boundary Processing
@@ -477,14 +477,14 @@ A multi-layered test pyramid was executed comprising Unit Testing, Integration T
 The regression analysis demonstrated strong linearity between measured laboratory ground truth and the HistGradientBoosting predictions, with minimal residual variance across Vertisols and Inceptisols. System Sentinel logs recorded 100% uptime over extended continuous 5-minute audit cycles with zero database deadlocks or memory leaks.
 
 ## 4.7 Comparative Evaluation
-Compared to the traditional Soil Health Card workflow (which averages 28 days turnaround time), AI Bhoomi delivers actionable recommendations in under 5 seconds—an operational speedup exceeding 480,000x. Compared to generic LLM chatbots, AI Bhoomi completely eliminated toxic fertilizer over-recommendations through deterministic ICAR boundary clamping.
+Compared to the traditional Soil Health Card workflow (which averages 28 days turnaround time), CSN Bhoomi delivers actionable recommendations in under 5 seconds—an operational speedup exceeding 480,000x. Compared to generic LLM chatbots, CSN Bhoomi completely eliminated toxic fertilizer over-recommendations through deterministic ICAR boundary clamping.
 
 ## 4.8 Discussion and Limitations
 1. **Soil Organic Carbon (OC) Heterogeneity**: Soil Organic Carbon exhibits localized micro-variations that exceed the spatial resolution of regional satellite covariates, requiring a mandatory 'Lab Verification Recommended' flag in the UI.
 2. **Regional Soil Domain Calibration**: Model predictions are currently calibrated specifically for Maharashtra agro-ecological zones (Vertisols and Inceptisols) and require retraining before deployment in saline coastal or acidic Himalayan terrains.
 
 ## 4.9 Chapter Summary
-The performance evaluation demonstrated that AI Bhoomi achieves exceptional predictive accuracy, sub-second response times, 100% test suite pass status, and absolute agronomic safety, establishing its readiness for agricultural deployment.
+The performance evaluation demonstrated that CSN Bhoomi achieves exceptional predictive accuracy, sub-second response times, 100% test suite pass status, and absolute agronomic safety, establishing its readiness for agricultural deployment.
 
 ---
 
@@ -493,7 +493,7 @@ The performance evaluation demonstrated that AI Bhoomi achieves exceptional pred
 # CHAPTER 5: CONCLUSION
 
 ## 5.1 Project Summary
-This mini-project successfully designed, implemented, and verified **AI Bhoomi**, an AI-powered sustainable agriculture intelligence platform addressing the chronic challenges of soil degradation, turnaround delays, and uncalibrated chemical fertilizer application in Indian agriculture. By integrating WGS-84 Leaflet GIS field demarcation, Scikit-Learn HistGradientBoosting multi-target regression, ICAR-STCR nutrient formulation, and Google Gemini AI reasoning with deterministic guardrails, the platform provides a complete, accessible, and scientifically grounded precision farming solution.
+This mini-project successfully designed, implemented, and verified **CSN Bhoomi**, an AI-powered sustainable agriculture intelligence platform addressing the chronic challenges of soil degradation, turnaround delays, and uncalibrated chemical fertilizer application in Indian agriculture. By integrating WGS-84 Leaflet GIS field demarcation, Scikit-Learn HistGradientBoosting multi-target regression, ICAR-STCR nutrient formulation, and Google Gemini AI reasoning with deterministic guardrails, the platform provides a complete, accessible, and scientifically grounded precision farming solution.
 
 ## 5.2 Achievement of Objectives
 - ✔ **Objective 1 (Geospatial Demarcation)**: Fully implemented with sub-meter WGS-84 Shoelace acreage calculations.
@@ -522,7 +522,7 @@ This mini-project successfully designed, implemented, and verified **AI Bhoomi**
 - Multilingual expansion to Marathi (मराठी) and audio-assisted voice advisory for illiterate farming communities.
 
 ## 5.6 Final Conclusion
-AI Bhoomi bridges a vital technological divide in precision agriculture. By synthesizing geospatial mapping, machine learning, and institutional agronomy into an accessible digital tool, the platform empowers smallholder farmers to enhance crop productivity, curtail unnecessary fertilizer expenditure, and safeguard soil vitality for future generations.
+CSN Bhoomi bridges a vital technological divide in precision agriculture. By synthesizing geospatial mapping, machine learning, and institutional agronomy into an accessible digital tool, the platform empowers smallholder farmers to enhance crop productivity, curtail unnecessary fertilizer expenditure, and safeguard soil vitality for future generations.
 
 ---
 

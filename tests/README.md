@@ -1,6 +1,6 @@
-# AI Bhoomi — Central Test Suite Directory
+# CSN Bhoomi — Central Test Suite Directory
 
-This directory contains all automated test suites for verifying the AI Bhoomi platform.
+This directory contains all automated test suites for verifying the CSN Bhoomi platform.
 
 ## Test Suites
 

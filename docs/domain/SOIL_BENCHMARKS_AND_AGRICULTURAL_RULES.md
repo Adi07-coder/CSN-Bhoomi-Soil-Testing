@@ -1,7 +1,7 @@
-# AI Bhoomi — Soil Benchmarks and Agricultural Rules
+# CSN Bhoomi — Soil Benchmarks and Agricultural Rules
 
 **Document ID**: DOM-RULES-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Reference Source**: ICAR Fertilizer Recommendations & Maharashtra State Agriculture University Guidelines (MPKV Rahuri / VNMKV Parbhani)  
 **Version**: 1.0.0  
 **Status**: APPROVED  
@@ -10,7 +10,7 @@
 
 ## 1. ICAR Soil Fertility Classification Benchmarks
 
-AI Bhoomi evaluates soil tests against official Indian Council of Agricultural Research (ICAR) benchmark ratings:
+CSN Bhoomi evaluates soil tests against official Indian Council of Agricultural Research (ICAR) benchmark ratings:
 
 | Parameter | Unit | Low (Deficient) | Medium (Optimal) | High (Excess / Sufficient) | Agronomic Significance |
 |:---|:---:|:---:|:---:|:---:|:---|

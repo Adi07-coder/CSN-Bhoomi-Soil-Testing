@@ -1,7 +1,7 @@
-# AI Bhoomi — Contribution Guidelines
+# CSN Bhoomi — Contribution Guidelines
 
 **Document ID**: DEV-CONTRIB-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 
 ---

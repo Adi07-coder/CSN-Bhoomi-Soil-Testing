@@ -1,4 +1,4 @@
-# AI Bhoomi — Deployment & Setup Guide
+# CSN Bhoomi — Deployment & Setup Guide
 
 ## 1. Prerequisites
 - **Node.js** 18+ and **npm** 9+
@@ -76,5 +76,5 @@ To populate sample Maharashtra farms, soil samples, and satellite acquisitions:
 python scripts/seed_demo_data.py
 ```
 Default demo login credentials:
-- **Email**: `farmer@aibhoomi.in`
+- **Email**: `farmer@csnbhoomi.in`
 - **Password**: `Farmer@123`

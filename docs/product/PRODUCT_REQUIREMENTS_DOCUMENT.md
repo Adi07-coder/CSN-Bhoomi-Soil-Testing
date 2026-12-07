@@ -1,7 +1,7 @@
-# AI Bhoomi — Product Requirements Document (PRD)
+# CSN Bhoomi — Product Requirements Document (PRD)
 
 **Document ID**: PRD-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 **Owner**: Product Management & Agronomy Solutions Lead  
@@ -17,7 +17,7 @@ Smallholder farmers across India face declining crop productivity, escalating fe
 - Soil health cards lack dynamic, actionable, stage-wise agronomic guidance.
 
 ### 1.2 Vision
-AI Bhoomi transforms precision agriculture by combining satellite observation, localized machine learning inference, and interactive GIS to deliver instant, field-specific soil health intelligence, ICAR-aligned fertilizer advisories, and auditable PDF Soil Health Cards directly to farmers' mobile and desktop devices.
+CSN Bhoomi transforms precision agriculture by combining satellite observation, localized machine learning inference, and interactive GIS to deliver instant, field-specific soil health intelligence, ICAR-aligned fertilizer advisories, and auditable PDF Soil Health Cards directly to farmers' mobile and desktop devices.
 
 ---
 

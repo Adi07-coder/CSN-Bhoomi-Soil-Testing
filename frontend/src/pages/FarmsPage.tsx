@@ -337,8 +337,8 @@ export default function FarmsPage() {
       setActiveTab('map');
       setMapNoticeMessage(
         t(
-          'Select your field on the map to begin farm registration. Draw your field boundary (3 to 20 points) and click "Finish Polygon" first.',
-          'Select your field on the map to begin farm registration. Draw your field boundary (3 to 20 points) and click "Finish Polygon" first.'
+          'Select your field on the map to begin farm registration. Draw your field boundary (3 to 20 points) and click "Finish Boundary" first.',
+          'Select your field on the map to begin farm registration. Draw your field boundary (3 to 20 points) and click "Finish Boundary" first.'
         )
       );
       return;
@@ -473,7 +473,7 @@ export default function FarmsPage() {
             {reports.length}
           </span>
           <span className="text-[10px] text-gray-400 mt-1 block">
-            {t('Printable 2-page farm dossiers', 'Printable 2-page farm dossiers')}
+            {t('Printable 2-page farm reports', 'Printable 2-page farm reports')}
           </span>
         </div>
       </div>
@@ -620,7 +620,7 @@ export default function FarmsPage() {
                     className="btn btn-primary bg-[#166534] hover:bg-[#14532D] text-white font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer whitespace-nowrap"
                   >
                     <FlaskConical className="w-3.5 h-3.5" />
-                    <span>{t('Redo Soil Analysis (ML)', 'Redo Soil Analysis (ML)')}</span>
+                    <span>{t('Re-check Soil', 'Re-check Soil')}</span>
                   </button>
 
                   <button
@@ -629,7 +629,7 @@ export default function FarmsPage() {
                     className="btn btn-secondary text-brand-700 border-brand-300 hover:bg-brand-50 font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-2xs cursor-pointer whitespace-nowrap"
                   >
                     <Sprout className="w-3.5 h-3.5 text-teal-600" />
-                    <span>{t('Plan Crops (AI)', 'Plan Crops (AI)')}</span>
+                    <span>{t('Plan Crops', 'Plan Crops')}</span>
                   </button>
 
                   <button
@@ -655,8 +655,8 @@ export default function FarmsPage() {
                   </span>{' '}
                   <span className="text-gray-600">
                     {t(
-                      '1. Search location → 2. Click corners to draw field boundary (3-20 points) → 3. Click "Finish Polygon" → 4. Save & Register Farm.',
-                      '1. Search location → 2. Click corners to draw field boundary (3-20 points) → 3. Click "Finish Polygon" → 4. Save & Register Farm.'
+                      '1. Search location → 2. Click corners to draw field boundary (3-20 points) → 3. Click "Finish Boundary" → 4. Save & Register Farm.',
+                      '1. Search location → 2. Click corners to draw field boundary (3-20 points) → 3. Click "Finish Boundary" → 4. Save & Register Farm.'
                     )}
                   </span>
                 </div>
@@ -879,7 +879,7 @@ export default function FarmsPage() {
                   <div className="flex items-center justify-between font-bold text-emerald-950 pb-1 border-b border-emerald-200/60">
                     <span className="flex items-center gap-1.5 text-[#166534]">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      {t('Field Measurements (Geodesic WGS-84)', 'Field Measurements (Geodesic WGS-84)')}
+                      {t('Field Measurements', 'Field Measurements')}
                     </span>
                     <span className="badge bg-emerald-200 text-emerald-900 text-[10px] font-bold">
                       {selectedField?.isValid ? t('Boundary Verified', 'Boundary Verified') : (editFarm?.boundary_geojson ? t('Saved Boundary', 'Saved Boundary') : t('Unverified', 'Unverified'))}
@@ -1003,7 +1003,7 @@ export default function FarmsPage() {
                 className="btn btn-primary bg-[#166534] hover:bg-[#14532D] text-xs w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FlaskConical className="w-4 h-4" />
-                <span>{t('Analyze My Soil (Agent 1)', 'Analyze My Soil (Agent 1)')}</span>
+                <span>{t('Check My Soil', 'Check My Soil')}</span>
               </button>
 
               <button
@@ -1014,7 +1014,7 @@ export default function FarmsPage() {
                 className="btn btn-secondary border-teal-300 text-teal-900 hover:bg-teal-50 text-xs w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sprout className="w-4 h-4 text-teal-700" />
-                <span>{t('Farming Assistant (Agent 2)', 'Farming Assistant (Agent 2)')}</span>
+                <span>{t('Farming Assistant', 'Farming Assistant')}</span>
               </button>
 
               <button

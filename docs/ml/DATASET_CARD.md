@@ -1,4 +1,4 @@
-# AI Bhoomi — Dataset Card
+# CSN Bhoomi — Dataset Card
 
 **Document ID**: ML-DATASET-001  
 **Dataset Name**: Maharashtra Regional Soil Fertility Dataset  

@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.user import User
+from app.services.translation_service import build_user_translations
 
 
 class UserRepository:
@@ -26,6 +27,7 @@ class UserRepository:
     async def create(self, **kwargs) -> User:
         if "email" in kwargs:
             kwargs["email"] = kwargs["email"].lower()
+        kwargs.update(build_user_translations(kwargs))
         user = User(**kwargs)
         self.db.add(user)
         await self.db.commit()
@@ -33,6 +35,7 @@ class UserRepository:
         return user
 
     async def update(self, user: User, **kwargs) -> User:
+        kwargs.update(build_user_translations(kwargs))
         for key, value in kwargs.items():
             setattr(user, key, value)
         await self.db.commit()

@@ -1,7 +1,7 @@
-# AI Bhoomi — Assumptions and Dependencies
+# CSN Bhoomi — Assumptions and Dependencies
 
 **Document ID**: PRD-ASSUMP-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 

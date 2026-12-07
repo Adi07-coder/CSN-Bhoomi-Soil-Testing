@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-AI Bhoomi — Continuous 5-Minute System Sentinel & Vulnerability Monitor
+CSN Bhoomi — Continuous 5-Minute System Sentinel & Vulnerability Monitor
 ======================================================================
 Continuously monitors and audits:
   1. Backend REST API Health (Port 8000)
-  2. Database Integrity & Query Performance (SQLite aibhoomi.db)
-  3. Real-Time Soil ML Model Inference (aibhoomi-soil-v1.0.0)
+  2. Database Integrity & Query Performance (SQLite csnbhoomi.db)
+  3. Real-Time Soil ML Model Inference (csnbhoomi-soil-v1.0.0)
   4. Frontend Development Server / Client Bundle (Vite Ports 5173/5174)
   5. Security Posture, Dependency Audits & Anti-Hallucination Boundaries
 
@@ -24,7 +24,7 @@ from datetime import datetime
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BACKEND_DIR = os.path.join(ROOT_DIR, "backend")
-DB_PATH = os.path.join(BACKEND_DIR, "aibhoomi.db")
+DB_PATH = os.path.join(BACKEND_DIR, "csnbhoomi.db")
 REPORT_PATH = os.path.join(BACKEND_DIR, "system_sentinel_report.json")
 AUDIT_INTERVAL_SECONDS = 300  # 5 minutes
 
@@ -54,7 +54,7 @@ def audit_backend():
 
 def audit_database():
     if not os.path.exists(DB_PATH):
-        return {"status": "FAIL", "detail": "aibhoomi.db not found"}
+        return {"status": "FAIL", "detail": "csnbhoomi.db not found"}
     try:
         t0 = time.time()
         conn = sqlite3.connect(DB_PATH, timeout=3.0)
@@ -132,7 +132,7 @@ def audit_vulnerabilities():
 def run_single_audit(cycle_count: int):
     timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print("\n" + "=" * 70)
-    print(f"AI BHOOMI SYSTEM SENTINEL — 5-MINUTE AUTO-AUDIT (Cycle #{cycle_count})")
+    print(f"CSN BHOOMI SYSTEM SENTINEL — 5-MINUTE AUTO-AUDIT (Cycle #{cycle_count})")
     print(f"Timestamp: {timestamp_str}")
     print("=" * 70)
 
@@ -178,7 +178,7 @@ def run_single_audit(cycle_count: int):
 
 def main():
     print("=" * 70)
-    print("AI BHOOMI — CONTINUOUS SYSTEM SENTINEL INITIALIZED")
+    print("CSN BHOOMI — CONTINUOUS SYSTEM SENTINEL INITIALIZED")
     print("Will monitor Backend, Database, ML Models, Frontend & Security")
     print("Schedule: Auto-audits every 5 minutes (300 seconds)")
     print("=" * 70)

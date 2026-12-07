@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AI Bhoomi — End-to-End System Integrity & Symbol Verification Script
+CSN Bhoomi — End-to-End System Integrity & Symbol Verification Script
 ===================================================================
 Validates:
  1. Live Backend Health API
@@ -22,7 +22,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_SRC = os.path.join(ROOT_DIR, "frontend", "src")
 BACKEND_DIR = os.path.join(ROOT_DIR, "backend")
 BACKEND_APP = os.path.join(BACKEND_DIR, "app")
-DB_PATH = os.path.join(BACKEND_DIR, "aibhoomi.db")
+DB_PATH = os.path.join(BACKEND_DIR, "csnbhoomi.db")
 BACKEND_URL = "http://127.0.0.1:8000"
 
 PASS = "\033[92m[PASS]\033[0m"
@@ -151,7 +151,7 @@ def check_symbols_and_encoding():
         return True
 
 def main():
-    print("\nStarting AI Bhoomi Comprehensive System Audit...")
+    print("\nStarting CSN Bhoomi Comprehensive System Audit...")
     backend_ok = check_backend_health()
     db_ok = check_database()
     ml_ok = check_ml_inference() if backend_ok else False

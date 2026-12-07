@@ -1,7 +1,7 @@
-# AI Bhoomi — User Stories and Acceptance Criteria
+# CSN Bhoomi — User Stories and Acceptance Criteria
 
 **Document ID**: PRD-US-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 

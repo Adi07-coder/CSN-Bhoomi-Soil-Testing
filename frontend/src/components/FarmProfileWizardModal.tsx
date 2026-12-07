@@ -588,7 +588,7 @@ export default function FarmProfileWizardModal({
                       Do you have a physical Soil Testing Laboratory report?
                     </h3>
                     <p className="text-[11px] text-gray-500 mt-0.5">
-                      If yes, enter your measured laboratory values. If no, you can skip and use our calibrated AI satellite soil model.
+                      If yes, enter your lab test values. If no, you can skip and use our satellite-based soil estimate.
                     </p>
                   </div>
                   <button
@@ -647,7 +647,7 @@ export default function FarmProfileWizardModal({
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-800 uppercase tracking-wider mb-2">
-                      Enter Measured Laboratory Analyte Values (Leave blank if unmeasured)
+                      Enter Lab Test Values (Leave blank if not tested)
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       <div>
@@ -728,7 +728,7 @@ export default function FarmProfileWizardModal({
                         />
                       </div>
                       <div>
-                        <span className="text-[10px] text-gray-500 font-medium">DTPA Zinc (mg/kg)</span>
+                        <span className="text-[10px] text-gray-500 font-medium">Available Zinc (mg/kg)</span>
                         <input
                           type="number"
                           step="0.05"
@@ -739,7 +739,7 @@ export default function FarmProfileWizardModal({
                         />
                       </div>
                       <div>
-                        <span className="text-[10px] text-gray-500 font-medium">DTPA Iron (mg/kg)</span>
+                        <span className="text-[10px] text-gray-500 font-medium">Available Iron (mg/kg)</span>
                         <input
                           type="number"
                           step="0.1"

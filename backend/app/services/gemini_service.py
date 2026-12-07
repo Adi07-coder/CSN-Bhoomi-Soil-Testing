@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-AI Bhoomi — Google Gemini API Agronomic Service & Resilience Engine.
+CSN Bhoomi — Google Gemini API Agronomic Service & Resilience Engine.
 Integrates Google Generative Language API using the user-provided Gemini API Key.
 Provides:
   - Gemini AI seasonal crop suitability reasoning (Kharif, Rabi, Summer)

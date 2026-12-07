@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { mlOpsApi, farmsApi } from '../services/api';
 import type { FarmProfile, SoilHealthCardParameter } from '../types';
 import FarmProfileWizardModal from '../components/FarmProfileWizardModal';
-import { generateSoilReportPdf } from '../utils/generateSoilReportPdf';
+import PdfDownloadButton from '../components/PdfDownloadButton';
 import {
   Sparkles,
   MapPin,
@@ -223,23 +223,6 @@ export default function SoilAnalysisAgentPage() {
     }
   };
 
-  const handleDownloadPdf = async () => {
-    if (!selectedFarm) return;
-    setIsGeneratingPdf(true);
-    try {
-      generateSoilReportPdf({
-        farm: selectedFarm,
-        farmProfile: farmProfile,
-        analysisData: currentAnalysis,
-      });
-    } catch (err) {
-      console.error('Failed to generate PDF:', err);
-      alert('Could not generate PDF report. Please try again.');
-    } finally {
-      setIsGeneratingPdf(false);
-    }
-  };
-
   const currentAnalysis = lastSoilAnalysis;
   const areaDisplay = selectedFarm?.area_acres
     ? `${selectedFarm.area_acres.toFixed(2)} Acres (${(selectedFarm.area_acres * 0.404686).toFixed(2)} Ha)`
@@ -269,19 +252,19 @@ export default function SoilAnalysisAgentPage() {
         <div>
           <div className="flex items-center gap-2">
             <span className="badge bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold px-2.5 py-0.5 rounded-full">
-              {t('AI Agriculture Agent 1', 'AI Agriculture Agent 1')}
+              {t('Soil Health Assistant', 'Soil Health Assistant')}
             </span>
             <span className="text-xs text-gray-500 font-medium">
-              {t('Soil Health Intelligence & 12 Parameters', 'Soil Health Intelligence & 12 Parameters')}
+              {t('12 Soil Nutrients & Health Score', '12 Soil Nutrients & Health Score')}
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 mt-1">
-            {t('Soil Analysis Agent', 'Soil Analysis Agent')}
+            {t('Soil Analysis Assistant', 'Soil Analysis Assistant')}
           </h1>
           <p className="text-sm text-gray-600 mt-1 max-w-2xl">
             {t(
-              'Analyze your field soil properties, fertility score, and nutrient balance using regional agricultural models and satellite field data.',
-              'Analyze your field soil properties, fertility score, and nutrient balance using regional agricultural models and satellite field data.'
+              'Check your field soil properties, fertility score, and nutrient balance using regional soil data and satellite field information.',
+              'Check your field soil properties, fertility score, and nutrient balance using regional soil data and satellite field information.'
             )}
           </p>
         </div>
@@ -289,14 +272,11 @@ export default function SoilAnalysisAgentPage() {
         {/* Action buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
           {selectedFarm && (
-            <button
-              onClick={handleDownloadPdf}
-              disabled={isGeneratingPdf}
-              className="btn btn-secondary border-emerald-300 text-emerald-900 hover:bg-emerald-50 text-xs px-3.5 py-2 rounded-xl font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-4 h-4 text-emerald-700" />
-              <span>{isGeneratingPdf ? 'Generating PDF...' : 'Download Official PDF'}</span>
-            </button>
+            <PdfDownloadButton
+              farm={selectedFarm}
+              farmProfile={farmProfile}
+              analysisData={currentAnalysis}
+            />
           )}
 
           {selectedFarm && (
@@ -543,12 +523,12 @@ export default function SoilAnalysisAgentPage() {
               <ShieldCheck className="w-4 h-4 text-emerald-700 mt-0.5 flex-shrink-0" />
               <div>
                 <span className="font-bold text-stone-900">
-                  {t('Soil Data Transparency & Provenance', 'Soil Data Transparency & Provenance')}:
+                  {t('Soil Data Sources & Accuracy', 'Soil Data Sources & Accuracy')}:
                 </span>{' '}
                 <span>
                   {t(
-                    'Values are classified into laboratory-verified, validated satellite ML models, or explicitly marked unavailable. Unmeasured micronutrients are never fabricated.',
-                    'Values are classified into laboratory-verified, validated satellite ML models, or explicitly marked unavailable. Unmeasured micronutrients are never fabricated.'
+                    'Values are clearly labeled as lab-tested, satellite-estimated, or unavailable. Untested nutrients are never guessed.',
+                    'Values are clearly labeled as lab-tested, satellite-estimated, or unavailable. Untested nutrients are never guessed.'
                   )}
                 </span>
               </div>
@@ -572,7 +552,7 @@ export default function SoilAnalysisAgentPage() {
                       <th className="py-2.5 px-3">Value</th>
                       <th className="py-2.5 px-3">Rating</th>
                       <th className="py-2.5 px-3">ICAR Benchmark</th>
-                      <th className="py-2.5 px-3">Data Provenance</th>
+                      <th className="py-2.5 px-3">Data Source</th>
                       <th className="py-2.5 px-3">Interpretation</th>
                     </tr>
                   </thead>
@@ -615,7 +595,7 @@ export default function SoilAnalysisAgentPage() {
                                 ? 'bg-amber-50 text-amber-900 border border-amber-300'
                                 : 'bg-blue-50 text-blue-900 border border-blue-200'
                             }`}>
-                              {isLab ? '✓ Lab Measured' : isUnavailable ? 'Testing Required' : 'Validated ML Model'}
+                              {isLab ? '✓ Lab Measured' : isUnavailable ? 'Testing Required' : 'Satellite Estimate'}
                             </span>
                           </td>
                           <td className="py-2.5 px-3 text-gray-600">
@@ -694,14 +674,13 @@ export default function SoilAnalysisAgentPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center gap-2">
-                <button
-                  onClick={handleDownloadPdf}
-                  disabled={isGeneratingPdf}
-                  className="btn btn-secondary border-emerald-300 text-emerald-900 hover:bg-emerald-50 text-xs px-4 py-3 rounded-xl font-semibold flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Official PDF Report</span>
-                </button>
+                {selectedFarm && (
+                  <PdfDownloadButton
+                    farm={selectedFarm}
+                    farmProfile={farmProfile}
+                    analysisData={currentAnalysis}
+                  />
+                )}
 
                 <button
                   onClick={() => navigate(`/agents/planting-advisor?farmId=${selectedFarm?.id || selectedFarmId || ''}`)}

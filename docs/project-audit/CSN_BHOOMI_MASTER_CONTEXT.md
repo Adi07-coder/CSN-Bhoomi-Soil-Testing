@@ -1,7 +1,7 @@
-# AI Bhoomi — Master Context & Product Architecture
+# CSN Bhoomi — Master Context & Product Architecture
 
 ## 1. Product Identity & Purpose
-- **Project Name:** AI Bhoomi — Satellite Soil Report
+- **Project Name:** CSN Bhoomi — Satellite Soil Report
 - **Target Audience:** Indian farmers (focus on Maharashtra agro-climatic zones), agricultural officers, and farm managers.
 - **Mission:** Provide accessible, practical, science-backed agricultural intelligence without overwhelming farmers with developer jargon or machine learning terminology.
 
@@ -74,7 +74,7 @@ DashboardLayout (/dashboard, /farms, etc.)
 ## 5. Data Flow & Farm Context Persistence
 - **State Management:** `FarmContext.tsx`
 - **Key Features:**
-  - Persistent active farm in `localStorage` (`aibhoomi_active_farm_id`).
+  - Persistent active farm in `localStorage` (`csnbhoomi_active_farm_id`).
   - Automatic URL query synchronization (`?farmId=...`).
   - Cross-agent data flow: Results generated in Soil Analysis are stored in `lastSoilAnalysis` and automatically populate the soil snapshot in Planting Advisor.
   - Zero redundant boundary re-drawing required.

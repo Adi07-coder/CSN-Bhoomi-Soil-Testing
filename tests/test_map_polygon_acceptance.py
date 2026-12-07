@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Acceptance Test Suite for Manual Polygon Selection & Field Analysis Navigation in AI Bhoomi.
+Acceptance Test Suite for Manual Polygon Selection & Field Analysis Navigation in CSN Bhoomi.
 Verifies all 15 test scenarios specified in Section 8 of the Master Prompt.
 """
 import math
@@ -89,7 +89,7 @@ class SimulatedMapSelection:
 
 def run_tests():
     print("=" * 65)
-    print("AI Bhoomi — Section 8 Acceptance Test Execution")
+    print("CSN Bhoomi — Section 8 Acceptance Test Execution")
     print("=" * 65)
 
     sim = SimulatedMapSelection()

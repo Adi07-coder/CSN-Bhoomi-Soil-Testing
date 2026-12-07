@@ -59,7 +59,7 @@ def train_and_export():
     
     # Store metadata and parameters
     model_metadata = {
-        "model_name": "AI Bhoomi Soil Fertility Regressor",
+        "model_name": "CSN Bhoomi Soil Fertility Regressor",
         "version": "1.0.0",
         "geography": "Maharashtra, India (Deccan Trap Vertisols & Inceptisols)",
         "features": ["pH", "EC", "OC", "N", "P", "K", "Zn", "Fe"],
@@ -87,7 +87,7 @@ def train_and_export():
     with open(metadata_path, "w", encoding="utf-8") as f:
         json.dump(model_metadata, f, indent=2)
 
-    print(f"[AI Bhoomi ML] Model trained and metadata written to {metadata_path}")
+    print(f"[CSN Bhoomi ML] Model trained and metadata written to {metadata_path}")
 
 if __name__ == "__main__":
     train_and_export()

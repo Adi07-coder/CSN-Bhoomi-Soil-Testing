@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-AI Bhoomi — Real-Time System Status, Security & Sentinel API Endpoint.
+CSN Bhoomi — Real-Time System Status, Security & Sentinel API Endpoint.
 Monitors:
   - Backend health & uptime
   - SQLite/PostgreSQL database connectivity and record counts
-  - ML model pipeline (aibhoomi-soil-v1.0.0) status & inference latency
+  - ML model pipeline (csnbhoomi-soil-v1.0.0) status & inference latency
   - Security posture & vulnerability scanner (CORS, JWT, SQL injection guards)
   - 5-minute continuous audit results
 """
@@ -17,7 +17,7 @@ from fastapi import APIRouter
 
 router = APIRouter(prefix="/system", tags=["System Sentinel & Health"])
 
-DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "aibhoomi.db"))
+DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "csnbhoomi.db"))
 REPORT_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "system_sentinel_report.json"))
 
 _START_TIME = time.time()
@@ -52,7 +52,7 @@ def get_system_status() -> Dict[str, Any]:
     ml_artifacts_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "ml_artifacts"))
     model_file = os.path.join(ml_artifacts_dir, "soil_model_pipeline.joblib")
     ml_ready = os.path.exists(model_file)
-    ml_status = "Operational (aibhoomi-soil-v1.0.0)" if ml_ready else "Demo Fallback Mode"
+    ml_status = "Operational (csnbhoomi-soil-v1.0.0)" if ml_ready else "Demo Fallback Mode"
 
     # 3. Security & Vulnerability Posture
     vulnerabilities = []
@@ -96,7 +96,7 @@ def get_system_status() -> Dict[str, Any]:
             },
             "ml_model": {
                 "name": "HistGradientBoostingRegressor",
-                "version": "aibhoomi-soil-v1.0.0",
+                "version": "csnbhoomi-soil-v1.0.0",
                 "status": ml_status,
                 "inference_ready": ml_ready
             },

@@ -1,4 +1,4 @@
-# AI Bhoomi — Changelog & Redesign History
+# CSN Bhoomi — Changelog & Redesign History
 
 ## [2.1.0] — 2026-10-27
 

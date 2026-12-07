@@ -25,48 +25,9 @@ import mrFertilizers from '../locales/mr/fertilizers.json';
 import mrReports from '../locales/mr/reports.json';
 
 import { PRELOADED_DICTIONARY, translateText } from '../locales/dictionary';
+import { MARATHI_DICTIONARY, translateToMarathiText } from '../locales/marathiDictionary';
 
 export type Language = 'en' | 'hi' | 'mr';
-
-// Marathi dictionary (static fallback phrases)
-const MARATHI_DICTIONARY: Record<string, string> = {
-  'Dashboard': 'डॅशबोर्ड',
-  'Farm Agent & Map': 'शेत नकाशा व मॅपिंग',
-  'Soil Analysis': 'मृदा चाचणी',
-  'Satellite View': 'उपग्रह दृश्य',
-  'ML Ops & Retraining': 'एमएल मॉडेल व पुनर्प्रशिक्षण',
-  'Recommendations': 'पीक व खत शिफारसी',
-  'Reports': 'सल्लागार अहवाल',
-  'Profile': 'माझी प्रोफाइल',
-  'Sign Out': 'बाहेर पडा',
-  'Sign In': 'आत या',
-  'Get Started': 'सुरू करा',
-  'Save': 'जतन करा',
-  'Cancel': 'रद्द करा',
-  'Close': 'बंद करा',
-  'Delete': 'हटवा',
-  'Edit': 'संपादित करा',
-  'Submit': 'सादर करा',
-  'Loading...': 'प्रक्रिया सुरू आहे...',
-  'Refresh': 'ताजे करा',
-  'Download': 'डाउनलोड करा',
-  'Back': 'मागे जा',
-  'Next': 'पुढे जा',
-  'Search': 'शोधा',
-  'Analyze Field': 'शेत विश्लेषण करा',
-  'Total Registered Farms': 'नोंदणीकृत शेते',
-  'Monitored Land Area': 'निरीक्षणाखालील एकूण क्षेत्र',
-  'Average Soil Fertility': 'सरासरी मृदा सुपीकता निर्देशांक',
-  'Active Advisories': 'सक्रिय कृषी सल्ले',
-  'Map New Farm': 'नवीन शेत नोंदवा',
-  'Analyze Field Soil': 'मृदा विश्लेषण करा',
-  'View Crop Advisory': 'पीक शिफारसी पहा',
-  'Generate Report Dossier': 'सल्लागार अहवाल तयार करा',
-  'CSN Bhoomi': 'सीएसएन भूमी',
-  'Soil Intelligence Platform': 'मृदा बुद्धिमत्ता व्यासपीठ',
-  'Farming Assistant': 'कृषी सहाय्यक',
-  'Soil Analysis Agent': 'मृदा विश्लेषण प्रतिनिधी',
-};
 
 export interface LanguageContextType {
   language: Language;
@@ -81,6 +42,7 @@ export interface LanguageContextType {
   tSeason: (season: string) => string;
   tStatus: (status: string) => string;
   tProvenance: (status: string) => string;
+  tField: (record: any, field: string, fallback?: string) => string;
   formatNumber: (value: number, options?: Intl.NumberFormatOptions) => string;
   formatDate: (date: Date | string | number) => string;
   translateText: (text: string) => string;
@@ -116,9 +78,9 @@ const resources: Record<Language, Record<string, any>> = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const STORAGE_LANG_KEY = 'aibhoomi_language';
-const STORAGE_DUAL_KEY = 'aibhoomi_dual_mode';
-const STORAGE_SUBTEXT_LANG_KEY = 'aibhoomi_subtext_lang';
+const STORAGE_LANG_KEY = 'csnbhoomi_language';
+const STORAGE_DUAL_KEY = 'csnbhoomi_dual_mode';
+const STORAGE_SUBTEXT_LANG_KEY = 'csnbhoomi_subtext_lang';
 
 function getVal(obj: any, p: string): string | undefined {
   const parts = p.split('.');
@@ -157,7 +119,7 @@ function lookupTranslation(lang: Language, key: string, fallback?: string): stri
 
   if (!result) {
     if (lang === 'hi') return translateText(fallback || key);
-    if (lang === 'mr') return MARATHI_DICTIONARY[fallback || key] || (fallback || key);
+    if (lang === 'mr') return translateToMarathiText(fallback || key);
     return fallback || key;
   }
   return result;
@@ -245,34 +207,52 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const tCrop = useCallback((cropName: string): string => {
     if (!cropName) return '';
     if (language === 'hi') return translateText(cropName);
-    if (language === 'mr') return MARATHI_DICTIONARY[cropName] || cropName;
+    if (language === 'mr') return translateToMarathiText(cropName);
     return cropName;
   }, [language]);
 
   const tSeason = useCallback((season: string): string => {
     if (!season) return '';
     if (language === 'hi') return translateText(season);
-    if (language === 'mr') return MARATHI_DICTIONARY[season] || season;
+    if (language === 'mr') return translateToMarathiText(season);
     return season;
   }, [language]);
 
   const tStatus = useCallback((status: string): string => {
     if (!status) return '';
     if (language === 'hi') return translateText(status);
-    if (language === 'mr') return MARATHI_DICTIONARY[status] || status;
+    if (language === 'mr') return translateToMarathiText(status);
     return status;
   }, [language]);
 
   const tProvenance = useCallback((status: string): string => {
     if (!status) return '';
     if (language === 'hi') return translateText(status);
-    if (language === 'mr') return MARATHI_DICTIONARY[status] || status;
+    if (language === 'mr') return translateToMarathiText(status);
     return status;
   }, [language]);
 
   const translateToMarathi = useCallback((text: string): string => {
-    return MARATHI_DICTIONARY[text] || text;
+    return translateToMarathiText(text);
   }, []);
+
+  const tField = useCallback(
+    (record: any, field: string, fallback = ''): string => {
+      if (!record) return fallback;
+      const baseVal = record[field];
+      if (language === 'hi') {
+        const hiVal = record[`${field}_hi`];
+        if (hiVal) return String(hiVal);
+        if (baseVal) return translateText(String(baseVal));
+      } else if (language === 'mr') {
+        const mrVal = record[`${field}_mr`];
+        if (mrVal) return String(mrVal);
+        if (baseVal) return translateToMarathiText(String(baseVal));
+      }
+      return baseVal ? String(baseVal) : fallback;
+    },
+    [language]
+  );
 
   const formatNumber = useCallback(
     (value: number, options?: Intl.NumberFormatOptions): string => {
@@ -309,6 +289,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       tSeason,
       tStatus,
       tProvenance,
+      tField,
       formatNumber,
       formatDate,
       translateText,

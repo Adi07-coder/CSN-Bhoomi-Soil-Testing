@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-AI Bhoomi — Section 10 Internationalization (i18n) & Language Switcher Test Suite
+CSN Bhoomi — Section 10 Internationalization (i18n) & Language Switcher Test Suite
 Verifies:
 1. Complete locale JSON catalogs for EN and HI namespaces with key parity.
 2. Comprehensive preloaded dictionary for instant, zero-latency Hindi translation.

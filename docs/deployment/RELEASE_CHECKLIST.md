@@ -1,7 +1,7 @@
-# AI Bhoomi — Release Readiness Checklist
+# CSN Bhoomi — Release Readiness Checklist
 
 **Document ID**: DEP-CHECK-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Target Release**: v1.0.0 (Pre-Production Release)  
 **Status**: VERIFIED & READY  
 

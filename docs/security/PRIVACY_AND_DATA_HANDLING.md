@@ -1,7 +1,7 @@
-# AI Bhoomi — Privacy and Data Handling Policy
+# CSN Bhoomi — Privacy and Data Handling Policy
 
 **Document ID**: SEC-PRIV-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
@@ -9,7 +9,7 @@
 
 ## 1. Principles of Agricultural Data Privacy
 
-Farmer land ownership data, GPS coordinates, and historical soil fertility records represent sensitive personal and economic information. AI Bhoomi follows strict data minimization, purpose limitation, and user sovereignty principles.
+Farmer land ownership data, GPS coordinates, and historical soil fertility records represent sensitive personal and economic information. CSN Bhoomi follows strict data minimization, purpose limitation, and user sovereignty principles.
 
 ---
 

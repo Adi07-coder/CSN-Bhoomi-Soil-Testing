@@ -37,7 +37,7 @@ interface NavSection {
 }
 
 export default function DashboardLayout() {
-  const { t, language, isDualMode } = useLanguage();
+  const { t, tField, language, isDualMode } = useLanguage();
   const { user, logout } = useAuth();
   const location = useLocation();
 
@@ -99,19 +99,17 @@ export default function DashboardLayout() {
       ],
     },
     {
-      title: t('nav.aiAgents', 'AI Farm Assistants'),
+      title: t('nav.aiAgents', 'Farm Assistants'),
       items: [
         {
           to: '/agents/soil-analysis',
           icon: FlaskConical,
           label: t('nav.soilAnalysisAgent', 'Soil Analysis Assistant'),
-          badge: 'ML',
         },
         {
           to: '/agents/farming-assistant',
           icon: Sprout,
           label: t('nav.farmingAssistant', 'Farming Assistant'),
-          badge: 'AI',
         },
       ],
     },
@@ -227,20 +225,6 @@ export default function DashboardLayout() {
               <HelpCircle className="w-4 h-4 text-gray-400" />
               <span>{t('nav.helpSupport', 'Help & Support')}</span>
             </button>
-
-            {/* Subtle Advanced Diagnostics Link for Developers */}
-            <NavLink
-              to="/ml-ops"
-              className={({ isActive }) =>
-                `flex items-center gap-2 mt-1 py-1.5 text-[11px] text-gray-400 hover:text-gray-600 transition-colors ${
-                  isActive ? 'text-brand-700 font-semibold' : ''
-                }`
-              }
-              title="System Diagnostics"
-            >
-              <Cpu className="w-3.5 h-3.5 opacity-70" />
-              <span>{t('nav.systemDiagnostics', 'System Diagnostics')}</span>
-            </NavLink>
           </div>
         </nav>
 
@@ -252,7 +236,7 @@ export default function DashboardLayout() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-gray-900 truncate">
-                {user?.full_name || t('profile.farmerAccount', 'Farmer Account')}
+                {user?.full_name ? tField(user, 'full_name') : t('profile.farmerAccount', 'Farmer Account')}
               </p>
               <p className="text-[11px] text-gray-500 truncate">{user?.email}</p>
             </div>
@@ -342,7 +326,7 @@ export default function DashboardLayout() {
 
           {/* Right Header Utilities: Agent Denominations (ML & AI), Notifications, Language & Help */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Soil Analysis Agent [ML] Badge */}
+            {/* Soil Analysis Assistant */}
             <NavLink
               to="/agents/soil-analysis"
               className={({ isActive }) =>
@@ -355,14 +339,10 @@ export default function DashboardLayout() {
               title={t('nav.soilAnalysisAgent', 'Soil Analysis Assistant')}
             >
               <FlaskConical className="w-3.5 h-3.5 text-[#166534] flex-shrink-0" />
-              <span className="hidden xl:inline text-gray-800">{t('nav.soilAnalysisAgent', 'Soil Analysis Assistant')}</span>
-              <span className="hidden md:inline xl:hidden text-gray-800">{t('nav.soilAnalysisAgent', 'Soil Analysis Assistant')}</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                ML
-              </span>
+              <span className="hidden md:inline text-gray-800">{t('nav.soilAnalysisAgent', 'Soil Analysis Assistant')}</span>
             </NavLink>
 
-            {/* Farming Assistant [AI] Badge */}
+            {/* Farming Assistant */}
             <NavLink
               to="/agents/farming-assistant"
               className={({ isActive }) =>
@@ -375,11 +355,7 @@ export default function DashboardLayout() {
               title={t('nav.farmingAssistant', 'Farming Assistant')}
             >
               <Sprout className="w-3.5 h-3.5 text-teal-600 flex-shrink-0" />
-              <span className="hidden xl:inline text-gray-800">{t('nav.farmingAssistant', 'Farming Assistant')}</span>
-              <span className="hidden md:inline xl:hidden text-gray-800">{t('nav.farmingAssistant', 'Farming Assistant')}</span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-teal-100 text-teal-800 border border-teal-300">
-                AI
-              </span>
+              <span className="hidden md:inline text-gray-800">{t('nav.farmingAssistant', 'Farming Assistant')}</span>
             </NavLink>
 
             {/* Notifications Bell with Popover */}
@@ -412,42 +388,32 @@ export default function DashboardLayout() {
                     </span>
                   </div>
 
-                  {/* Agent Technology Designation Breakdown */}
+                  {/* Farm Assistants Breakdown */}
                   <div className="space-y-2">
                     <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
-                        ML
+                        <FlaskConical className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <p className="text-xs font-bold text-emerald-950">
-                            {t('nav.soilAnalysisAgent', 'Soil Analysis Assistant')}
-                          </p>
-                          <span className="text-[10px] font-semibold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">
-                            ML
-                          </span>
-                        </div>
+                        <p className="text-xs font-bold text-emerald-950">
+                          {t('nav.soilAnalysisAgent', 'Soil Analysis Assistant')}
+                        </p>
                         <p className="text-[11px] text-emerald-900/80 mt-0.5">
-                          {t('status.soilAgentDesc', 'Location-based soil estimation model for 12 soil properties using calibrated Maharashtra soil datasets.')}
+                          {t('status.soilAgentDesc', 'Estimates 12 soil properties for your farm location using regional Maharashtra soil data.')}
                         </p>
                       </div>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 flex items-start gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-teal-700 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
-                        AI
+                        <Sprout className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <p className="text-xs font-bold text-teal-950">
-                            {t('nav.farmingAssistant', 'Farming Assistant')}
-                          </p>
-                          <span className="text-[10px] font-semibold text-teal-700 bg-white px-1.5 py-0.5 rounded border border-teal-200">
-                            AI
-                          </span>
-                        </div>
+                        <p className="text-xs font-bold text-teal-950">
+                          {t('nav.farmingAssistant', 'Farming Assistant')}
+                        </p>
                         <p className="text-[11px] text-teal-900/80 mt-0.5">
-                          {t('status.farmingAgentDesc', 'AI farming advisor with ICAR fertilizer guidelines and crop recommendations.')}
+                          {t('status.farmingAgentDesc', 'Smart farming advisor with standard fertilizer guidelines and crop recommendations.')}
                         </p>
                       </div>
                     </div>
@@ -527,14 +493,14 @@ export default function DashboardLayout() {
 
                 <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl space-y-1">
                   <span className="font-bold text-blue-950 block text-sm">
-                    2. {t('help.step2Title', 'Check Your Soil (Assistant 1)')}
+                    2. {t('help.step2Title', 'Check Your Soil')}
                   </span>
-                  <p>{t('help.step2Desc', 'Click "Soil Health" in the menu or on your farm card. View estimated N, P, K, pH, and organic carbon with ICAR ratings.')}</p>
+                  <p>{t('help.step2Desc', 'Click "Soil Health" in the menu or on your farm card. View estimated N, P, K, pH, and organic carbon with standard soil ratings.')}</p>
                 </div>
 
                 <div className="p-3 bg-teal-50/70 border border-teal-200 rounded-xl space-y-1">
                   <span className="font-bold text-teal-950 block text-sm">
-                    3. {t('help.step3Title', 'Get Planting Advice (Assistant 2)')}
+                    3. {t('help.step3Title', 'Get Planting Advice')}
                   </span>
                   <p>{t('help.step3Desc', 'Click "Farming Assistant" to discover which crops best suit your soil and season, along with fertilizer bag schedules.')}</p>
                 </div>

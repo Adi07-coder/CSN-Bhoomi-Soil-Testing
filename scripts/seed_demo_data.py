@@ -1,5 +1,5 @@
 """
-AI Bhoomi — Database Seeding Script.
+CSN Bhoomi — Database Seeding Script.
 Populates the database with realistic Maharashtra agricultural data:
 - Test farmer account
 - 4 farms (Pune, Nashik, Kolhapur, Solapur) with cadastral references and GeoJSON bounds
@@ -13,7 +13,7 @@ import uuid
 from datetime import datetime, date
 
 SEED_USER = {
-    "email": "farmer@aibhoomi.in",
+    "email": "farmer@csnbhoomi.in",
     "password_hash": "$2b$12$e8YkZ8cZb7pEKnM2zJ8K0eA7zV8z.ZJ0bU.mX4D/k3IeFqGfRzW6O", # hashed Farmer@123
     "full_name": "Ramesh Dnyandev Patil",
     "phone": "+91 98220 12345",

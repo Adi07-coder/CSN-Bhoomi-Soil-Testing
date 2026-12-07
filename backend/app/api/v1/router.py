@@ -28,7 +28,7 @@ api_router.include_router(crop_recommendation_card.router)
 def api_v1_health():
     return {
         "status": "ok",
-        "service": "AI Bhoomi API v1",
+        "service": "CSN Bhoomi API v1",
         "satellite_layer": "Visual Basemap (Sentinel-2) - No spectral feature fabrication",
         "benchmarks": "ICAR-IISS / MPKV Rahuri Verified Matrix"
     }

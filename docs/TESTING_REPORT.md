@@ -1,4 +1,4 @@
-# AI Bhoomi — Comprehensive Testing Report
+# CSN Bhoomi — Comprehensive Testing Report
 
 ## 1. Test Execution Summary
 - **Execution Date**: 2026-10-15
@@ -38,7 +38,7 @@ python scratch/run_acceptance_tests.py
 **Output**:
 ```
 =================================================================
-AI Bhoomi — Section 8 Acceptance Test Execution
+CSN Bhoomi — Section 8 Acceptance Test Execution
 =================================================================
 [PASS] Test 1: Select 1 point -> One marker appears; user remains on map
 [PASS] Test 2: Select 2 points -> Two markers & preview line; user remains on map
@@ -54,7 +54,7 @@ AI Bhoomi — Section 8 Acceptance Test Execution
 [PASS] Test 12: Remove point from finalized polygon -> Reopens selection and requires re-finishing
 [PASS] Test 13: Clear Points -> Points cleared and state resets to idle
 [PASS] Test 14: Invalid self-intersecting polygon -> Caught by client validation
-[PASS] Test 15: Real-Time Backend Inference (20 Vertices) -> 200 OK | 222.4375 Acres | Model: aibhoomi-soil-v1.0.0
+[PASS] Test 15: Real-Time Backend Inference (20 Vertices) -> 200 OK | 222.4375 Acres | Model: csnbhoomi-soil-v1.0.0
 =================================================================
 ALL 15 ACCEPTANCE TESTS PASSED SUCCESSFULLY (100%)
 =================================================================
@@ -69,7 +69,7 @@ python scratch/verify_complete_master_workflow.py
 **Output**:
 ```
 ======================================================================
-AI BHOOMI — FULL MASTER PROMPT E2E WORKFLOW VERIFICATION
+CSN BHOOMI — FULL MASTER PROMPT E2E WORKFLOW VERIFICATION
 ======================================================================
 [PASS] 1. Backend Health Check: 200 OK | Status: ok
 [PASS] 2. Field Soil Analysis (POST /api/v1/analyses): 200 OK

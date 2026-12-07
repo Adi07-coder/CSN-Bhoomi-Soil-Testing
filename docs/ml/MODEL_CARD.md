@@ -1,7 +1,7 @@
-# AI Bhoomi — Model Card
+# CSN Bhoomi — Model Card
 
 **Document ID**: ML-CARD-001  
-**Model Name**: AI Bhoomi Soil Fertility Regressor  
+**Model Name**: CSN Bhoomi Soil Fertility Regressor  
 **Model Version**: 1.0.0  
 **Model Date**: October 2026  
 **License**: Proprietary / Internal Agricultural Intelligence  
@@ -9,7 +9,7 @@
 ---
 
 ## 1. Model Details
-- **Developer**: AI Bhoomi Data Science & Agronomy Engineering Group
+- **Developer**: CSN Bhoomi Data Science & Agronomy Engineering Group
 - **Model Type**: Multi-Output Scikit-Learn Regressor Ensemble
 - **Primary Inputs**: Latitude, Longitude, Elevation, Precipitation, Temperature, Soil Texture
 - **Primary Outputs**: Soil Fertility Index and 8 soil parameters (pH, EC, OC, N, P, K, Zn, Fe) with 80% CI

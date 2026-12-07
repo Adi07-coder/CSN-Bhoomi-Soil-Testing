@@ -1,4 +1,4 @@
-# AI Bhoomi — Geospatial & Satellite Processing Pipeline
+# CSN Bhoomi — Geospatial & Satellite Processing Pipeline
 
 ## 1. Cadastral Boundaries & Coordinate System
 - Input coordinates are accepted in **WGS84 (EPSG:4326)** longitude/latitude.
@@ -28,6 +28,6 @@
 
 ## 4. Ground-Truth Data Synthesis & Disclaimer Standards
 - Optical satellite sensors cannot directly measure sub-surface chemical nutrient concentrations (N, P, K).
-- AI Bhoomi **never** claims satellite imagery replaces chemical soil testing.
+- CSN Bhoomi **never** claims satellite imagery replaces chemical soil testing.
 - Remote sensing data is strictly combined with official Soil Health Card lab tests.
 - When Google Earth Engine API credentials are unset, the system runs in high-fidelity simulation mode with explicit UI tags marking the data as **"Demo / Simulated"**.

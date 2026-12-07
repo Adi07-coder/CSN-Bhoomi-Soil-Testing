@@ -1,7 +1,7 @@
-# AI Bhoomi — Security Architecture
+# CSN Bhoomi — Security Architecture
 
 **Document ID**: SEC-ARCH-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
@@ -9,7 +9,7 @@
 
 ## 1. Security Architecture Overview
 
-AI Bhoomi follows Defense-in-Depth principles across network transport, API authentication, database authorization, and cryptographic report verification.
+CSN Bhoomi follows Defense-in-Depth principles across network transport, API authentication, database authorization, and cryptographic report verification.
 
 ```mermaid
 graph TD

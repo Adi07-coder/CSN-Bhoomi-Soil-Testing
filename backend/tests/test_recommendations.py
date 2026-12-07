@@ -1,5 +1,5 @@
 """
-Unit Tests for AI Bhoomi Recommendation Engine
+Unit Tests for CSN Bhoomi Recommendation Engine
 """
 from app.services.recommendation_engine import (
     get_crop_recommendations,

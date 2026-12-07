@@ -1,7 +1,7 @@
-# AI Bhoomi — Quality Assurance & Test Strategy
+# CSN Bhoomi — Quality Assurance & Test Strategy
 
 **Document ID**: QA-STRAT-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Test Frameworks**: PyTest 9.1.1, Python 3.14.7, AnyIO  
 **Status**: APPROVED  
@@ -10,7 +10,7 @@
 
 ## 1. Testing Philosophy & Objectives
 
-The AI Bhoomi testing strategy ensures end-to-end reliability, mathematical accuracy in geospatial geodesy, scientific validity in agronomic rules, robust tenant isolation, and cryptographic integrity of generated reports.
+The CSN Bhoomi testing strategy ensures end-to-end reliability, mathematical accuracy in geospatial geodesy, scientific validity in agronomic rules, robust tenant isolation, and cryptographic integrity of generated reports.
 
 ```
                       +-----------------------------+

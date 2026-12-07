@@ -1,7 +1,7 @@
-# AI Bhoomi — Database Design & Schema Specification
+# CSN Bhoomi — Database Design & Schema Specification
 
 **Document ID**: TECH-DB-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Database Engines**: SQLite (Development / Local QA) | PostgreSQL 15 + PostGIS (Production)  
 **ORM Framework**: SQLAlchemy 2.0 (Declarative Async Mapped)  

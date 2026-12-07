@@ -112,6 +112,6 @@ async def download_report(
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="aibhoomi_report_{report_id}.pdf"'
+            "Content-Disposition": f'attachment; filename="csnbhoomi_report_{report_id}.pdf"'
         },
     )

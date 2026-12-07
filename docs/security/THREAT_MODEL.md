@@ -1,7 +1,7 @@
-# AI Bhoomi — STRIDE Threat Model
+# CSN Bhoomi — STRIDE Threat Model
 
 **Document ID**: SEC-THREAT-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Methodology**: STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)  
 **Version**: 1.0.0  
 **Status**: APPROVED  

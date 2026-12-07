@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-End-to-End Master Workflow Verification Script for AI Bhoomi:
+End-to-End Master Workflow Verification Script for CSN Bhoomi:
 Validates that all architectural components requested in the Master Implementation Prompt
 are operational, correctly formatted, and adhere to ICAR STCR standards.
 """
@@ -12,7 +12,7 @@ BACKEND_URL = "http://localhost:8000"
 
 def run_tests():
     print("=" * 70)
-    print("AI BHOOMI — FULL MASTER PROMPT E2E WORKFLOW VERIFICATION")
+    print("CSN BHOOMI — FULL MASTER PROMPT E2E WORKFLOW VERIFICATION")
     print("=" * 70)
     
     # 1. Health check

@@ -1,4 +1,4 @@
-# AI BHOOMI — COMPLETE PROJECT AUDIT, CODEBASE ANALYSIS & TECHNICAL HANDOVER
+# CSN BHOOMI — COMPLETE PROJECT AUDIT, CODEBASE ANALYSIS & TECHNICAL HANDOVER
 
 > **Audit Type:** Read-only static inspection
 > **Audit Date:** 2026-10-26
@@ -32,7 +32,7 @@
 
 ## 1. EXECUTIVE SUMMARY
 
-**AI Bhoomi** is an AI-powered precision agriculture intelligence platform built for Indian farmers. It combines interactive GIS field demarcation, machine-learning soil-fertility estimation, ICAR agronomic benchmarks, Google Gemini AI advisory, and jsPDF report generation.
+**CSN Bhoomi** is an AI-powered precision agriculture intelligence platform built for Indian farmers. It combines interactive GIS field demarcation, machine-learning soil-fertility estimation, ICAR agronomic benchmarks, Google Gemini AI advisory, and jsPDF report generation.
 
 ### Overall Assessment
 
@@ -40,7 +40,7 @@
 |---|---|
 | Frontend | **PARTIAL-TO-COMPLETE** — All 12 pages exist and are routed; core analysis workflow connected end-to-end |
 | Backend | **PARTIAL** — All API routes defined; PostgreSQL dependency fails when DB unavailable; SQLite active |
-| Database | **PARTIAL** — SQLite (`aibhoomi.db` 180 KB) active in dev; PostgreSQL/PostGIS configured but needs Docker |
+| Database | **PARTIAL** — SQLite (`csnbhoomi.db` 180 KB) active in dev; PostgreSQL/PostGIS configured but needs Docker |
 | ML Pipeline | **PARTIAL** — Trained `soil_model_pipeline.joblib` (4.96 MB) exists; actual R² scores modest (0.065–0.608); spatial fallback fires if model fails to load |
 | GIS | **COMPLETE** — Polygon drawing, area calculation, reverse geocoding all implemented with pure-Python fallback |
 | Security | **MEDIUM-RISK** — Gemini API key and Geoapify API key **hardcoded in plaintext**; JWT secret defaults to `CHANGE_ME` |
@@ -57,8 +57,8 @@
 Soil-Testing/                             <- Project root
 ├── .env.example                          <- Environment template (2.4 KB)
 ├── .gitignore
-├── AI_Bhoomi_Mini_Project_Report.docx    <- Project report (2.0 MB)
-├── AI_Bhoomi_Mini_Project_Report.pdf     <- Project report PDF (1.9 MB)
+├── CSN_Bhoomi_Mini_Project_Report.docx    <- Project report (2.0 MB)
+├── CSN_Bhoomi_Mini_Project_Report.pdf     <- Project report PDF (1.9 MB)
 ├── README.md                             <- Main documentation (20.6 KB)
 ├── Run.txt                               <- Quick-start terminal instructions
 ├── backend/                              <- FastAPI Python backend
@@ -347,13 +347,13 @@ Soil-Testing/                             <- Project root
 
 | Configuration | Value |
 |---|---|
-| Active DB (runtime) | SQLite — `backend/aibhoomi.db` (180 KB) |
+| Active DB (runtime) | SQLite — `backend/csnbhoomi.db` (180 KB) |
 | Configured DB (docker) | PostgreSQL 16 + PostGIS 3.4 |
 | ORM | SQLAlchemy 2.0 (async) |
 | Session Factory | AsyncSessionLocal with async_sessionmaker |
 | Table Creation | Base.metadata.create_all on startup (no Alembic) |
 
-> The `aibhoomi.db` exists because `backend/.env` sets `DATABASE_URL` to a SQLite URL for local development. The backend does not auto-fallback to SQLite in code — if PostgreSQL is configured but unreachable, all DB operations fail.
+> The `csnbhoomi.db` exists because `backend/.env` sets `DATABASE_URL` to a SQLite URL for local development. The backend does not auto-fallback to SQLite in code — if PostgreSQL is configured but unreachable, all DB operations fail.
 
 ### 5.2 Database Schema
 
@@ -826,7 +826,7 @@ Farmer data isolation is correctly implemented — one farmer cannot access anot
 | Google Earth Engine | Spectral satellite analysis | config.py | Service Account | NOT ACTIVE (demo mode) |
 | SoilGrids (ISRIC) | External soil data | config.py | None | NOT IMPLEMENTED |
 | PostgreSQL/PostGIS | Primary database | docker-compose.yml | Password | CONFIGURED not active in dev |
-| SQLite | Development database | backend/aibhoomi.db | None | ACTIVE |
+| SQLite | Development database | backend/csnbhoomi.db | None | ACTIVE |
 
 ### 10.2 Required Environment Variables
 
@@ -932,7 +932,7 @@ graph TB
     end
 
     subgraph "Data Layer"
-        DB[(SQLite aibhoomi.db / PostgreSQL)]
+        DB[(SQLite csnbhoomi.db / PostgreSQL)]
         MODEL[(soil_model_pipeline.joblib 4.96MB)]
         CSV[(Maharashtra Soil CSVs 200K rows)]
     end
@@ -1094,7 +1094,7 @@ NOT IMPLEMENTED in this pipeline: Spectral imagery, SoilGrids, GEE, Ca/Mg/S/Mn/C
 | RSK-002 | Gemini 2-second timeout too aggressive — likely always falls back | gemini_service.py:27 |
 | RSK-003 | No input length validation on geocoding search beyond min_length=2 | geo.py:159 |
 | RSK-004 | CSV import has no per-row transaction rollback | soil.py:140-175 |
-| RSK-005 | aibhoomi.db at 180KB is near-empty — untested under load | Runtime observation |
+| RSK-005 | csnbhoomi.db at 180KB is near-empty — untested under load | Runtime observation |
 
 ---
 
@@ -1104,7 +1104,7 @@ For a new AI assistant continuing this project:
 
 ---
 
-**PROJECT:** AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform
+**PROJECT:** CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform
 **PURPOSE:** Help Indian farmers analyze soil, get crop recommendations, and generate reports
 **REPOSITORY ROOT:** `c:\Users\Aditya\Downloads\CLG_Project\Soil-Testing`
 
@@ -1124,7 +1124,7 @@ For a new AI assistant continuing this project:
 | ORM | SQLAlchemy 2.0 async | |
 | Auth | bcrypt + python-jose HS256 | |
 | ML | Scikit-Learn HistGradientBoosting | 1.5+ |
-| DB (dev) | SQLite | backend/aibhoomi.db |
+| DB (dev) | SQLite | backend/csnbhoomi.db |
 | DB (prod) | PostgreSQL 16 + PostGIS 3.4 | docker-compose |
 
 ### Key Directories
@@ -1207,7 +1207,7 @@ npm run dev      # Auto-selects port 5173+
 
 ### Database
 
-- Dev: SQLite at backend/aibhoomi.db (auto-created on startup)
+- Dev: SQLite at backend/csnbhoomi.db (auto-created on startup)
 - Prod: PostgreSQL 16 + PostGIS 3.4 (requires docker-compose up -d db)
 - NO Alembic migrations — all schema changes require DB recreation in development
 - 6 tables: users, farms, soil_samples, soil_measurements, ml_models, ml_predictions, reports

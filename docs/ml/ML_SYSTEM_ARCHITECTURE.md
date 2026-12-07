@@ -1,8 +1,8 @@
-# AI Bhoomi — Machine Learning System Architecture
+# CSN Bhoomi — Machine Learning System Architecture
 
 **Document ID**: ML-ARCH-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
-**Model Name**: AI Bhoomi Soil Fertility Regressor  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Model Name**: CSN Bhoomi Soil Fertility Regressor  
 **Version**: 1.0.0  
 **Target Geography**: Maharashtra, India (Deccan Trap Vertisols & Inceptisols)  
 **Status**: VALIDATED & REGISTERED  
@@ -11,7 +11,7 @@
 
 ## 1. ML Pipeline Architecture
 
-The AI Bhoomi ML architecture covers data ingestion, schema validation, regional covariate preprocessing, multi-target regressor training, confidence interval estimation, and live in-process inference.
+The CSN Bhoomi ML architecture covers data ingestion, schema validation, regional covariate preprocessing, multi-target regressor training, confidence interval estimation, and live in-process inference.
 
 ```mermaid
 graph TD

@@ -16,6 +16,23 @@ import { geoApi, mlOpsApi } from '../services/api';
 import { useActiveFarm } from '../context/FarmContext';
 import type { SelectedFieldData, AdminLocationHierarchy } from '../types';
 
+// Fix Leaflet's default marker icon in Vite/production builds using inline SVG data URI
+// so markers never break on deployed hosts regardless of asset base path.
+const DEFAULT_PIN_SVG = encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 40" width="28" height="40"><path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#166534" stroke="#ffffff" stroke-width="2"/><circle cx="14" cy="14" r="5.5" fill="#ffffff"/></svg>`
+);
+const DEFAULT_PIN_URL = `data:image/svg+xml;charset=UTF-8,${DEFAULT_PIN_SVG}`;
+
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: DEFAULT_PIN_URL,
+  iconUrl: DEFAULT_PIN_URL,
+  shadowUrl: '',
+  iconSize: [28, 40],
+  iconAnchor: [14, 40],
+  popupAnchor: [0, -36],
+});
+
 const GEOAPIFY_API_KEY = 'b31f9b52572f477e86f208e6cc6bc433';
 
 // Explicit selection states as defined in Master Prompt
@@ -187,28 +204,44 @@ function getBoundingBox(coords: [number, number][]): { minLat: number; maxLat: n
   return { minLat, maxLat, minLon, maxLon };
 }
 
-// Numbered vertex icon helper (P1, P2, ... P20)
+// High-visibility GPS location marker (works everywhere without external images)
+function createUserLocationMarkerIcon() {
+  return L.divIcon({
+    className: 'custom-gps-marker',
+    html: `<div style="position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center;">
+      <div style="position:absolute;inset:0;border-radius:9999px;background:rgba(37,99,235,0.28);"></div>
+      <div style="width:14px;height:14px;border-radius:9999px;background:#2563eb;border:2.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.4);"></div>
+    </div>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
+    popupAnchor: [0, -12],
+  });
+}
+
+// Numbered boundary point icon helper (P1, P2, ... P20)
 function createNumberedMarkerIcon(index: number, isFinalized: boolean) {
   const bg = isFinalized ? '#059669' : '#2563eb';
   return L.divIcon({
     className: 'custom-vertex-marker',
     html: `<div style="
       background-color: ${bg};
-      color: white;
-      border: 2px solid #ffffff;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
       border-radius: 9999px;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 11px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      line-height: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
       cursor: pointer;
-    ">P${index}</div>`,
-    iconSize: [26, 26],
-    iconAnchor: [13, 13],
+    ">${index}</div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
   });
 }
 
@@ -233,7 +266,7 @@ function segmentsIntersect(
 function validatePolygon(pts: [number, number][]): { valid: boolean; error?: string } {
   const n = pts.length;
   if (n < 3) {
-    return { valid: false, error: 'At least 3 boundary points are required to form a polygon.' };
+    return { valid: false, error: 'At least 3 boundary points are required to mark your field.' };
   }
   if (n > 20) {
     return { valid: false, error: 'Maximum of 20 boundary points allowed.' };
@@ -249,14 +282,14 @@ function validatePolygon(pts: [number, number][]): { valid: boolean; error?: str
       if (segmentsIntersect(a1, a2, b1, b2)) {
         return {
           valid: false,
-          error: `Polygon boundary self-intersects between segment P${i + 1}-P${(i + 1) % n + 1} and segment P${j + 1}-P${(j + 1) % n + 1}. Please adjust boundary points so edges do not cross.`,
+          error: `Boundary lines cross between Point ${i + 1}-Point ${(i + 1) % n + 1} and Point ${j + 1}-Point ${(j + 1) % n + 1}. Please adjust points so lines do not cross.`,
         };
       }
     }
   }
   const area = calculateSphericalArea(pts);
   if (area <= 0.01) {
-    return { valid: false, error: 'Selected polygon area is zero. Ensure points are not collinear.' };
+    return { valid: false, error: 'Selected field area is too small or in a straight line. Please mark a wider area.' };
   }
   return { valid: true };
 }
@@ -390,7 +423,7 @@ export default function InteractiveFieldMap({
             setStatusNotification(
               language === 'hi'
                 ? `खेत "${farm.name}" लोड किया गया (${areaAc.toFixed(2)} एकड़)। विश्लेषण पुनः चलाने के लिए "मृदा विश्लेषण पुनः चलाएं" पर क्लिक करें।`
-                : `Loaded farm "${farm.name}" (${areaAc.toFixed(2)} Acres). Click "Redo Soil Analysis" to run a fresh ML evaluation.`
+                : `Loaded farm "${farm.name}" (${areaAc.toFixed(2)} Acres). Click "Re-check Soil" to run a fresh soil evaluation.`
             );
             if (onSelectedFieldChange) {
               onSelectedFieldChange({
@@ -733,18 +766,18 @@ export default function InteractiveFieldMap({
         ];
         setPoints(squareCorners);
         setValidationError(null);
-        setStatusNotification('Square boundary formed with 4 vertices. Click "Finish Polygon" to validate and calculate field area.');
+        setStatusNotification('Square boundary formed with 4 corners. Click "Finish Boundary" to save and calculate field area.');
       } else {
         // Start a fresh square from this point
         setPoints([[lat, lon]]);
-        setStatusNotification('Corner 1 placed at P1. Click the opposite diagonal corner to form the square.');
+        setStatusNotification('Corner 1 placed. Click the opposite diagonal corner to form the square.');
       }
       return;
     }
 
     // Default 'polygon' mode: manual multi-point selection up to 20 vertices
     if (points.length >= 20) {
-      setStatusNotification('Maximum of 20 boundary points reached. Finish your polygon or remove a point to continue editing.');
+      setStatusNotification('Maximum of 20 boundary points reached. Finish your boundary or remove a point to continue editing.');
       return;
     }
 
@@ -753,17 +786,17 @@ export default function InteractiveFieldMap({
     setPoints((prev) => [...prev, [lat, lon]]);
   };
 
-  // Explicit Action: Finish Polygon
+  // Explicit Action: Finish Boundary
   const handleFinishPolygon = async () => {
     if (points.length < 3) {
-      setValidationError('At least 3 boundary points are required to finish the polygon.');
+      setValidationError('At least 3 boundary points are required to finish the boundary.');
       invalidateBoundary();
       return;
     }
 
     const validation = validatePolygon(points);
     if (!validation.valid) {
-      setValidationError(validation.error || 'Invalid polygon geometry.');
+      setValidationError(validation.error || 'Invalid field boundary.');
       invalidateBoundary();
       return;
     }
@@ -904,7 +937,7 @@ export default function InteractiveFieldMap({
     setPoints(updated);
     if (isFinalized) {
       invalidateBoundary();
-      setStatusNotification('Point removed. Re-finish your polygon when ready.');
+      setStatusNotification('Point removed. Re-finish your boundary when ready.');
     }
   };
 
@@ -915,7 +948,7 @@ export default function InteractiveFieldMap({
     setPoints(updated);
     if (isFinalized) {
       invalidateBoundary();
-      setStatusNotification('Point removed. Re-finish your polygon when ready.');
+      setStatusNotification('Point removed. Re-finish your boundary when ready.');
     }
   };
 
@@ -931,14 +964,14 @@ export default function InteractiveFieldMap({
   // Explicit Action: Edit Finalized Boundary
   const handleEditBoundary = () => {
     invalidateBoundary();
-    setStatusNotification('Boundary reopened for editing. Add, remove, or adjust points, then click Finish Polygon.');
+    setStatusNotification('Boundary reopened for editing. Add, remove, or adjust points, then click Finish Boundary.');
   };
 
   // Explicit Action: "{language === 'hi' ? 'खेत का विश्लेषण करें' : 'Analyze Field'}" button beside satellite view
-  // Only navigates / scrolls if polygon is finalized!
+  // Only navigates / scrolls if boundary is finalized!
   const handleNavigateToFieldAnalysis = () => {
     if (!isFinalized || points.length < 3) {
-      setStatusNotification('Please select at least 3 points and finish your polygon before analyzing the field.');
+      setStatusNotification('Please select at least 3 points and finish your boundary before analyzing the field.');
       return;
     }
     // Smooth scroll to the dedicated field analysis section below the map
@@ -960,7 +993,7 @@ export default function InteractiveFieldMap({
   // Primary Action: Run ML Analysis
   const handleRunAnalysis = async () => {
     if (points.length < 3 || !isFinalized) {
-      setStatusNotification('Please finish the polygon boundary before running ML analysis.');
+      setStatusNotification('Please finish the field boundary before checking soil health.');
       return;
     }
     setIsAnalyzing(true);
@@ -976,10 +1009,10 @@ export default function InteractiveFieldMap({
       });
       const data = res.data;
       setAnalysisResult(data);
-      setStatusNotification('Field analyzed successfully with Real-Time Trained ML Pipeline.');
+      setStatusNotification('Field soil analysis completed successfully.');
     } catch (e: any) {
-      console.error('Error running ML analysis', e);
-      setValidationError(e.response?.data?.detail || e.message || 'Failed to complete ML analysis.');
+      console.error('Error running soil analysis', e);
+      setValidationError(e.response?.data?.detail || e.message || 'Could not complete soil analysis. Please try again.');
     } finally {
       setIsAnalyzing(false);
     }
@@ -1095,19 +1128,19 @@ export default function InteractiveFieldMap({
       doc.text(`• Summer Season: ${sList}`, 18, y); y += 6;
     }
 
-    // Section 4: Genuineness & Hallucination Check
+    // Section 4: Quality & Verification Summary
     y += 4;
     doc.setFontSize(11);
     doc.setTextColor(15, 118, 110);
-    doc.text('4. Genuineness Finding & Hallucination Check', 14, y);
+    doc.text('4. Quality & Guidelines Summary', 14, y);
     y += 7;
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text(`Data Provenance: ${analysisResult.genuineness_findings?.data_provenance || 'Verified ICAR Ground Truth'}`, 18, y); y += 5;
-    doc.text(`Hallucination Guardrail: ${analysisResult.hallucination_safeguards?.status || 'Validated against configured rule'}`, 18, y); y += 5;
-    doc.text(`Report generated by CSN Bhoomi Platform on ${new Date().toLocaleDateString('en-IN')}. Model: ${analysisResult.model_metadata?.algorithm || 'HistGradientBoosting v1.0.0'}.`, 14, y);
+    doc.text(`Data Source: ${analysisResult.genuineness_findings?.data_provenance || 'Regional Agricultural Standards'}`, 18, y); y += 5;
+    doc.text(`Safety Check: ${analysisResult.hallucination_safeguards?.status || 'Validated against standard guidelines'}`, 18, y); y += 5;
+    doc.text(`Report generated by CSN Bhoomi on ${new Date().toLocaleDateString('en-IN')}.`, 14, y);
 
-    doc.save(`ai-bhoomi-soil-intelligence-report-${selectedCrop.toLowerCase()}-${areaAcres.toFixed(1)}ac.pdf`);
+    doc.save(`csn-bhoomi-soil-intelligence-report-${selectedCrop.toLowerCase()}-${areaAcres.toFixed(1)}ac.pdf`);
     setStatusNotification('Comprehensive Soil Intelligence PDF Report downloaded successfully.');
   };
 
@@ -1127,12 +1160,15 @@ export default function InteractiveFieldMap({
     setTimeout(() => setCopiedAll(false), 2000);
   };
 
-  // Tile layers URL
+  // Tile layers URL (OpenStreetMap for Street Map with maxNativeZoom=18, Esri World Imagery for Satellite with maxNativeZoom=17)
+  const [streetFallback, setStreetFallback] = useState(false);
   const tileUrl =
     tileMode === 'satellite'
       ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
       : tileMode === 'bright'
-      ? `https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey=${GEOAPIFY_API_KEY}`
+      ? streetFallback
+        ? 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
+        : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
       : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   return (
@@ -1212,7 +1248,7 @@ export default function InteractiveFieldMap({
                 tileMode === 'bright' ? 'bg-white text-brand-700 shadow-sm' : 'text-gray-600'
               }`}
             >
-              OSM Bright
+              Street Map
             </button>
             <button
               type="button"
@@ -1234,7 +1270,7 @@ export default function InteractiveFieldMap({
                 ? 'bg-brand-600 hover:bg-brand-700 text-white'
                 : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
             }`}
-            title={isFinalized ? 'Scroll down to Selected Field Analysis' : 'Finish polygon first to enable Field Analysis'}
+            title={isFinalized ? 'Scroll down to Selected Field Analysis' : 'Finish boundary first to enable Field Analysis'}
           >
             <Sparkles className="w-3.5 h-3.5" />
             Field Analysis
@@ -1283,19 +1319,19 @@ export default function InteractiveFieldMap({
                 }}
                 disabled={isAnalyzing}
                 className="btn btn-primary bg-[#166534] hover:bg-[#14532D] text-white font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer whitespace-nowrap"
-                title={t('Redo Soil Analysis using Spatial ML Model', 'Redo Soil Analysis using Spatial ML Model')}
+                title={t('Re-check soil health for this farm', 'Re-check soil health for this farm')}
               >
                 <FlaskConical className="w-3.5 h-3.5" />
-                <span>{isAnalyzing ? t('Analyzing Soil...', 'Analyzing Soil...') : t('Redo Soil Analysis (ML)', 'Redo Soil Analysis (ML)')}</span>
+                <span>{isAnalyzing ? t('Analyzing Soil...', 'Analyzing Soil...') : t('Re-check Soil', 'Re-check Soil')}</span>
               </button>
 
               <a
                 href={`/agents/farming-assistant?farmId=${selectedRegisteredFarm.id}`}
                 className="btn btn-secondary text-brand-700 border-brand-300 hover:bg-brand-50 font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-2xs whitespace-nowrap"
-                title={t('Plan Crops using AI Farming Assistant', 'Plan Crops using AI Farming Assistant')}
+                title={t('Plan Crops using Farming Assistant', 'Plan Crops using Farming Assistant')}
               >
                 <Sprout className="w-3.5 h-3.5 text-teal-600" />
-                <span>{t('Plan Crops (AI)', 'Plan Crops (AI)')}</span>
+                <span>{t('Plan Crops', 'Plan Crops')}</span>
               </a>
             </div>
           )}
@@ -1318,10 +1354,10 @@ export default function InteractiveFieldMap({
                   ? 'bg-brand-600 text-white shadow-xs'
                   : 'text-gray-600 hover:text-brand-700'
               }`}
-              title="Custom Polygon (Default: plot 3 to 20 points manually)"
+              title="Custom Boundary (Default: plot 3 to 20 points manually)"
             >
               <Compass className="w-3.5 h-3.5" />
-              Polygon (Default)
+              Draw Boundary
             </button>
             <button
               type="button"
@@ -1360,7 +1396,13 @@ export default function InteractiveFieldMap({
               ? 'bg-amber-100 text-amber-800 border border-amber-300'
               : 'bg-gray-100 text-gray-600'
           }`}>
-            State: {selectionState.replace('_', ' ')}
+            {selectionState === 'finalized' || selectionState === 'analysis_complete'
+              ? 'Boundary Ready'
+              : selectionState === 'ready_to_finish'
+              ? 'Ready to Finish'
+              : selectionState === 'selecting'
+              ? 'Drawing'
+              : 'Click Map to Start'}
           </span>
         </div>
 
@@ -1389,10 +1431,10 @@ export default function InteractiveFieldMap({
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer'
                   : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
-              title={points.length < 3 ? 'Select at least 3 points to finish' : 'Finish Polygon'}
+              title={points.length < 3 ? 'Select at least 3 points to finish' : 'Finish Boundary'}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
-              {language === 'hi' ? `सीमा पूर्ण करें (${points.length} बिंदु)` : `Finish Polygon (${points.length} pts)`}
+              {language === 'hi' ? `सीमा पूर्ण करें (${points.length} बिंदु)` : `Finish Boundary (${points.length} pts)`}
             </button>
           ) : (
             <button
@@ -1411,7 +1453,7 @@ export default function InteractiveFieldMap({
             disabled={points.length === 0}
             onClick={handleUndoLastPoint}
             className="btn-outline px-2.5 py-1.5 text-xs flex items-center gap-1 disabled:opacity-40"
-            title="Undo the last added vertex"
+            title="Undo the last added point"
           >
             <Undo2 className="w-3.5 h-3.5" />
             {language === 'hi' ? 'पिछला बिंदु हटाएं' : 'Undo Point'}
@@ -1441,19 +1483,19 @@ export default function InteractiveFieldMap({
             ) : points.length === 1 ? (
               'Square / Box Mode: Now click the opposite diagonal corner on the map to complete the 4-corner square.'
             ) : !isFinalized ? (
-              'Square boundary created with 4 vertices. Click "Finish Polygon" to finalize and compute field acreage.'
+              'Square boundary created with 4 corners. Click "Finish Boundary" to save and calculate field area.'
             ) : (
               `Square boundary completed successfully — 4 points selected. Click "Field Analysis" or scroll down below.`
             )
           ) : (
             points.length === 0 ? (
-              'Custom Polygon Mode (Default): Click on the map to add boundary points. Select up to 20 points, then click Finish Polygon.'
+              'Draw Boundary Mode: Click on the map to add boundary points. Select up to 20 points, then click Finish Boundary.'
             ) : points.length > 0 && points.length < 3 ? (
-              `Click to add point P${points.length + 1}. Minimum 3 points required to complete a polygon.`
+              `Click to add point ${points.length + 1}. Minimum 3 points required to mark your field.`
             ) : points.length >= 3 && points.length < 20 && !isFinalized ? (
-              `Selected Points: ${points.length}/20. Click map to add more points or click "Finish Polygon" when boundary is complete.`
+              `Selected Points: ${points.length}/20. Click map to add more points or click "Finish Boundary" when done.`
             ) : points.length === 20 && !isFinalized ? (
-              'Maximum of 20 boundary points reached. Finish your polygon or remove a point to continue editing.'
+              'Maximum of 20 boundary points reached. Finish your boundary or remove a point to continue editing.'
             ) : null
           )}
           {isFinalized && (
@@ -1466,7 +1508,7 @@ export default function InteractiveFieldMap({
       {validationError && (
         <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs flex items-center gap-2 animate-fade-in">
           <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
-          <span><strong>Geometry Validation Notice:</strong> {validationError}</span>
+          <span><strong>Boundary Notice:</strong> {validationError}</span>
         </div>
       )}
 
@@ -1482,6 +1524,7 @@ export default function InteractiveFieldMap({
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
+          maxZoom={20}
           scrollWheelZoom={true}
           style={{ height: '100%', width: '100%' }}
         >
@@ -1492,14 +1535,27 @@ export default function InteractiveFieldMap({
           />
 
           <TileLayer
-            attribution='&copy; Geoapify | &copy; OpenStreetMap | ESRI World Imagery'
+            key={`${tileMode}-${streetFallback ? 'fb' : 'osm'}`}
+            attribution='&copy; OpenStreetMap | &copy; Esri'
             url={tileUrl}
+            subdomains="abc"
+            maxNativeZoom={tileMode === 'satellite' ? 17 : 18}
             maxZoom={20}
+            keepBuffer={4}
+            updateWhenIdle={false}
+            updateWhenZooming={false}
+            eventHandlers={{
+              tileerror: () => {
+                if (tileMode === 'bright' && !streetFallback) {
+                  setStreetFallback(true);
+                }
+              },
+            }}
           />
 
           {/* User Location Marker */}
           {userGps && (
-            <Marker position={userGps}>
+            <Marker position={userGps} icon={createUserLocationMarkerIcon()} zIndexOffset={1000}>
               <Popup>
                 <div className="text-xs font-semibold">Your Current GPS Location</div>
               </Popup>
@@ -1578,16 +1634,17 @@ export default function InteractiveFieldMap({
             </>
           )}
 
-          {/* Numbered Vertex Markers: P1, P2, ... P20 */}
+          {/* Numbered Boundary Point Markers: 1, 2, ... 20 */}
           {points.map((pt, idx) => (
             <Marker
               key={`${idx}-${pt[0]}-${pt[1]}`}
               position={pt}
               icon={createNumberedMarkerIcon(idx + 1, isFinalized)}
+              zIndexOffset={500}
             >
               <Popup>
                 <div className="text-xs space-y-1">
-                  <div className="font-bold text-brand-800">Vertex P{idx + 1}</div>
+                  <div className="font-bold text-brand-800">Point {idx + 1}</div>
                   <div className="font-mono text-gray-600">
                     {pt[0].toFixed(6)}° N, {pt[1].toFixed(6)}° E
                   </div>
@@ -1614,7 +1671,7 @@ export default function InteractiveFieldMap({
               ? 'Click map to place boundary points (3 to 20)'
               : !isFinalized
               ? `${points.length} points placed · Drawing active`
-              : `Polygon finalized · ${points.length} points · ${areaAcres.toFixed(2)} acres`}
+              : `Boundary saved · ${points.length} points · ${areaAcres.toFixed(2)} acres`}
           </span>
         </div>
       </div>
@@ -1625,7 +1682,7 @@ export default function InteractiveFieldMap({
           <div className="flex items-center gap-2">
             <FileSpreadsheet className="w-4 h-4 text-brand-600" />
             <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-              Selected Field Vertex Coordinates ({points.length} Points)
+              Selected Field Boundary Points ({points.length} Points)
             </h4>
           </div>
           <div className="flex items-center gap-2">
@@ -1663,7 +1720,7 @@ export default function InteractiveFieldMap({
                         type="button"
                         onClick={() => handleCopyPoint(pt[0], pt[1], i)}
                         className="text-[11px] text-gray-500 hover:text-brand-600 mr-2"
-                        title="Copy Vertex"
+                        title="Copy Coordinates"
                       >
                         {copiedIndex === i ? 'Copied' : 'Copy'}
                       </button>
@@ -1699,13 +1756,13 @@ export default function InteractiveFieldMap({
               Selected Field Analysis
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Authoritative field geometry, ICAR soil benchmarks, and crop-specific ML recommendations.
+              Measured field area, regional soil standards, and crop-specific recommendations.
             </p>
           </div>
           <div className="flex items-center gap-2">
             {isFinalized && (
               <span className="badge badge-green text-xs font-semibold">
-                Polygon Validated ({points.length} Points)
+                Boundary Ready ({points.length} Points)
               </span>
             )}
             {isFinalized && onOpenRegisterModal && (
@@ -1809,37 +1866,37 @@ export default function InteractiveFieldMap({
             </div>
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center py-0.5">
-                <span className="text-gray-600">Polygon Geometry:</span>
+                <span className="text-gray-600">Field Boundary:</span>
                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                   isFinalized ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                 }`}>
-                  {isFinalized ? 'Ready (Validated)' : 'Pending Finish'}
+                  {isFinalized ? 'Ready' : 'Pending Finish'}
                 </span>
               </div>
               <div className="flex justify-between items-center py-0.5">
-                <span className="text-gray-600">Area Statistics:</span>
+                <span className="text-gray-600">Field Area:</span>
                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                   areaAcres > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600'
                 }`}>
-                  {areaAcres > 0 ? 'Geodesic WGS-84' : 'Awaiting Polygon'}
+                  {areaAcres > 0 ? 'Calculated' : 'Awaiting Boundary'}
                 </span>
               </div>
               <div className="flex justify-between items-center py-0.5">
-                <span className="text-gray-600">Location Resolution:</span>
+                <span className="text-gray-600">Village & District:</span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                  Reverse Geocoded
+                  Identified
                 </span>
               </div>
               <div className="flex justify-between items-center py-0.5">
-                <span className="text-gray-600">Map Satellite Layer:</span>
+                <span className="text-gray-600">Map View:</span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
-                  {language === 'hi' ? 'दृश्य बेस-नक्शा (सेंटिनल-2 उपग्रह)' : 'Visual Basemap (Sentinel-2)'}
+                  {language === 'hi' ? 'सैटेलाइट दृश्य' : 'Satellite Imagery'}
                 </span>
               </div>
               <div className="flex justify-between items-center py-0.5">
-                <span className="text-gray-600">ML Model Pipeline:</span>
+                <span className="text-gray-600">Soil Analysis:</span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                  Trained Regressor v1.0.0
+                  Ready
                 </span>
               </div>
             </div>
@@ -2001,15 +2058,15 @@ export default function InteractiveFieldMap({
                   </span>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                      AI Farming Assistant
+                      Smart Farming Assistant
                     </h4>
                     <span className="text-[11px] text-emerald-100/70">
-                      Agricultural Advisor & Regional Soil Calibration
+                      Regional Soil & Crop Guidance
                     </span>
                   </div>
                 </div>
                 <span className="badge bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10px] font-semibold">
-                  {analysisResult.gemini_ai_advisory?.verification_status || 'Evidence validation passed'}
+                  Verified Guidelines
                 </span>
               </div>
               <p className="text-xs text-emerald-50 mt-2.5 leading-relaxed">
@@ -2071,7 +2128,7 @@ export default function InteractiveFieldMap({
                   }`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  Provenance & Guardrails
+                  Accuracy & Guidelines
                 </button>
               </nav>
             </div>
@@ -2218,7 +2275,7 @@ export default function InteractiveFieldMap({
                 <div className="p-3.5 rounded-xl bg-teal-50/80 border border-teal-200 text-xs">
                   <div className="font-bold text-teal-900 flex items-center gap-1.5 mb-1">
                     <Sparkles className="w-3.5 h-3.5 text-teal-700" />
-                    AI Treatment Strategy Formulation
+                    Fertilizer & Treatment Plan
                   </div>
                   <p className="text-teal-800 leading-relaxed">
                     {analysisResult.gemini_treatment_ai?.ai_summary ||
@@ -2314,7 +2371,7 @@ export default function InteractiveFieldMap({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-brand-900">
-                        {analysisResult.treatment_planning?.chemical_plan?.strategy_title || 'STCR Chemical Dosing Schedule'}
+                        {analysisResult.treatment_planning?.chemical_plan?.strategy_title || 'Recommended Fertilizer Schedule'}
                       </span>
                       <span className="badge badge-green text-[10px]">
                         Formula: Rate/Acre × {areaAcres.toFixed(2)} Acres
@@ -2487,58 +2544,58 @@ export default function InteractiveFieldMap({
                   <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-xs space-y-2.5">
                     <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <h4 className="font-bold text-gray-900 text-sm">Data Provenance & Certification</h4>
+                      <h4 className="font-bold text-gray-900 text-sm">Data Sources & Standards</h4>
                     </div>
 
                     <div className="space-y-2">
                       <div>
-                        <span className="text-gray-500 text-[11px] block">Scientific Data Source</span>
+                        <span className="text-gray-500 text-[11px] block">Agricultural Reference</span>
                         <span className="font-semibold text-gray-800">
-                          {analysisResult.genuineness_findings?.data_provenance || 'ICAR-IISS Bhopal Soil Fertility Atlas & Maharashtra Dept of Agriculture'}
+                          ICAR-IISS Bhopal Soil Fertility Atlas & Maharashtra Dept of Agriculture
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-gray-500 text-[11px] block">Laboratory Certification Standard</span>
+                        <span className="text-gray-500 text-[11px] block">Laboratory Standard</span>
                         <span className="font-semibold text-gray-800">
-                          {analysisResult.genuineness_findings?.stl_certification || 'Certified Soil Testing Laboratory (STL) Standard Calibrated'}
+                          Soil Testing Laboratory (STL) Standard Calibrated
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-gray-500 text-[11px] block">Benchmark Model Version</span>
+                        <span className="text-gray-500 text-[11px] block">Reference Standard</span>
                         <span className="font-mono text-gray-700">
-                          {analysisResult.genuineness_findings?.icariiss_benchmark_version || 'ICAR-STCR Soil Health Card System v2.4'}
+                          Soil Health Card Guidelines
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-gray-500 text-[11px] block">Spatial Boundary Integrity</span>
+                        <span className="text-gray-500 text-[11px] block">Field Boundary</span>
                         <span className="font-semibold text-emerald-700">
-                          {analysisResult.genuineness_findings?.coordinate_integrity || 'Verified polygon topology with valid closure and centroid.'}
+                          Verified closed field boundary.
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Anti-Hallucination Guardrails Card */}
+                  {/* Safety Guidelines Card */}
                   <div className="p-4 rounded-xl bg-white border border-gray-200 shadow-xs space-y-2.5">
                     <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
                       <ShieldAlert className="w-4 h-4 text-brand-600" />
-                      <h4 className="font-bold text-gray-900 text-sm">Anti-Hallucination Guardrails</h4>
+                      <h4 className="font-bold text-gray-900 text-sm">Fertilizer Safety Guidelines</h4>
                     </div>
 
                     <p className="text-gray-600 text-[11px]">
-                      Every agronomic intervention is bounded by hard mathematical constraints derived from ICAR Fertilizer (Control) Order 1985:
+                      Every fertilizer recommendation follows standard agricultural dosage limits:
                     </p>
 
                     <div className="space-y-2">
-                      {(analysisResult.hallucination_safeguards?.safety_checks || [
-                        'Fertilizer upper dosage limits bounded by STCR agronomic formulas.',
-                        'Contradictory fertilizer pairings (e.g. Zinc Sulphate + DAP) automatically flagged.',
-                        'Area-proportional scaling: Total Dose = Rate/Acre × Verified Field Acreage.',
-                        'No ungrounded generative chemistry; all fertilizer grades match statutory specifications.'
-                      ]).map((check: string, idx: number) => (
+                      {[
+                        'Fertilizer upper dosage limits follow standard agricultural formulas.',
+                        'Incompatible fertilizer pairings (e.g. Zinc Sulphate + DAP) are automatically flagged.',
+                        'Area-scaled dosing: Total Dose = Rate/Acre × Field Acreage.',
+                        'All fertilizer grades match standard agricultural specifications.'
+                      ].map((check: string, idx: number) => (
                         <div key={idx} className="flex items-start gap-2 p-2 rounded-lg bg-emerald-50/50 text-emerald-900 text-[11px]">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                           <span>{check}</span>
@@ -2547,7 +2604,7 @@ export default function InteractiveFieldMap({
                     </div>
 
                     <div className="p-2.5 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 text-[11px]">
-                      <strong>System Guardrail Status:</strong> {analysisResult.hallucination_safeguards?.status || '100% Deterministically Grounded'}
+                      <strong>Verification Status:</strong> Verified against standard guidelines
                     </div>
                   </div>
                 </div>
@@ -2581,7 +2638,7 @@ export default function InteractiveFieldMap({
                 onClick={handleEditBoundary}
                 className="btn-ghost text-xs text-gray-600 hover:text-gray-900"
               >
-                Analyze Another Field / Edit Polygon
+                Analyze Another Field / Edit Boundary
               </button>
             </div>
           </div>

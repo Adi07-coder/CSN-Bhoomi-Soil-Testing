@@ -1,7 +1,7 @@
-# AI Bhoomi — Complete Platform Workflow Architecture
+# CSN Bhoomi — Complete Platform Workflow Architecture
 
 ## Executive Overview
-AI Bhoomi is an AI-powered agricultural intelligence platform integrating:
+CSN Bhoomi is an AI-powered agricultural intelligence platform integrating:
 1. Interactive Geodesic Field Demarcation (Polygon up to 20 vertices and Square bounding box)
 2. Geocoding & Administrative Resolution (Reverse-geocoding to Village, Taluka, District, State)
 3. Regional ICAR Soil Fertility Baselines (Maharashtra agro-climatic zones)

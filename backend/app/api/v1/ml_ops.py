@@ -152,7 +152,7 @@ MODELS_STORE: Dict[str, Dict[str, Any]] = {
 
         "id": "model-rf-v1",
 
-        "name": "AI Bhoomi Soil Fertility Regressor",
+        "name": "CSN Bhoomi Soil Fertility Regressor",
 
         "version": "1.0.0",
 
@@ -631,7 +631,7 @@ async def create_field_analysis(req: AnalyzeFieldRequest, db: AsyncSession = Dep
         elif is_modeled:
             v = default_val
             src = "Validated model estimate"
-            ref = f"AI Bhoomi ML v{model_version} (Spatial Regressor)"
+            ref = f"CSN Bhoomi ML v{model_version} (Spatial Regressor)"
         else:
             v = None
             src = "Unavailable"
@@ -713,7 +713,7 @@ async def create_field_analysis(req: AnalyzeFieldRequest, db: AsyncSession = Dep
         "data_provenance": "ICAR-IISS Bhopal Soil Fertility Atlas & Maharashtra Dept of Agriculture (ML Pipeline v1.0.0)",
         "provenance_status": "Regional reference data",
         "stl_certification": "Calibrated against Soil Testing Laboratory (STL) Standard Benchmarks",
-        "laboratory_authenticity": "Spatial Model Calibrated (AI Bhoomi v1.0.0 using ICAR Survey Datasets)",
+        "laboratory_authenticity": "Spatial Model Calibrated (CSN Bhoomi v1.0.0 using ICAR Survey Datasets)",
         "coordinate_integrity": f"Verified {len(distinct_coords)}-vertex non-self-intersecting closed GeoJSON polygon",
         "geometry_integrity": f"Verified {len(distinct_coords)}-vertex non-self-intersecting closed GeoJSON polygon",
         "icariiss_benchmark_version": "ICAR-STCR Soil Health Card System v2.4",
@@ -748,7 +748,7 @@ async def create_field_analysis(req: AnalyzeFieldRequest, db: AsyncSession = Dep
         "soil_type": getattr(req, "soil_type", None) or ml_result["soil_type"],
         "analysis_mode": "DEMO_PROTOTYPE" if (req.analysis_mode and req.analysis_mode.lower() == "demo") else "TRAINED_MODEL",
         "is_demo": bool(req.analysis_mode and req.analysis_mode.lower() == "demo"),
-        "disclaimer": "Validated Real-Time Spatial ML Inference (AI Bhoomi HistGradientBoosting Model v1.0.0 calibrated to Maharashtra Ground Truth).",
+        "disclaimer": "Validated Real-Time Spatial ML Inference (CSN Bhoomi HistGradientBoosting Model v1.0.0 calibrated to Maharashtra Ground Truth).",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "geometry": {
             "type": "Polygon",
@@ -768,7 +768,7 @@ async def create_field_analysis(req: AnalyzeFieldRequest, db: AsyncSession = Dep
             "location_resolution_status": "Resolved",
             "satellite_data_availability": "Optical Baseline Verified",
             "soil_dataset_availability": "Maharashtra Vertisols Calibration Active",
-            "ml_model_availability": "Active & Validated (aibhoomi-soil-v1.0.0)",
+            "ml_model_availability": "Active & Validated (csnbhoomi-soil-v1.0.0)",
             "required_input_status": "All Inputs Complete"
         },
         "satellite_features": {
@@ -821,7 +821,7 @@ async def create_field_analysis(req: AnalyzeFieldRequest, db: AsyncSession = Dep
         "genuineness_findings": genuineness_findings,
         "hallucination_safeguards": hallucination_safeguards,
         "model_metadata": {
-            "model_id": "aibhoomi-soil-v1.0.0",
+            "model_id": "csnbhoomi-soil-v1.0.0",
             "model_version": ml_result["model_version"],
             "algorithm": ml_result["algorithm"],
             "validation_status": "APPROVED",

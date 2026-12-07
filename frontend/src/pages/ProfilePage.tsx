@@ -382,10 +382,10 @@ export default function ProfilePage() {
         <ShieldCheck className="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" />
         <div>
           <div className="font-semibold text-gray-800">
-            <BilingualText en="Geospatial Privacy & Data Sovereignty" />
+            <BilingualText en="Farm Data Privacy & Security" />
           </div>
           <p className="mt-0.5">
-            <BilingualText en="Your land cadastral references, soil testing lab results, and crop history are securely protected. CSN Bhoomi complies with Indian digital agricultural data governance norms." />
+            <BilingualText en="Your farm boundaries, soil testing lab results, and crop history are securely protected." />
           </p>
         </div>
       </div>

@@ -16,7 +16,7 @@ def run_evaluation():
         meta = json.load(f)
 
     print("==================================================")
-    print("AI Bhoomi Soil ML Model Evaluation Report")
+    print("CSN Bhoomi Soil ML Model Evaluation Report")
     print("==================================================")
     print(f"Model: {meta.get('model_name')}")
     print(f"Version: {meta.get('version')}")

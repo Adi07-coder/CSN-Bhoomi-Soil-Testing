@@ -1,7 +1,7 @@
-# AI Bhoomi — Non-Functional Requirements (NFR)
+# CSN Bhoomi — Non-Functional Requirements (NFR)
 
 **Document ID**: TECH-NFR-001  
-**Project**: AI Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
+**Project**: CSN Bhoomi — AI-Powered Sustainable Agriculture Intelligence Platform  
 **Version**: 1.0.0  
 **Status**: APPROVED  
 
