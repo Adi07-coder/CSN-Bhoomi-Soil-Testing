@@ -358,7 +358,7 @@ export default function InteractiveFieldMap({
     initialCenter ? initialCenter : [19.7515, 75.7139]
   );
   const [mapZoom, setMapZoom] = useState<number>(initialCenter ? 14 : 7);
-  const [tileMode, setTileMode] = useState<'satellite' | 'bright' | 'topo'>('bright');
+  const [tileMode, setTileMode] = useState<'satellite' | 'bright' | 'topo'>('satellite');
 
   // Plotting Mode: 'polygon' (Default / Primary) or 'square'
   const [shapeMode, setShapeMode] = useState<'polygon' | 'square'>('polygon');
